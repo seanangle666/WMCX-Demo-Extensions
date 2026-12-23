@@ -113,91 +113,6 @@ async function loadSearchIndex() {
 }
 
 /**
- * 若目前為手寫入口頁 index.html，載入完整索引後補齊側邊欄全部條目
- */
-async function hydrateIndexSidebarIfNeeded() {
-    if (!dom.sidebarNav || dom.sidebarNav.dataset.fullTree === 'true') return;
-    const data = await loadSearchIndex();
-    if (!data) return;
-
-    const fragment = document.createDocumentFragment();
-    for (const category of data.categories || []) {
-        const catGroups = (data.groups || []).filter((g) => g.category === category.id);
-        const sectionEl = document.createElement('div');
-        sectionEl.className = 'doc-tree-section';
-
-        const secTitle = document.createElement('div');
-        secTitle.className = 'doc-tree-section-title';
-        secTitle.textContent = category.label;
-        sectionEl.appendChild(secTitle);
-
-        let hasAnyGroup = false;
-        for (const group of catGroups) {
-            const grpItems = data.items.filter((it) => it.groupId === group.id);
-            if (grpItems.length === 0) continue;
-            hasAnyGroup = true;
-
-            const detailsEl = document.createElement('details');
-            detailsEl.className = 'doc-tree-group';
-            detailsEl.dataset.groupId = group.id;
-            if (group.defaultOpen) detailsEl.open = true;
-
-            const summaryEl = document.createElement('summary');
-            summaryEl.className = 'doc-tree-summary';
-
-            const chev = document.createElement('span');
-            chev.className = 'material-symbols-outlined doc-tree-chevron';
-            chev.setAttribute('aria-hidden', 'true');
-            chev.textContent = 'chevron_right';
-
-            const titleSpan = document.createElement('span');
-            if (group.mono) titleSpan.className = 'doc-tree-group-code';
-            titleSpan.textContent = group.title;
-            summaryEl.append(chev, titleSpan);
-
-            const itemsWrap = document.createElement('div');
-            itemsWrap.className = 'doc-tree-items';
-
-            for (const item of grpItems) {
-                const link = document.createElement('a');
-                link.className = 'doc-tree-link';
-                link.href = item.url;
-                link.dataset.docId = item.id;
-                link.dataset.searchText = `${item.title} ${item.codeTitle} ${item.sidebarLabel} ${item.subtitle} ${(item.permissions || []).join(' ')}`.toLowerCase();
-
-                const labelSpan = document.createElement('span');
-                labelSpan.className = item.sidebarMono ? 'doc-tree-link-label is-mono' : 'doc-tree-link-label';
-                labelSpan.textContent = item.sidebarLabel;
-                link.appendChild(labelSpan);
-
-                if (item.badge) {
-                    const pill = document.createElement('span');
-                    pill.className = 'doc-tree-pill';
-                    pill.textContent = item.badge;
-                    link.appendChild(pill);
-                }
-                itemsWrap.appendChild(link);
-            }
-
-            detailsEl.append(summaryEl, itemsWrap);
-            sectionEl.appendChild(detailsEl);
-        }
-
-        if (hasAnyGroup) {
-            fragment.appendChild(sectionEl);
-        }
-    }
-
-    dom.sidebarNav.replaceChildren(fragment);
-    dom.sidebarNav.dataset.fullTree = 'true';
-    bindSidebarGroupToggles();
-    syncToggleAllButtonText();
-    if (dom.sidebarFilterInput?.value.trim()) {
-        applySidebarFilter();
-    }
-}
-
-/**
  * 同步「全部展開 / 全部收合」按鈕文字
  */
 function syncToggleAllButtonText() {
@@ -619,7 +534,6 @@ function bindEvents() {
     initCodeCopyButtons();
     initPageMarkdownCopyButton();
     initTocScrollSpy();
-    hydrateIndexSidebarIfNeeded();
 }
 
 bindEvents();

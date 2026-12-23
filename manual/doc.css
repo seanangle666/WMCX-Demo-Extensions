@@ -1245,6 +1245,217 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   5.5 首頁入口版面與行動版分類切換
+   -------------------------------------------------------------------------- */
+.doc-mobile-categories {
+    display: none;
+    padding: 0 8px 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--popup-border, rgba(255, 255, 255, 0.08));
+}
+
+.doc-mobile-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.doc-home-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+}
+
+.doc-home-hero {
+    padding-bottom: 36px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--popup-border, rgba(255, 255, 255, 0.08));
+}
+
+.doc-home-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.doc-home-title {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #ffffff;
+    text-wrap: balance;
+}
+
+.doc-home-subtitle {
+    margin: 12px 0 0;
+    max-width: 720px;
+    font-size: 16px;
+    color: var(--popup-text-sub, #bbbbbb);
+}
+
+.doc-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.doc-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--popup-radius-md, 6px);
+    border: 1px solid var(--popup-border-light, rgba(255, 255, 255, 0.14));
+    background: var(--doc-card-bg);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.doc-home-btn:hover {
+    background: var(--popup-surface-hover, #32323c);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.doc-home-btn.is-primary {
+    background: var(--popup-accent, #4499ee);
+    border-color: var(--popup-accent, #4499ee);
+    color: #ffffff;
+}
+
+.doc-home-btn.is-primary:hover {
+    background: var(--popup-accent-hover, #38bdf8);
+    border-color: var(--popup-accent-hover, #38bdf8);
+    color: #0b1120;
+}
+
+.doc-home-btn.is-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--popup-text-sub, #bbbbbb);
+    font-family: var(--doc-font-mono);
+    font-size: 12.5px;
+}
+
+.doc-home-btn.is-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+.doc-home-section {
+    margin-bottom: 40px;
+}
+
+.doc-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+}
+
+.doc-home-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px;
+    border-radius: var(--popup-radius-lg, 10px);
+    background: var(--doc-card-bg);
+    border: 1px solid var(--popup-border, rgba(255, 255, 255, 0.08));
+    transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.doc-home-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.doc-home-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.doc-home-card-icon {
+    font-size: 21px;
+    color: var(--popup-accent-hover, #38bdf8);
+    flex-shrink: 0;
+}
+
+.doc-home-card-title {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 700;
+}
+
+.doc-home-card-title a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.doc-home-card-title a:hover {
+    color: var(--popup-accent-hover, #38bdf8);
+    text-decoration: none;
+}
+
+.doc-home-card-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--popup-text-sub, #bbbbbb);
+    flex: 1 1 auto;
+}
+
+.doc-home-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+}
+
+.doc-home-card-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--popup-radius-sm, 4px);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--popup-text-main, #d0d0d0);
+    font-size: 12px;
+    text-decoration: none;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.doc-home-card-links a:hover {
+    background: rgba(56, 189, 248, 0.16);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.doc-home-card-links a.is-mono {
+    font-family: var(--doc-font-mono);
+}
+
+.doc-home-notices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.doc-home-notice-block {
+    min-width: 0;
+    scroll-margin-top: calc(var(--doc-topbar-height) + 20px);
+}
+
+/* --------------------------------------------------------------------------
    6. 響應式斷點
    -------------------------------------------------------------------------- */
 @media (max-width: 1120px) {
@@ -1341,6 +1552,27 @@ a:hover {
     }
 
     .doc-pager {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .doc-mobile-categories {
+        display: block;
+    }
+
+    .doc-home-main {
+        padding: 28px 16px 56px;
+    }
+
+    .doc-home-hero {
+        padding-bottom: 24px;
+        margin-bottom: 28px;
+    }
+
+    .doc-home-title {
+        font-size: 26px;
+    }
+
+    .doc-home-notices {
         grid-template-columns: minmax(0, 1fr);
     }
 }

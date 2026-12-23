@@ -610,10 +610,11 @@ function renderItemHtml(item, itemIndex) {
     crumbs.push('<span class="material-symbols-outlined doc-crumb-sep" aria-hidden="true">chevron_right</span>');
     crumbs.push(`<span class="doc-crumb-current">${escapeHtml(item.codeTitle || item.title)}</span>`);
 
-    // 側邊欄樹狀目錄
+    // 側邊欄樹狀目錄（僅顯示目前頁面所屬主分類）
     const sidebarSections = [];
-    for (const category of DOC_CATEGORIES) {
-        const catGroups = DOC_GROUPS.filter((g) => g.category === category.id);
+    const activeCategory = CATEGORY_MAP.get(item.category);
+    if (activeCategory) {
+        const catGroups = DOC_GROUPS.filter((g) => g.category === activeCategory.id);
         const groupHtmls = [];
         for (const grp of catGroups) {
             const grpItems = DOC_ITEMS.filter((it) => it.groupId === grp.id);
@@ -642,13 +643,15 @@ function renderItemHtml(item, itemIndex) {
             ].join(''));
         }
         if (groupHtmls.length > 0) {
-            sidebarSections.push(`<div class="doc-tree-section"><div class="doc-tree-section-title">${escapeHtml(category.label)}</div>${groupHtmls.join('')}</div>`);
+            sidebarSections.push(`<div class="doc-tree-section"><div class="doc-tree-section-title">${escapeHtml(activeCategory.label)}</div>${groupHtmls.join('')}</div>`);
         }
     }
 
-    // 上一篇 / 下一篇
-    const prevItem = itemIndex > 0 ? DOC_ITEMS[itemIndex - 1] : null;
-    const nextItem = itemIndex < DOC_ITEMS.length - 1 ? DOC_ITEMS[itemIndex + 1] : null;
+    // 上一篇 / 下一篇（限制於目前主分類內）
+    const categoryItems = DOC_ITEMS.filter((it) => it.category === item.category);
+    const categoryItemIndex = categoryItems.findIndex((it) => it.id === item.id);
+    const prevItem = categoryItemIndex > 0 ? categoryItems[categoryItemIndex - 1] : null;
+    const nextItem = categoryItemIndex >= 0 && categoryItemIndex < categoryItems.length - 1 ? categoryItems[categoryItemIndex + 1] : null;
     let pagerHtml = '';
     if (prevItem || nextItem) {
         const prevCard = prevItem
@@ -676,7 +679,7 @@ function renderItemHtml(item, itemIndex) {
         url: `${DOC_BASE_URL}/${item.id}.html`,
         isPartOf: {
             '@type': 'WebSite',
-            name: ('Web mai Chart X ' + translate('擴充程式開發者手冊')),
+            name: 'WMCX Wiki',
             url: `${DOC_BASE_URL}/`
         }
     }).replace(/</g, '\\u003c');
@@ -684,7 +687,7 @@ function renderItemHtml(item, itemIndex) {
     // <head> 最前面同步執行的舊版 #id 轉址腳本（與 doc/index.html 共用 doc-ids.js 白名單）
     const hashRedirectScript = `<script src="./doc-ids.js"></script>\n    <script>(function(){var h=window.location.hash||'';if(h.length<2)return;var id;try{id=decodeURIComponent(h.slice(1));}catch(_){return;}if(!id||id.indexOf('sec-')===0||id===${JSON.stringify(item.id)})return;var valid=window.__DOC_IDS__;if(Array.isArray(valid)&&valid.indexOf(id)!==-1){window.location.replace('./'+encodeURIComponent(id)+'.html');}})();</script>`;
 
-    const pageTitle = `${item.codeTitle || item.title} - Web mai Chart X ${translate('擴充程式開發者手冊')}`;
+    const pageTitle = `${item.codeTitle || item.title} - WMCX Wiki`;
     const metaDesc = item.subtitle || ('Web mai Chart X ' + translate('擴充程式開發者') + ' API ' + translate('參考文件'));
 
     return `<!DOCTYPE html>
@@ -721,8 +724,7 @@ function renderItemHtml(item, itemIndex) {
             </button>
             <a href="./index.html" class="doc-brand" id="brandHomeLink">
                 <img src="./favicon.png" alt="Web mai Chart X" width="24" height="24" class="doc-brand-icon">
-                <span class="doc-brand-title">WMCX</span>
-                <span class="doc-brand-badge">Extension API</span>
+                <span class="doc-brand-title">WMCX Wiki</span>
             </a>
         </div>
 
@@ -755,6 +757,10 @@ function renderItemHtml(item, itemIndex) {
             </search>
 
             <div class="doc-sidebar-scroll">
+                <nav class="doc-mobile-categories" aria-label="${translate('手冊主分類')}">
+                    <div class="doc-sidebar-heading">${translate('手冊主分類')}</div>
+                    <div class="doc-mobile-category-list">${topNavHtml}</div>
+                </nav>
                 <div class="doc-sidebar-header-row">
                     <span class="doc-sidebar-heading">${translate('參考目錄')}</span>
                     <button type="button" id="toggleAllGroupsBtn" class="doc-text-btn">${translate('全部展開')}</button>
@@ -843,7 +849,8 @@ function buildDocLlmsTxt() {
         { title: translate('指令、事件與設定面板'), groupIds: ['group-ctx-commands', 'group-ctx-events', 'group-events-schema'] },
         { title: translate('使用者介面擴充'), groupIds: ['group-ctx-ui'] },
         { title: translate('儲存、多語系、設定與素材覆寫'), groupIds: ['group-ctx-storage', 'group-ctx-i18n', 'group-ctx-settings', 'group-ctx-assets'] },
-        { title: ('WERP ' + translate('儲存庫協定與系統架構')), groupIds: ['group-werp', 'group-architecture'] }
+        { title: translate('開放協定'), groupIds: ['group-werp', 'group-pair-sync'] },
+        { title: translate('核心系統架構'), groupIds: ['group-architecture'] }
     ];
 
     const coveredGroups = new Set();
