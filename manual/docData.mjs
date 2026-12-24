@@ -5115,7 +5115,7 @@ E`
         title: 'TOUCH 與 TOUCH HOLD',
         sidebarLabel: 'TOUCH 與 TOUCH HOLD',
         sidebarMono: false,
-        subtitle: '感應區編號即 TOUCH；`f` 煙火、`b` Break。〔標準 simai；Break Touch 為 Majdata 相容〕',
+        subtitle: '感應區編號即 TOUCH；`f` 煙火、`b` Break。〔標準 simai；Break Touch 為非標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
