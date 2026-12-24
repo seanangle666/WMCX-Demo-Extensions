@@ -36,7 +36,7 @@ export const DOC_GROUPS = [
     {
         id: 'group-ctx-base',
         category: 'extension-api',
-        title: '受限上下文基礎',
+        title: 'ctx 基礎',
         mono: false,
         defaultOpen: true
     },
@@ -134,7 +134,7 @@ export const DOC_GROUPS = [
     {
         id: 'group-events-schema',
         category: 'extension-api',
-        title: '事件訂閱與面板綱要',
+        title: '事件與設定面板',
         mono: false,
         defaultOpen: true
     },
@@ -191,8 +191,8 @@ export const DOC_ITEMS = [
         category: 'extension-api',
         groupId: 'group-guide',
         stability: 'stable',
-        title: '擴充程式系統架構概述',
-        sidebarLabel: '系統架構概述',
+        title: '擴充程式總覽',
+        sidebarLabel: '總覽',
         sidebarMono: false,
         subtitle: 'Web mai Chart X 在瀏覽器中載入擴充程式，並透過 `ctx` 提供編輯器 API。',
         guideSections: [
@@ -211,7 +211,7 @@ export const DOC_ITEMS = [
                 id: 'sec-permissions',
                 title: '權限與 ctx',
                 paragraphs: [
-                    '在 `manifest.json` 的 `permissions` 清單中宣告需要的權限。啟用時，主程式把受限上下文物件 `ctx` 傳給擴充程式的進入點。權限清單決定 `ctx` 提供哪些編輯器 API；擴充程式對頁面的存取仍遵循瀏覽器的同源規則。',
+                    '在 `manifest.json` 的 `permissions` 清單中宣告需要的權限。啟用時，主程式把ctx `ctx` 傳給擴充程式的進入點。權限清單決定 `ctx` 提供哪些編輯器 API；擴充程式對頁面的存取仍遵循瀏覽器的同源規則。',
                     '例如，擴充程式須宣告 `ui:toast` 才能呼叫 `ctx.ui.toast()` 顯示通知。頂欄選單與設定面板也透過各自的 API 宣告，由主程式統一繪製。'
                 ]
             },
@@ -224,7 +224,7 @@ export const DOC_ITEMS = [
                 ]
             }
         ],
-        examplesTitle: '啟用與清理範例',
+        examplesTitle: '範例',
         examplesIntro: '進入點支援同步與非同步函式。主程式會在停用或移除擴充程式時，回收透過 `ctx` 註冊的資源。自行建立的計時器則應在進入點回傳的清理函式中取消。以下範例延遲一秒顯示通知；若在這一秒內停用擴充程式，通知就會取消。',
         examples: [{
             label: 'index.js',
@@ -258,7 +258,7 @@ export const DOC_ITEMS = [
         codeTitle: 'manifest.json + index.js',
         sidebarLabel: '建立第一個擴充程式',
         sidebarMono: false,
-        subtitle: '建立描述檔與進入點，並用兩種載入方式測試第一個擴充程式。',
+        subtitle: 'manifest 與進入點的最小組成，以及兩種載入方式。',
         status: {
             variant: 'free',
             label: '快速實作總覽',
@@ -267,13 +267,13 @@ export const DOC_ITEMS = [
             apiVersion: 'API v1'
         },
         overview: [
-            '一個可執行的 Web mai Chart X 擴充程式至少需要 `manifest.json` 描述檔與進入點 JavaScript 模組兩份檔案，打包為 `.zip` 壓縮檔即可安裝啟用。',
-            '支援兩種載入與安裝路徑：開發測試時可透過編輯器頂欄拼圖選單內的「管理擴充程式」直接匯入本機 `.zip` 檔；公開發布時則可託管符合 WERP 協定的靜態 `index.json` 與 `.zip` 套件，由擴充程式管理器的「擴充來源」分頁下載並經 SHA-256 校驗後安裝至 IndexedDB。'
+            '擴充程式至少包含 `manifest.json` 與進入點 JavaScript 模組，打包為 `.zip` 即可安裝。',
+            '載入方式有兩種：開發測試時從編輯器頂欄拼圖選單的「管理擴充程式」匯入本機 `.zip`；公開發布時託管 WERP 協定的 `index.json` 與 `.zip`，由管理器的「擴充來源」分頁下載、經 SHA-256 校驗後安裝至 IndexedDB。'
         ],
         tables: [
             {
-                title: 'manifest.json 全部 12 個欄位規格',
-                columns: ['欄位名稱', '型別', '必填', '預設值', '驗證規則與說明'],
+                title: 'manifest.json 欄位',
+                columns: ['欄位', '型別', '必填', '預設', '說明'],
                 rows: [
                     ['`id`', 'string', '是', '無', '反向網域格式唯一識別碼，須符合 `/^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)+$/i`，例如 `com.example.hello-plugin`'],
                     ['`name`', 'string', '是', '無', '擴充程式顯示名稱，不可為空字串'],
@@ -290,8 +290,8 @@ export const DOC_ITEMS = [
                 ]
             },
             {
-                title: '兩種擴充程式載入方式比較',
-                columns: ['載入方式', '操作路徑', '適用情境', '驗證與儲存行為'],
+                title: '載入方式',
+                columns: ['載入方式', '路徑', '情境', '驗證與儲存'],
                 rows: [
                     ['本機 ZIP 匯入', '頂欄拼圖選單 → 管理擴充程式 → 匯入擴充程式', '本機開發除錯與單機安裝', '解析 ZIP 後驗證 `manifest.json`、彈出權限授權視窗，確認後寫入 IndexedDB 並以 Blob URL 載入執行'],
                     ['WERP 遠端來源', '管理擴充程式 → 擴充來源 → 新增索引網址', '公開發布與自動更新檢查', '讀取同源 HTTPS `index.json`、依 `sha256` 校驗下載之 `.zip` 後驗證 manifest 並請求權限授權']
@@ -359,7 +359,7 @@ export const DOC_ITEMS = [
 }`
             },
             {
-                label: '3. 壓縮打包指令',
+                label: '3. 打包指令',
                 code: `# PowerShell
 Compress-Archive -Path "manifest.json", "index.js" -DestinationPath "minimal-stats-1.0.0.zip" -Force
 
@@ -368,9 +368,9 @@ zip -r minimal-stats-1.0.0.zip manifest.json index.js`
             }
         ],
         notes: [
-            'ZIP 壓縮檔支援兩種檔案階層：將 `manifest.json` 與 `index.js` 直接放在壓縮檔根目錄，或包在唯一一層子資料夾內。',
-            '進入點模組必須提供 `export default function activate(ctx)` 或具名匯出 `export function activate(ctx)`，缺少匯出函式時會拋出載入錯誤。',
-            '即使不手動呼叫 `offMenu()` 或 `offCommand()`，停用或卸載時系統仍會透過 `disposables` 自動回收官方介面註冊項；若擴充程式有自行建立 `setInterval` 或全域事件監聽，則必須在回傳的清理函式中自行清除。'
+            '`manifest.json` 與 `index.js` 可放在 ZIP 根目錄，或包在一層子資料夾內。',
+            '進入點必須匯出 `export default function activate(ctx)` 或 `export function activate(ctx)`，缺少時載入失敗。',
+            '停用或卸載時，透過 ctx 註冊的項目由 `disposables` 自動回收，不需手動呼叫 `offMenu()` 或 `offCommand()`。自行建立的 `setInterval` 與全域事件監聽須在清理函式中清除。'
         ],
         summary: {
             namespace: '開發入門',
@@ -387,11 +387,11 @@ zip -r minimal-stats-1.0.0.zip manifest.json index.js`
         category: 'extension-api',
         groupId: 'group-guide',
        stability: 'stable',
-        title: '擴充包與描述檔規格',
+        title: 'manifest.json 規格',
         codeTitle: 'manifest.json',
         sidebarLabel: 'manifest.json 規格',
         sidebarMono: false,
-        subtitle: '說明壓縮檔的目錄結構、描述檔必填欄位及相容性檢查。',
+        subtitle: 'ZIP 目錄結構、manifest 必填欄位與匯入時的檢查。',
         status: {
             variant: 'free',
             label: '封裝規範',
@@ -400,13 +400,13 @@ zip -r minimal-stats-1.0.0.zip manifest.json index.js`
             apiVersion: 'API v1'
         },
         overview: [
-            '擴充程式以標準 ZIP 格式封裝，副檔名為 `.zip`。系統支援壓縮檔根目錄直接存放檔案，或以單層根資料夾包裹兩種結構。',
-            '匯入壓縮檔時，主程式會立即驗證 `id` 命名格式、`permissions` 白名單、`runtime` 值域、`apiVersion` 相容性以及 `https://` 連結欄位。'
+            '擴充程式封裝為 `.zip`。檔案可放在根目錄，或包在一層根資料夾內。',
+            '匯入時檢查 `id` 格式、`permissions` 白名單、`runtime` 值域、`apiVersion` 相容性與 `https://` 連結欄位。'
         ],
         tables: [
             {
-                title: 'manifest.json 欄位規格',
-                columns: ['欄位名稱', '型別', '必填', '預設值', '說明'],
+                title: 'manifest.json 欄位',
+                columns: ['欄位', '型別', '必填', '預設', '說明'],
                 rows: [
                     ['`id`', '字串', '是', '無', '擴充唯一識別碼，須符合反向網域格式，例如 `com.example.my-plugin`'],
                     ['`name`', '字串', '是', '無', '擴充程式顯示名稱'],
@@ -424,13 +424,13 @@ zip -r minimal-stats-1.0.0.zip manifest.json index.js`
             }
         ],
         notes: [
-            '識別碼 `id` 驗證正規表達式為 `/^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)+$/i`，至少須包含一段小數點區隔。',
-            '`homepage`、`termsUrl` 與 `privacyUrl` 僅接受 `https://` 協定網址；個人開發者可直接填寫 GitHub 倉庫或公開文件連結。',
-            '`runtime: "worker"` 僅通過 `validateExtensionManifest` 的欄位格式檢查，主程式尚未實作 Worker 隔離執行環境，呼叫 `activate()` 時會立即拒絕並設定為 `error` 狀態。'
+            '`id` 須符合 `/^[a-z0-9][a-z0-9_-]*(\\.[a-z0-9][a-z0-9_-]*)+$/i`，至少包含一個小數點。',
+            '`homepage`、`termsUrl`、`privacyUrl` 只接受 `https://` 網址。',
+            '`runtime: "worker"` 只通過 `validateExtensionManifest` 格式檢查；Worker 執行環境尚未實作，呼叫 `activate()` 時拒絕並設為 `error`。'
         ],
         examples: [
             {
-                label: '壓縮檔目錄階層範例',
+                label: 'ZIP 目錄結構',
                 code: `// 結構一：檔案位於壓縮檔根目錄
 my-extension.zip
 ├── manifest.json
@@ -443,7 +443,7 @@ my-extension.zip
     └── index.js`
             },
             {
-                label: 'manifest.json 完整範例',
+                label: 'manifest.json',
                 code: `{
   "id": "com.wmcx.test-video-blur-border",
   "name": "外圍影片模糊測試擴充程式",
@@ -479,11 +479,11 @@ my-extension.zip
         category: 'extension-api',
         groupId: 'group-guide',
         stability: 'stable',
-        title: '權限常數對照表',
+        title: '權限常數表',
         codeTitle: 'EXTENSION_PERMISSIONS',
         sidebarLabel: '權限常數表',
         sidebarMono: false,
-        subtitle: '查閱 20 項權限的識別碼、常數與對應的 API。',
+        subtitle: '權限識別碼、常數與對應的 API。',
         status: {
             variant: 'perm',
             label: '權限白名單',
@@ -492,20 +492,20 @@ my-extension.zip
             apiVersion: 'API v1'
         },
         overview: [
-            '所有擴充程式必須在 `manifest.json` 的 `permissions` 陣列宣告所需權限識別碼。若出現未列入白名單的字串，擴充程式於匯入與載入階段即會被拒絕。',
-            '未宣告某命名空間的任何權限時，`ctx` 上對應的介面屬性值為 `undefined`。'
+            '所需權限在 `manifest.json` 的 `permissions` 宣告。白名單外的字串會在匯入與載入時被拒絕。',
+            '未宣告某命名空間的權限時，`ctx` 上對應屬性為 `undefined`。'
         ],
         tables: [
             {
-                title: '官方權限識別碼與常數清單',
-                columns: ['權限識別碼', '權限常數', '授予功能說明'],
+                title: '權限清單',
+                columns: ['權限識別碼', '權限常數', '說明'],
                 rows: [
                     ['`editor:read`', '`EXTENSION_PERMISSIONS.EDITOR_READ`', '讀取編輯器譜面全文與選取區資訊'],
                     ['`editor:write`', '`EXTENSION_PERMISSIONS.EDITOR_WRITE`', '置換編輯器選取區或指定範圍文字'],
                     ['`chart:read`', '`EXTENSION_PERMISSIONS.CHART_READ`', '讀取目前譜面解析結果與封面圖片網址'],
                     ['`project:read`', '`EXTENSION_PERMISSIONS.PROJECT_READ`', '讀取目前開啟專案的唯讀快照與媒體資源'],
                     ['`view:read`', '`EXTENSION_PERMISSIONS.VIEW_READ`', '讀取目前編輯器檢視模式快照'],
-                    ['`playback:read`', '`EXTENSION_PERMISSIONS.PLAYBACK_READ`', '讀取播放狀態快照與時間軸總長度'],
+                    ['`playback:read`', '`EXTENSION_PERMISSIONS.PLAYBACK_READ`', 'ctx.playback.getState()與時間軸總長度'],
                     ['`playback:seek`', '`EXTENSION_PERMISSIONS.PLAYBACK_SEEK`', '跳轉至指定秒數或相對微調播放進度'],
                     ['`render:overlay`', '`EXTENSION_PERMISSIONS.RENDER_OVERLAY`', '註冊畫布自訂疊加圖層、請求畫布重繪與建立受控逐幀影片解碼器'],
                     ['`commands:register`', '`EXTENSION_PERMISSIONS.COMMANDS_REGISTER`', '註冊具備擴充名稱空間的自訂指令'],
@@ -538,11 +538,11 @@ my-extension.zip
         category: 'extension-api',
         groupId: 'group-guide',
         stability: 'stable',
-        title: '生命週期與資源清理機制',
+        title: '生命週期與清理',
         codeTitle: 'activate(ctx)',
         sidebarLabel: '生命週期與清理',
         sidebarMono: false,
-        subtitle: '說明進入點的匯出格式、啟動失敗時的處理方式，以及停用時的資源清理順序。',
+        subtitle: '進入點匯出格式、啟動失敗處理與停用時的清理。',
         status: {
             variant: 'free',
             label: '生命週期規範',
@@ -551,18 +551,18 @@ my-extension.zip
             apiVersion: 'API v1'
         },
         overview: [
-            '擴充進入點模組必須匯出啟動函式，支援 `export default function activate(ctx)` 或具名匯出 `export function activate(ctx)`。',
-            '啟動時系統會驗證 `manifest.json`、組裝受限上下文 `ctx`、捕捉啟動例外，並收集啟動函式回傳的清理函式或具備 `dispose` 方法的物件。'
+            '進入點匯出 `export default function activate(ctx)` 或 `export function activate(ctx)`。',
+            '啟動時驗證 `manifest.json`、建立 `ctx`、捕捉啟動例外，並收集啟動函式回傳的清理函式或具備 `dispose` 的物件。'
         ],
         notes: [
-            '自動回收範圍僅涵蓋透過 `ctx` 官方介面註冊的指令、事件監聽器、疊加圖層、逐幀影片解碼器、選單項目、浮動元件、多語系詞典、原生設定覆寫與素材覆寫。',
-            '若擴充程式自行於 `window` 或 `document` 綁定事件、建立計時器或發起背景 Worker，必須於回傳的清理函式中主動釋放。',
-            '啟動崩潰防護：啟動時透過 `sessionStorage` 鍵 `wmcx_ext_activating` 追蹤狀態，若發生嚴重崩潰導致異常重載，下次啟動會自動停用該擴充程式。',
-            '安全模式啟動參數：於編輯器網址列加上 `?safeMode=1` 或 `?safeMode=true` 時，系統僅登錄已安裝擴充而不自動啟動，便於排除問題擴充程式。'
+            '自動回收只涵蓋透過 `ctx` 註冊的指令、事件監聽、疊加圖層、逐幀影片解碼器、選單項目、浮動元件、多語系詞典、編輯器設定覆寫與素材覆寫。',
+            '自行在 `window`、`document` 綁定的事件、計時器與背景 Worker，須在清理函式中釋放。',
+            '啟動崩潰防護以 `sessionStorage` 鍵 `wmcx_ext_activating` 追蹤；崩潰導致異常重載時，下次啟動自動停用該擴充程式。',
+            '編輯器網址加上 `?safeMode=1` 或 `?safeMode=true` 時，只登錄已安裝擴充程式、不自動啟動。'
         ],
         examples: [
             {
-                label: '清理函式兩種回傳方式',
+                label: '清理函式',
                 code: `// 方式一：直接回傳清理函式
 export default function activate(ctx) {
     const timer = setInterval(() => {}, 1000);
@@ -597,10 +597,10 @@ export function activate(ctx) {
         category: 'extension-api',
         groupId: 'group-guide',
         stability: 'stable',
-        title: '安全性規範與介面隔離',
-        sidebarLabel: '安全規範與隔離',
+        title: '安全規範',
+        sidebarLabel: '安全規範',
         sidebarMono: false,
-        subtitle: '說明如何隔離樣式、避免名稱衝突，以及揭露擴充程式使用的網路服務。',
+        subtitle: '樣式隔離、名稱衝突與網路服務揭露。',
         status: {
             variant: 'caution',
             label: '安全開發要求',
@@ -609,7 +609,7 @@ export function activate(ctx) {
             apiVersion: 'API v1'
         },
         overview: [
-            '主程式以擴充程式識別碼區分指令與翻譯鍵。開發者仍須處理外部輸入、限制網路存取，並清楚說明會傳送哪些資料。'
+            '指令與翻譯鍵以ctx.extensionId區分。外部輸入、網路存取與資料傳送仍由開發者處理與揭露。'
         ],
         callouts: [
             {
@@ -623,15 +623,15 @@ export function activate(ctx) {
             }
         ],
         notes: [
-            'Shadow DOM 樣式隔離：使用 `ctx.ui.createFloatingWidget` 建立自訂介面時，建議使用 `element.attachShadow({ mode: "open" })` 避免樣式互相污染。',
-            '指令與語系命名空間：所有註冊指令與翻譯鍵皆強制冠上 `ext.${extensionId}.` 前綴。',
-            '儲存鍵邏輯隔離：擴充設定與資料分別存於 `wmcx_ext_settings_<id>` 與 `wmcx_ext_data_<id>`，不得跨擴充直接讀寫 `localStorage`。',
-            '原型鏈污染防護：設定覆寫路徑嚴禁包含 `__proto__`、`constructor` 或 `prototype`。',
-            '外部網路與條款分級：純離線運作擴充程式不強制提供條款連結；若涉及外部連線、人工智慧介面傳送資料或輸入第三方金鑰，應於介面明確揭露並於 `manifest.json` 提供 `privacyUrl` 與 `termsUrl`。'
+            '用 `ctx.ui.createFloatingWidget` 建立介面時，建議以 `element.attachShadow({ mode: "open" })` 隔離樣式。',
+            '註冊的指令與翻譯鍵強制加上 `ext.${extensionId}.` 前綴。',
+            '設定與資料分別存於 `wmcx_ext_settings_<id>`、`wmcx_ext_data_<id>`；不要跨擴充程式直接讀寫 `localStorage`。',
+            '設定覆寫路徑不可包含 `__proto__`、`constructor`、`prototype`。',
+            '純離線擴充程式不強制提供條款連結；有外部連線、向 AI 服務傳送資料或輸入第三方金鑰時，須在介面揭露，並在 `manifest.json` 提供 `privacyUrl` 與 `termsUrl`。'
         ],
         examples: [
             {
-                label: 'Shadow DOM 安全元件範例',
+                label: 'Shadow DOM',
                 code: `const widget = ctx.ui.createFloatingWidget({ id: 'my-widget' });
 const shadow = widget.element.attachShadow({ mode: 'open' });
 
@@ -672,10 +672,10 @@ shadow.append(style, box);`
         category: 'extension-api',
         groupId: 'group-guide',
         stability: 'stable',
-        title: '打包測試與安裝步驟',
-        sidebarLabel: '打包與安裝測試',
+        title: '打包與安裝',
+        sidebarLabel: '打包與安裝',
         sidebarMono: false,
-        subtitle: '將範例封裝為壓縮檔，再從擴充程式管理器匯入並測試。',
+        subtitle: '打包為 ZIP 後，從擴充程式管理器匯入測試。',
         status: {
             variant: 'free',
             label: '實作流程',
@@ -684,17 +684,17 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '專案的 `examples/` 目錄提供了多個可執行測試範例，例如 `examples/test-video-blur-border` 展示了主畫布 `afterBorder` 渲染疊加、設定面板、設定覆寫與播放事件同步的完整整合流程。'
+            '`examples/` 目錄有可執行範例，如 `examples/test-video-blur-border`（主畫布 `afterBorder` 疊加、設定面板、設定覆寫、播放事件同步）。'
         ],
         notes: [
-            '第一步：開啟 Web mai Chart X 編輯器首頁，點擊頂欄右側的拼圖圖示展開擴充程式選單。',
-            '第二步：點選選單最下方的「管理擴充程式」，開啟擴充程式管理視窗。',
-            '第三步：點選視窗內的「匯入擴充程式」按鈕，選取打包好的 `.zip` 壓縮檔。',
-            '第四步：檢查「確認安裝擴充程式」對話框列出的請求權限與開發者連結，點選「安裝並啟用」即刻生效。'
+            '1. 開啟編輯器，點頂欄右側拼圖圖示。',
+            '2. 點選單最下方的「管理擴充程式」。',
+            '3. 點「匯入擴充程式」，選取 `.zip` 檔。',
+            '4. 確認對話框列出的權限與開發者連結，點「安裝並啟用」。'
         ],
         examples: [
             {
-                label: '以 PowerShell 打包擴充套件',
+                label: 'PowerShell 打包',
                 code: `Compress-Archive -Path "manifest.json", "index.js" -DestinationPath "my-extension.zip" -Force`
             }
         ],
@@ -710,19 +710,19 @@ shadow.append(style, box);`
     },
 
     /* ======================================================================
-       二、受限上下文基礎屬性
+       二、ctx 基礎屬性
        ====================================================================== */
     {
         id: 'ctx-base',
         category: 'extension-api',
         groupId: 'group-ctx-base',
        stability: 'stable',
-        title: '受限上下文物件',
+        title: 'ctx',
         codeTitle: 'ctx',
-        sidebarLabel: 'ctx 總覽',
+        sidebarLabel: 'ctx',
         sidebarMono: true,
         badge: '物件',
-        subtitle: '主程式將 ctx 傳給進入點。擴充程式可用它查詢版本、識別碼和權限，並存取已授權的 API。',
+        subtitle: '主程式傳給進入點的 API 入口：版本、識別碼、權限查詢與已授權的 API。',
         status: {
             variant: 'free',
             label: '預設注入',
@@ -731,9 +731,9 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '不論擴充程式在 `manifest.json` 宣告何種權限，主程式呼叫 `activate(ctx)` 時必定會於 `ctx` 物件注入基礎屬性 `apiVersion`、`extensionId` 與查詢方法 `hasPermission()`。',
-            '其餘子命名空間如 `ctx.editor`、`ctx.playback`、`ctx.render` 等，則僅於對應權限獲得授權時才建立並凍結注入，未獲授權者為 `undefined`。',
-            '重要信任模型說明：目前所有擴充程式皆跑在瀏覽器主執行緒、無系統級沙盒隔離，可存取與修改頁面 DOM 並讀取目前專案資料。`ctx` 的凍結與權限過濾屬於介面層級的存取控管，而非安全沙盒。'
+            '不論 `manifest.json` 宣告何種權限，`activate(ctx)` 的 `ctx` 一律包含 `apiVersion`、`extensionId`、`hasPermission()`。',
+            '其餘子命名空間（如 `ctx.editor`、`ctx.playback`、`ctx.render`）只在對應權限授權時建立，未授權為 `undefined`。',
+            '信任模型：擴充程式在瀏覽器主執行緒執行，無沙盒隔離，可存取與修改頁面 DOM、讀取專案資料。`ctx` 的凍結與權限過濾是 API 層級控管，不是安全沙盒。'
         ],
         callouts: [
             {
@@ -747,8 +747,8 @@ shadow.append(style, box);`
         ],
         tables: [
             {
-                title: '基礎成員一覽',
-                columns: ['屬性或方法', '型別', '說明'],
+                title: '基礎成員',
+                columns: ['屬性／方法', '型別', '說明'],
                 rows: [
                     ['`ctx.apiVersion`', '`number`', '目前擴充系統 API 版本整數，現行固定為 `1`'],
                     ['`ctx.extensionId`', '`string`', '目前擴充唯一識別碼，對應 `manifest.json` 的 `id` 欄位'],
@@ -758,7 +758,7 @@ shadow.append(style, box);`
         ],
         examples: [
             {
-                label: '檢查基礎屬性與可用權限',
+                label: '寫法',
                 code: `export default function activate(ctx) {
     console.log('擴充 ID:', ctx.extensionId);
     console.log('API 版本:', ctx.apiVersion);
@@ -770,8 +770,8 @@ shadow.append(style, box);`
             }
         ],
         notes: [
-            '所有注入的子命名空間與 `ctx` 本身皆經過 `Object.freeze` 凍結，不可新增或覆寫屬性。',
-            '若擴充已被停用或進入錯誤狀態，先前持有之事件訂閱、圖層註冊與解碼器回呼會依啟用世代序號失效或自動回收。'
+            '`ctx` 與各子命名空間皆以 `Object.freeze` 凍結，不可新增或覆寫屬性。',
+            '擴充程式停用或進入錯誤狀態後，先前的事件訂閱、圖層註冊與解碼器回呼會失效或自動回收。'
         ],
         summary: {
             namespace: 'ctx',
@@ -788,12 +788,12 @@ shadow.append(style, box);`
         category: 'extension-api',
         groupId: 'group-ctx-base',
         stability: 'stable',
-        title: '擴充介面版本號',
+        title: 'ctx.apiVersion',
         codeTitle: 'ctx.apiVersion',
         sidebarLabel: 'apiVersion',
         sidebarMono: true,
         badge: '唯讀屬性',
-        subtitle: '讀取主程式提供的擴充 API 版本，回傳值為整數。',
+        subtitle: '擴充 API 版本，整數。',
         status: {
             variant: 'free',
             label: '免權限',
@@ -802,7 +802,7 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '唯讀整數屬性，代表目前 Web mai Chart X 擴充管理器提供的 `EXTENSION_API_VERSION` 常數，現行值為 `1`。'
+            '唯讀。值為 `EXTENSION_API_VERSION` 常數，目前為 `1`。'
         ],
         syntax: `ctx.apiVersion`,
         returns: {
@@ -811,7 +811,7 @@ shadow.append(style, box);`
         },
         examples: [
             {
-                label: '於進入點檢查介面版本',
+                label: '寫法',
                 code: `export default function activate(ctx) {
     if (ctx.apiVersion < 1) {
         return;
@@ -834,12 +834,12 @@ shadow.append(style, box);`
         category: 'extension-api',
         groupId: 'group-ctx-base',
         stability: 'stable',
-        title: '擴充程式識別碼',
+        title: 'ctx.extensionId',
         codeTitle: 'ctx.extensionId',
         sidebarLabel: 'extensionId',
         sidebarMono: true,
         badge: '唯讀屬性',
-        subtitle: '讀取擴充程式在 manifest.json 宣告的識別碼。',
+        subtitle: 'manifest.json 宣告的識別碼。',
         status: {
             variant: 'free',
             label: '免權限',
@@ -848,7 +848,7 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '唯讀字串屬性，回傳與 `manifest.json` 中 `id` 完全一致的反向網域識別碼。常用於組合本地識別符或診斷記錄。'
+            '唯讀字串，與 `manifest.json` 的 `id` 相同。'
         ],
         syntax: `ctx.extensionId`,
         returns: {
@@ -857,7 +857,7 @@ shadow.append(style, box);`
         },
         examples: [
             {
-                label: '讀取識別碼並輸出日誌',
+                label: '寫法',
                 code: `export default function activate(ctx) {
     console.info(\`[\${ctx.extensionId}] 已完成載入\`);
 }`
@@ -878,12 +878,12 @@ shadow.append(style, box);`
         category: 'extension-api',
         groupId: 'group-ctx-base',
         stability: 'stable',
-        title: '檢查是否具備指定權限',
+        title: 'ctx.hasPermission()',
         codeTitle: 'ctx.hasPermission()',
         sidebarLabel: 'hasPermission()',
         sidebarMono: true,
         badge: '方法',
-        subtitle: '檢查目前的擴充程式是否具有指定權限。',
+        subtitle: '查詢指定權限是否已授權。',
         status: {
             variant: 'free',
             label: '免權限',
@@ -892,7 +892,7 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '依據使用者授權與 `manifest.json` 宣告內容，判定特定權限字串是否已啟用。若某項功能需要額外權限，可先用此方法檢查，再決定是否啟用。'
+            '依使用者授權與 `manifest.json` 宣告，回傳指定權限字串是否已啟用。'
         ],
         syntax: `ctx.hasPermission(permissionString)`,
         parameters: [
@@ -909,7 +909,7 @@ shadow.append(style, box);`
         },
         examples: [
             {
-                label: '依權限狀態決定是否顯示提示',
+                label: '寫法',
                 code: `if (ctx.hasPermission('ui:toast')) {
     ctx.ui.toast({ content: '操作完成', type: 'info' });
 }`
@@ -927,19 +927,19 @@ shadow.append(style, box);`
     },
 
     /* ======================================================================
-       三、ctx.editor 編輯器介面
+       三、ctx.editor ctx.editor
        ====================================================================== */
     {
         id: 'ctx.editor',
         category: 'extension-api',
         groupId: 'group-ctx-editor',
         stability: 'stable',
-        title: '編輯器介面',
+        title: 'ctx.editor',
         codeTitle: 'ctx.editor',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '讀寫 simai 譜面文字、查詢選取範圍，或監聽編輯器事件。',
+        subtitle: '讀寫 simai 譜面文字、選取範圍與編輯器事件。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -948,12 +948,12 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '當擴充程式於 `manifest.json` 宣告 `editor:read` 或 `editor:write` 權限時注入此命名空間。未宣告任一編輯器權限時，`ctx.editor` 為 `undefined`。',
-            '宣告 `editor:read` 時提供 `getText()`、`getSelection()` 與 `on()`；宣告 `editor:write` 時提供 `replaceSelection()`。'
+            '在 `manifest.json` 宣告 `editor:read` 或 `editor:write` 時提供；皆未宣告時 `ctx.editor` 為 `undefined`。',
+            '`editor:read` 提供 `getText()`、`getSelection()`、`on()`；`editor:write` 提供 `replaceSelection()`。'
         ],
         tables: [
             {
-                title: 'ctx.editor 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`getText()`', '`editor:read`', '取得編輯器目前全文內容'],
@@ -978,12 +978,12 @@ shadow.append(style, box);`
         category: 'extension-api',
         groupId: 'group-ctx-editor',
         stability: 'stable',
-        title: '取得編輯器全文',
+        title: 'ctx.editor.getText()',
         codeTitle: 'ctx.editor.getText()',
         sidebarLabel: 'getText()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取編輯器中的完整 simai 譜面文字。',
+        subtitle: '編輯器中的完整 simai 譜面文字。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -992,7 +992,7 @@ shadow.append(style, box);`
             apiVersion: 'API v1'
         },
         overview: [
-            '回傳目前開啟譜面難度的編輯器純文字內容。編輯器尚未初始化時，回傳空字串。'
+            '回傳目前難度的譜面文字；編輯器未初始化時回傳空字串。'
         ],
         syntax: `ctx.editor.getText()`,
         returns: {
@@ -1001,7 +1001,7 @@ shadow.append(style, box);`
         },
         examples: [
             {
-                label: '統計目前譜面總行數與逗號數',
+                label: '寫法',
                 code: `const text = ctx.editor.getText();
 const lines = text.split(/\\r?\\n/).length;
 const beats = (text.match(/,/g) || []).length;
@@ -1023,12 +1023,12 @@ console.log({ lines, beats });`
         category: 'extension-api',
         groupId: 'group-ctx-editor',
         stability: 'stable',
-        title: '取得編輯器選取區',
+        title: 'ctx.editor.getSelection()',
         codeTitle: 'ctx.editor.getSelection()',
         sidebarLabel: 'getSelection()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取選取範圍的起點、終點與選取文字。',
+        subtitle: '選取範圍的起點、終點與文字。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1037,7 +1037,7 @@ console.log({ lines, beats });`
             apiVersion: 'API v1'
         },
         overview: [
-            '用於查詢使用者在編輯器內反白的文字區間，或取得目前游標位置索引。當未反白文字時，`start` 與 `end` 相等且 `text` 為空字串。'
+            '回傳反白區間或游標位置。未反白時 `start` 與 `end` 相等，`text` 為空字串。'
         ],
         syntax: `ctx.editor.getSelection()`,
         returns: {
@@ -1051,7 +1051,7 @@ console.log({ lines, beats });`
         },
         examples: [
             {
-                label: '讀取反白選取的 simai 片段',
+                label: '寫法',
                 code: `const selection = ctx.editor.getSelection();
 if (selection.end > selection.start) {
     console.log('已選取片段:', selection.text);
@@ -1073,12 +1073,12 @@ if (selection.end > selection.start) {
         category: 'extension-api',
         groupId: 'group-ctx-editor',
         stability: 'stable',
-        title: '監聽編輯器事件',
+        title: 'ctx.editor.on()',
         codeTitle: 'ctx.editor.on()',
         sidebarLabel: 'on()',
         sidebarMono: true,
         badge: '事件',
-        subtitle: '監聽輸入、按鍵、失焦或選取範圍變更。停用擴充程式時會自動取消監聽。',
+        subtitle: '監聽輸入、按鍵、失焦與選取範圍變更；停用時自動取消。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1087,7 +1087,7 @@ if (selection.end > selection.start) {
             apiVersion: 'API v1'
         },
         overview: [
-            '為編輯器元件註冊受控的事件監聽器，並在觸發時傳入最新的文字與游標快照。於 `keydown` 事件中額外提供按鍵屬性與預設行為攔截方法。'
+            '事件觸發時傳入最新文字與游標快照；`keydown` 另提供按鍵屬性與攔截預設行為的方法。'
         ],
         syntax: `const unsubscribe = ctx.editor.on(eventName, handler)`,
         parameters: [
@@ -1109,12 +1109,12 @@ if (selection.end > selection.start) {
             description: '取消訂閱函式。呼叫此函式可立即移除該監聽器。'
         },
         notes: [
-            '擴充程式停用或解除安裝時，系統會自動清理所有透過此介面綁定的監聽器。',
-            '回呼函式內發生的例外會被管理器隔離記錄，不會中斷編輯器主流程。'
+            '停用或解除安裝時，透過此方法綁定的監聽器自動清理。',
+            '回呼內的例外會被隔離記錄，不中斷編輯器。'
         ],
         examples: [
             {
-                label: '監聽選取區變更與按鍵輸入',
+                label: '寫法',
                 code: `const offSelection = ctx.editor.on('selectionchange', ({ selectionStart, selectionEnd }) => {
     console.log('游標範圍:', selectionStart, selectionEnd);
 });
@@ -1142,12 +1142,12 @@ const offKey = ctx.editor.on('keydown', (e) => {
         category: 'extension-api',
         groupId: 'group-ctx-editor',
         stability: 'stable',
-        title: '置換編輯器選取區文字',
+        title: 'ctx.editor.replaceSelection()',
         codeTitle: 'ctx.editor.replaceSelection()',
         sidebarLabel: 'replaceSelection()',
         sidebarMono: true,
         badge: '寫入',
-        subtitle: '用新文字取代目前選取的內容，或取代指定索引範圍內的文字。',
+        subtitle: '以新文字取代選取內容或指定索引範圍。',
         status: {
             variant: 'perm',
             label: '需要寫入權限',
@@ -1156,8 +1156,8 @@ const offKey = ctx.editor.on('keydown', (e) => {
             apiVersion: 'API v1'
         },
         overview: [
-            '透過編輯器寫入文字時，游標位置與編輯器狀態會一起更新。',
-            '省略 `start` 與 `end` 參數時，系統會自動取代使用者目前的選取區或於目前游標處插入文字。'
+            '寫入後游標位置與編輯器狀態一併更新。',
+            '省略 `start`、`end` 時取代目前選取區，或在游標處插入。'
         ],
         syntax: `ctx.editor.replaceSelection(replacement, start, end)`,
         parameters: [
@@ -1188,7 +1188,7 @@ const offKey = ctx.editor.on('keydown', (e) => {
         },
         examples: [
             {
-                label: '將選取音符加上 Break 標記',
+                label: '寫法',
                 code: `const sel = ctx.editor.getSelection();
 if (sel.text && !sel.text.includes('b')) {
     ctx.editor.replaceSelection(sel.text + 'b', sel.start, sel.end);
@@ -1207,19 +1207,19 @@ if (sel.text && !sel.text.includes('b')) {
     },
 
     /* ======================================================================
-       四、ctx.playback 播放控制介面
+       四、ctx.playback ctx.playback
        ====================================================================== */
     {
         id: 'ctx.playback',
         category: 'extension-api',
         groupId: 'group-ctx-playback',
         stability: 'stable',
-        title: '播放控制介面',
+        title: 'ctx.playback',
         codeTitle: 'ctx.playback',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '查詢播放狀態和音軌長度，或以絕對時間和相對秒數調整播放位置。',
+        subtitle: '播放狀態、音軌長度與播放位置調整。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1228,12 +1228,11 @@ if (sel.text && !sel.text.includes('b')) {
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `playback:read` 或 `playback:seek` 權限時注入此介面；若皆未宣告則為 `undefined`。',
-            '此介面常用於開發時間軸導覽輔助工具、隨時間演進的動態疊加圖層，以及與背景音樂同步的擴充機能。'
+            '宣告 `playback:read` 或 `playback:seek` 時提供；皆未宣告時為 `undefined`。',
         ],
         tables: [
             {
-                title: 'ctx.playback 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`getState()`', '`playback:read`', '讀取目前是否播放與即時時間軸秒數'],
@@ -1258,12 +1257,12 @@ if (sel.text && !sel.text.includes('b')) {
         category: 'extension-api',
         groupId: 'group-ctx-playback',
         stability: 'stable',
-        title: '讀取播放狀態快照',
+        title: 'ctx.playback.getState()',
         codeTitle: 'ctx.playback.getState()',
         sidebarLabel: 'getState()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取播放狀態、實際播放時間與全域基準時間。',
+        subtitle: '播放狀態、實際播放時間與全域基準時間。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1272,7 +1271,7 @@ if (sel.text && !sel.text.includes('b')) {
             apiVersion: 'API v1'
         },
         overview: [
-            '回傳目前播放器的即時狀態快照物件，適用於同步時間顯示、圖層動畫或播放事件校對。'
+            '回傳播放器即時狀態快照。'
         ],
         syntax: `ctx.playback.getState()`,
         returns: {
@@ -1287,7 +1286,7 @@ if (sel.text && !sel.text.includes('b')) {
         },
         examples: [
             {
-                label: '讀取目前播放秒數與狀態',
+                label: '寫法',
                 code: `const { isPlaying, isPending, realTime, globalTime } = ctx.playback.getState();
 console.log({ isPlaying, isPending, realTime, globalTime });`
             }
@@ -1307,12 +1306,12 @@ console.log({ isPlaying, isPending, realTime, globalTime });`
         category: 'extension-api',
         groupId: 'group-ctx-playback',
         stability: 'stable',
-        title: '取得音軌總長度',
+        title: 'ctx.playback.getDuration()',
         codeTitle: 'ctx.playback.getDuration()',
         sidebarLabel: 'getDuration()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取目前譜面或音軌的總長度，單位為秒。',
+        subtitle: '目前譜面或音軌總長度，秒。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1321,7 +1320,7 @@ console.log({ isPlaying, isPending, realTime, globalTime });`
             apiVersion: 'API v1'
         },
         overview: [
-            '回傳目前載入音訊或譜面時間軸的最大長度秒數，常用於計算時間軸百分比或安全跳轉邊界。'
+            '回傳已載入音訊或譜面時間軸的總長度（秒）。'
         ],
         syntax: `ctx.playback.getDuration()`,
         returns: {
@@ -1330,7 +1329,7 @@ console.log({ isPlaying, isPending, realTime, globalTime });`
         },
         examples: [
             {
-                label: '計算目前播放進度百分比',
+                label: '寫法',
                 code: `const duration = ctx.playback.getDuration();
 const { realTime } = ctx.playback.getState();
 const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
@@ -1351,12 +1350,12 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         category: 'extension-api',
         groupId: 'group-ctx-playback',
         stability: 'stable',
-        title: '跳轉至指定時間',
+        title: 'ctx.playback.seek()',
         codeTitle: 'ctx.playback.seek()',
         sidebarLabel: 'seek()',
         sidebarMono: true,
         badge: '控制',
-        subtitle: '將播放位置移至指定秒數，並同步更新畫面。',
+        subtitle: '播放位置移至指定秒數，畫面同步更新。',
         status: {
             variant: 'perm',
             label: '需要控制權限',
@@ -1365,7 +1364,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
             apiVersion: 'API v1'
         },
         overview: [
-            '設定目前播放器時間位置。系統會自動將輸入的目標時間限制在零與音軌總長度區間內，防止越界。'
+            '目標時間自動限制在 0 與音軌總長度之間。'
         ],
         syntax: `ctx.playback.seek(targetTime)`,
         parameters: [
@@ -1382,7 +1381,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         },
         examples: [
             {
-                label: '跳轉至譜面開頭或第 30 秒',
+                label: '寫法',
                 code: `ctx.playback.seek(30);`
             }
         ],
@@ -1401,12 +1400,12 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         category: 'extension-api',
         groupId: 'group-ctx-playback',
         stability: 'stable',
-        title: '相對微調播放時間',
+        title: 'ctx.playback.nudge()',
         codeTitle: 'ctx.playback.nudge()',
         sidebarLabel: 'nudge()',
         sidebarMono: true,
         badge: '控制',
-        subtitle: '以目前的播放位置為起點，向前或向後移動指定秒數。',
+        subtitle: '自目前位置向前或向後移動指定秒數。',
         status: {
             variant: 'perm',
             label: '需要控制權限',
@@ -1415,7 +1414,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
             apiVersion: 'API v1'
         },
         overview: [
-            '正值移向音軌結尾，負值移向開頭。調整後的位置限制在零秒到音軌總長度之間。'
+            '正值向結尾、負值向開頭；結果限制在 0 與音軌總長度之間。'
         ],
         syntax: `ctx.playback.nudge(deltaSeconds)`,
         parameters: [
@@ -1432,7 +1431,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         },
         examples: [
             {
-                label: '將時間軸倒退 0.25 秒',
+                label: '寫法',
                 code: `ctx.playback.nudge(-0.25);`
             }
         ],
@@ -1448,19 +1447,19 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
     },
 
     /* ======================================================================
-       五、ctx.chart 譜面讀取介面
+       五、ctx.chart ctx.chart
        ====================================================================== */
     {
         id: 'ctx.chart',
         category: 'extension-api',
         groupId: 'group-ctx-chart',
         stability: 'stable',
-        title: '譜面讀取介面',
+        title: 'ctx.chart',
         codeTitle: 'ctx.chart',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '讀取已解析譜面的唯讀快照，以及專案封面圖片的網址。',
+        subtitle: '已解析譜面的唯讀快照與專案封面網址。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1469,12 +1468,12 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `chart:read` 權限時注入此介面；未宣告時為 `undefined`。',
-            '所有透過 `ctx.chart.getSnapshot()` 取出的資料皆經過深層凍結與快取保護，防止擴充程式意外改寫主渲染器共用的音符陣列或標頭物件。'
+            '宣告 `chart:read` 時提供；未宣告時為 `undefined`。',
+            '`ctx.chart.getSnapshot()` 回傳的資料經深層凍結，不可改寫。'
         ],
         tables: [
             {
-                title: 'ctx.chart 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`getSnapshot()`', '`chart:read`', '讀取目前難度譜面解析結果的唯讀凍結快照'],
@@ -1497,12 +1496,12 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         category: 'extension-api',
         groupId: 'group-ctx-chart',
         stability: 'stable',
-        title: '取得譜面唯讀快照',
+        title: 'ctx.chart.getSnapshot()',
         codeTitle: 'ctx.chart.getSnapshot()',
         sidebarLabel: 'getSnapshot()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取目前難度的音符、標籤、譜面資料與總長度。',
+        subtitle: '目前難度的音符、標籤、譜面資料與總長度。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1511,8 +1510,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
             apiVersion: 'API v1'
         },
         overview: [
-            '系統會針對回傳的快照物件以及內部的 `maidata`、`notes`、`tags` 陣列與元素套用 `Object.freeze`。',
-            '當譜面資料、難度與總時長未變更時會直接回傳同一份快取實例，可在每幀渲染迴圈中安全呼叫而不會造成大量記憶體配置開銷。'
+            '快照與內部 `maidata`、`notes`、`tags` 陣列及元素皆以 `Object.freeze` 凍結。資料未變更時回傳同一份快取，可在每幀呼叫。',
         ],
         syntax: `ctx.chart.getSnapshot()`,
         returns: {
@@ -1528,7 +1526,7 @@ const progress = duration > 0 ? Math.min(100, (realTime / duration) * 100) : 0;`
         },
         examples: [
             {
-                label: '統計目前難度音符總數',
+                label: '寫法',
                 code: `const snapshot = ctx.chart.getSnapshot();
 console.log('難度索引:', snapshot.difficulty, '音符數:', snapshot.notes.length);`
             }
@@ -1548,12 +1546,12 @@ console.log('難度索引:', snapshot.difficulty, '音符數:', snapshot.notes.l
         category: 'extension-api',
         groupId: 'group-ctx-chart',
         stability: 'stable',
-        title: '取得專案封面圖片網址',
+        title: 'ctx.chart.getCoverImageUrl()',
         codeTitle: 'ctx.chart.getCoverImageUrl()',
         sidebarLabel: 'getCoverImageUrl()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '取得目前專案的背景或封面圖片網址。',
+        subtitle: '目前專案的背景或封面圖片網址。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1562,7 +1560,7 @@ console.log('難度索引:', snapshot.difficulty, '音符數:', snapshot.notes.l
             apiVersion: 'API v1'
         },
         overview: [
-            '提供擴充程式在自訂畫布圖層或資訊面板中顯示目前譜面封面圖片。若目前專案未設定封面圖片，則回傳 `null`。'
+            '未設定封面圖片時回傳 `null`。'
         ],
         syntax: `ctx.chart.getCoverImageUrl()`,
         returns: {
@@ -1571,7 +1569,7 @@ console.log('難度索引:', snapshot.difficulty, '音符數:', snapshot.notes.l
         },
         examples: [
             {
-                label: '讀取並載入譜面封面圖',
+                label: '寫法',
                 code: `const coverUrl = ctx.chart.getCoverImageUrl();
 if (coverUrl) {
     const img = new Image();
@@ -1591,19 +1589,19 @@ if (coverUrl) {
     },
 
     /* ======================================================================
-       五之二、ctx.project 目前專案讀取介面
+       五之二、ctx.project ctx.project
        ====================================================================== */
     {
         id: 'ctx.project',
         category: 'extension-api',
         groupId: 'group-ctx-project',
         stability: 'stable',
-        title: '目前專案讀取介面',
+        title: 'ctx.project',
         codeTitle: 'ctx.project',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '讀取目前開啟專案的唯讀快照與原始媒體資源。',
+        subtitle: '讀取目前專案的快照與媒體檔案。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1612,12 +1610,12 @@ if (coverUrl) {
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `project:read` 權限時注入此介面；未宣告時為 `undefined`。',
-            '此命名空間僅涵蓋目前開啟中的專案：與聚焦單一譜面解析快取的 `ctx.chart`、以及管理內建皮膚貼圖與音效覆寫的 `ctx.assets` 不同。未來若開放讀取本機所有已儲存專案清單或跨專案資料，將另設 `ctx.library` 命名空間與獨立權限。'
+            '需宣告 `project:read` 權限，未宣告時為 `undefined`。',
+            '只讀目前開啟的專案。譜面解析結果見 `ctx.chart`，皮膚與音效覆寫見 `ctx.assets`；跨專案讀取未開放，未來另設 `ctx.library`。'
         ],
         tables: [
             {
-                title: 'ctx.project 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`getSnapshot()`', '`project:read`', '讀取目前開啟專案的唯讀快照與完整譜面文字'],
@@ -1640,12 +1638,12 @@ if (coverUrl) {
         category: 'extension-api',
         groupId: 'group-ctx-project',
         stability: 'stable',
-        title: '取得目前專案唯讀快照',
+        title: 'ctx.project.getSnapshot()',
         codeTitle: 'ctx.project.getSnapshot()',
         sidebarLabel: 'getSnapshot()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取目前開啟專案的中繼資料、完整譜面文字與媒體存在狀態。',
+        subtitle: '回傳目前專案的資訊、完整譜面文字與媒體狀態。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1654,8 +1652,8 @@ if (coverUrl) {
             apiVersion: 'API v1'
         },
         overview: [
-            '回傳目前開啟專案的淺層凍結快照，包含專案識別碼、目前編輯器文字與即時序列化後的完整 `maidata` 字串。',
-            '由於每次呼叫皆會重新序列化完整譜面文字而未套用快取，請於事件觸發或指令執行時按需呼叫，避免在每幀渲染迴圈中使用；高頻率譜面分析請改用 `ctx.chart.getSnapshot()`。'
+            '回傳淺層凍結的快照：專案 ID、編輯器目前文字，以及序列化後的完整 `maidata` 字串。',
+            '每次呼叫都重新序列化整份譜面、沒有快取，不要在每幀迴圈裡呼叫；高頻譜面分析改用 `ctx.chart.getSnapshot()`。'
         ],
         syntax: `ctx.project.getSnapshot()`,
         returns: {
@@ -1676,7 +1674,7 @@ if (coverUrl) {
         },
         examples: [
             {
-                label: '讀取目前專案識別碼與完整譜面',
+                label: '讀取專案 ID 與完整譜面',
                 code: `const project = ctx.project.getSnapshot();
 if (project.hasAudio) {
     console.log(project.projectId, project.title, project.fullMaidata.length);
@@ -1698,12 +1696,12 @@ if (project.hasAudio) {
         category: 'extension-api',
         groupId: 'group-ctx-project',
         stability: 'stable',
-        title: '按需讀取目前專案媒體資源',
+        title: 'ctx.project.getAsset()',
         codeTitle: 'ctx.project.getAsset()',
         sidebarLabel: 'getAsset()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '依資源類型取得目前開啟專案的音訊、圖片或影片原始資料。',
+        subtitle: '依類型取得目前專案的音訊、圖片或影片原始資料。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1712,8 +1710,8 @@ if (project.hasAudio) {
             apiVersion: 'API v1'
         },
         overview: [
-            '提供擴充程式按需存取目前開啟專案所載入的背景音訊、圖片或影片檔案，避免在未用到大型影片資料時預先複製。',
-            '若傳入不在允許清單內的資源類型，或目前專案未載入該項媒體，則回傳 `null`。'
+            '呼叫時才讀取，不會預先複製大型影片資料。',
+            '類型不在允許清單內，或專案未載入該媒體時，回傳 `null`。'
         ],
         syntax: `ctx.project.getAsset(type)`,
         parameters: [
@@ -1730,7 +1728,7 @@ if (project.hasAudio) {
         },
         examples: [
             {
-                label: '讀取目前專案的背景音訊檔',
+                label: '讀取背景音訊',
                 code: `const audio = ctx.project.getAsset('audio');
 if (audio instanceof Blob) {
     const buffer = await audio.arrayBuffer();
@@ -1750,19 +1748,19 @@ if (audio instanceof Blob) {
     },
 
     /* ======================================================================
-       六、ctx.view 檢視模式介面
+       六、ctx.view ctx.view
        ====================================================================== */
     {
         id: 'ctx.view',
         category: 'extension-api',
         groupId: 'group-ctx-view',
         stability: 'stable',
-        title: '檢視模式介面',
+        title: 'ctx.view',
         codeTitle: 'ctx.view',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '查詢編輯器版面、全螢幕模式與輔助文字的顯示狀態。',
+        subtitle: '查詢編輯器版面、全螢幕與輔助文字狀態。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1771,11 +1769,11 @@ if (audio instanceof Blob) {
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `view:read` 權限時注入此介面；未宣告時為 `undefined`。'
+            '需宣告 `view:read` 權限，未宣告時為 `undefined`。'
         ],
         tables: [
             {
-                title: 'ctx.view 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`getMode()`', '`view:read`', '讀取目前編輯器檢視模式快照']
@@ -1797,12 +1795,12 @@ if (audio instanceof Blob) {
         category: 'extension-api',
         groupId: 'group-ctx-view',
         stability: 'stable',
-        title: '取得編輯器檢視模式快照',
+        title: 'ctx.view.getMode()',
         codeTitle: 'ctx.view.getMode()',
         sidebarLabel: 'getMode()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取編輯器是否隱藏，以及全螢幕、直式版面和環繞輔助文字的狀態。',
+        subtitle: '回傳編輯器隱藏、全螢幕、直式版面與輔助文字的狀態。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1811,7 +1809,7 @@ if (audio instanceof Blob) {
             apiVersion: 'API v1'
         },
         overview: [
-            '協助浮動元件或疊加圖層判斷目前的工作區排版狀態，例如在直式螢幕或隱藏編輯器全畫面預覽時自動調整版面配置。'
+            '供浮動元件或疊加圖層依目前版面調整配置。'
         ],
         syntax: `ctx.view.getMode()`,
         returns: {
@@ -1826,7 +1824,7 @@ if (audio instanceof Blob) {
         },
         examples: [
             {
-                label: '依直橫版面調整元件邏輯',
+                label: '依直橫版面調整',
                 code: `const mode = ctx.view.getMode();
 if (mode.isVerticalMode && mode.isEditorHidden) {
     console.log('目前為純畫布直式檢視');
@@ -1845,19 +1843,19 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
     },
 
     /* ======================================================================
-       七、ctx.render 渲染疊加介面
+       七、ctx.render ctx.render
        ====================================================================== */
     {
         id: 'ctx.render',
         category: 'extension-api',
         groupId: 'group-ctx-render',
        stability: 'stable',
-        title: '渲染疊加介面',
+        title: 'ctx.render',
         codeTitle: 'ctx.render',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '在畫布指定階段加入自訂 Canvas 2D 繪圖，也可將圖層納入逐幀影片匯出。',
+        subtitle: '在畫布指定階段加入自訂 Canvas 2D 繪圖，可納入影片匯出。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1866,9 +1864,9 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `render:overlay` 權限時注入此介面；未宣告時為 `undefined`。',
-            '主程式會保存並還原畫布狀態、捕捉繪圖錯誤，並監測各圖層的執行時間。',
-            '錄影匯出採用固定幀率逐幀離線渲染，而非即時螢幕畫面擷取。在 `registerOverlay` 註冊 `target: "main"` 且啟用 `includeInVideo: true` 的圖層會納入匯出影片的每一幀渲染。'
+            '需宣告 `render:overlay` 權限，未宣告時為 `undefined`。',
+            '主程式會還原畫布狀態、捕捉繪圖錯誤，並監測各圖層執行時間。',
+            '影片匯出為固定幀率逐幀渲染。`registerOverlay` 註冊 `target: "main"` 且 `includeInVideo: true` 的圖層會畫進每一幀。'
         ],
         callouts: [
             {
@@ -1883,18 +1881,18 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         ],
         tables: [
             {
-                title: 'ctx.render 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
-                    ['`registerOverlay(options)`', '`render:overlay`', '註冊畫布疊加圖層並回傳取消註冊函式'],
+                    ['`registerOverlay(options)`', '`render:overlay`', 'ctx.render.registerOverlay()並回傳取消註冊函式'],
                     ['`requestRedraw()`', '`render:overlay`', '發布重繪事件請求互動畫布立即重繪，不影響離線錄影迴圈'],
                     ['`createVideoFrameDecoder(source, options)`', '`render:overlay`', '建立受控的逐幀影片解碼器供離線匯出循序取幀']
                 ]
             }
         ],
         notes: [
-            '於離線影片渲染期間，`renderContext.isRenderingVideo` 為 `true`，`dt` 固定為 `1 / fps`，且系統會關閉 12 毫秒效能熔斷機制以免高解析度繪圖遭到中斷。',
-            '若需在每幀錄影繪製前非同步載入外部影片影格，請搭配 `prepareVideoFrame` 鉤子與 `createVideoFrameDecoder()`。'
+            '離線渲染時 `renderContext.isRenderingVideo` 為 `true`、`dt` 固定為 `1 / fps`，12 毫秒效能熔斷停用。',
+            '每幀繪製前要非同步載入影片影格，用 `prepareVideoFrame` 搭配 `createVideoFrameDecoder()`。'
         ],
         summary: {
             namespace: 'ctx.render',
@@ -1911,12 +1909,12 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         category: 'extension-api',
         groupId: 'group-ctx-render',
         stability: 'stable',
-        title: '註冊畫布疊加圖層',
+        title: 'ctx.render.registerOverlay()',
         codeTitle: 'ctx.render.registerOverlay()',
         sidebarLabel: 'registerOverlay()',
         sidebarMono: true,
         badge: '渲染',
-        subtitle: '在主畫布、視覺化編輯器或底部預覽軌道註冊繪圖回呼，並指定圖層是否納入影片匯出。',
+        subtitle: '在主畫布、視覺化編輯器或預覽軌道註冊繪圖回呼，可指定是否納入影片匯出。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -1925,8 +1923,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             apiVersion: 'API v1'
         },
         overview: [
-            '在 `SimaiRenderer`、`SimaiVisualEditor` 或 `SimaiPreviewRenderer` 的繪製管線特定階段插入自訂繪圖邏輯。註冊或註銷時系統會自動發布 `canvas:redraw` 事件更新畫面。',
-            '每個圖層的 `draw` 呼叫前後，底層皆會自動執行 `ctx.save()` 與 `finally` 中的 `ctx.restore()` 進行狀態隔離，並以 `try...catch` 包裹防止例外中斷主迴圈。'
+            '在 `SimaiRenderer`、`SimaiVisualEditor`、`SimaiPreviewRenderer` 的指定階段插入繪圖。註冊或註銷時自動發布 `canvas:redraw`。',
+            '每次 `draw` 前後自動 `ctx.save()`／`finally` 中 `ctx.restore()`，並以 `try...catch` 包裹，例外不會中斷主迴圈。'
         ],
         syntax: `const unregister = ctx.render.registerOverlay(options)`,
         parameters: [
@@ -1954,7 +1952,7 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
                         type: 'string',
                         required: false,
                         defaultValue: "'afterNotes'",
-                        description: '繪製階段名稱。若傳入目標畫布不支援的階段，系統將拋出 `TypeError`。'
+                        description: '繪製階段。若傳入目標畫布不支援的階段，系統將拋出 `TypeError`。'
                     },
                     {
                         name: 'order',
@@ -1992,8 +1990,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         },
         tables: [
             {
-                title: '主畫布 main 支援的繪製階段，依底層至頂層順序',
-                columns: ['階段名稱', '繪製時機說明'],
+                title: 'main 繪製階段（底層至頂層）',
+                columns: ['階段', '繪製時機'],
                 rows: [
                     ['`afterClear`', '清除畫布後、煙火與外框輪廓前'],
                     ['`beforeNotes`', '外框輪廓後、感應區前'],
@@ -2006,8 +2004,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
                 ]
             },
             {
-                title: '視覺化編輯器 visual 支援的繪製階段，依底層至頂層順序',
-                columns: ['階段名稱', '繪製時機說明'],
+                title: 'visual 繪製階段（底層至頂層）',
+                columns: ['階段', '繪製時機'],
                 rows: [
                     ['`beforeNotes`', '背景、波形、標籤與時間基準線後、音符前'],
                     ['`afterNoteObjects`', '音符本體後、選取框與預覽標記前'],
@@ -2015,8 +2013,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
                 ]
             },
             {
-                title: '底部預覽軌道 preview 支援的繪製階段，依底層至頂層順序',
-                columns: ['階段名稱', '繪製時機說明'],
+                title: 'preview 繪製階段（底層至頂層）',
+                columns: ['階段', '繪製時機'],
                 rows: [
                     ['`beforeNotes`', '波形、切分線與節拍線後、音符前'],
                     ['`afterNoteObjects`', '音符本體後、游標指針與選取範圍前'],
@@ -2024,8 +2022,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
                 ]
             },
             {
-                title: '傳入 draw(renderContext) 的物件欄位',
-                columns: ['欄位名稱', '型別', '說明'],
+                title: 'draw(renderContext) 欄位',
+                columns: ['欄位', '型別', '說明'],
                 rows: [
                     ['`ctx`', '`CanvasRenderingContext2D`', 'Canvas 2D 渲染上下文'],
                     ['`width`', '`number`', '目標畫布像素寬度'],
@@ -2038,7 +2036,7 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
                     ['`isPlaying`', '`boolean`', '目前是否處於播放狀態'],
                     ['`isRenderingVideo`', '`boolean`', '是否處於影片匯出渲染期間，由主畫布提供'],
                     ['`target`', '`string`', '目前繪圖目標畫布，為 `main`、`visual` 或 `preview`'],
-                    ['`phase`', '`string`', '目前繪圖階段名稱']
+                    ['`phase`', '`string`', '目前繪圖階段']
                 ]
             }
         ],
@@ -2055,13 +2053,13 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             }
         ],
         notes: [
-            '僅 `target: "main"` 且設定 `includeInVideo: true` 的圖層會於匯出影片時執行繪製與 `prepareVideoFrame`。',
-            '`prepareVideoFrame` 僅接收 `{ globalTime, frameIndex, frameCount, dt, width, height, signal }`，請於非同步工作前後檢查 `signal?.aborted`，確保使用者取消錄影時立即中止。',
-            '擴充停用或卸載時系統會自動註銷圖層並觸發 `canvas:redraw` 事件。'
+            '只有 `target: "main"` 且 `includeInVideo: true` 的圖層會在匯出時繪製並執行 `prepareVideoFrame`。',
+            '`prepareVideoFrame` 只收到 `{ globalTime, frameIndex, frameCount, dt, width, height, signal }`；非同步工作前後檢查 `signal?.aborted`，取消錄影時立即中止。',
+            '擴充程式停用或卸載時自動註銷圖層，並觸發 `canvas:redraw`。'
         ],
         examples: [
             {
-                label: '於主畫布外框後繪製自訂發光環',
+                label: '在外框後繪製發光環',
                 code: `const unregister = ctx.render.registerOverlay({
     target: 'main',
     phase: 'afterBorder',
@@ -2097,12 +2095,12 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         category: 'extension-api',
         groupId: 'group-ctx-render',
        stability: 'stable',
-        title: '請求畫布立即重繪',
+        title: 'ctx.render.requestRedraw()',
         codeTitle: 'ctx.render.requestRedraw()',
         sidebarLabel: 'requestRedraw()',
         sidebarMono: true,
         badge: '渲染',
-        subtitle: '要求畫布重繪，讓暫停播放時也能顯示更新後的圖層。',
+        subtitle: '要求畫布重繪，暫停播放時也能更新圖層。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2111,8 +2109,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             apiVersion: 'API v1'
         },
         overview: [
-            '當音軌處於暫停狀態而擴充程式內部狀態或設定變更時，可呼叫此方法觸發主渲染器與預覽畫布進行單次重繪。',
-            '離線影片錄影採用逐幀控制迴圈繪製，不會監聽或響應 `requestRedraw()` 觸發的 `canvas:redraw` 事件。'
+            '暫停狀態下狀態或設定變更時呼叫，主畫布與預覽畫布各重繪一次。',
+            '離線錄影逐幀繪製，不響應 `requestRedraw()` 的 `canvas:redraw` 事件。'
         ],
         syntax: `ctx.render.requestRedraw()`,
         returns: {
@@ -2120,12 +2118,12 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             description: '無回傳值。'
         },
         notes: [
-            '內部直接發布 `canvas:redraw` 事件，並依賴主編輯器既有的繪製排程執行即時畫面更新。',
-            '在逐幀離線錄影期間不應於 `draw()` 內部呼叫此方法，以免多餘事件干擾主畫面。'
+            '實作是發布 `canvas:redraw` 事件，由編輯器既有排程重繪。',
+            '離線錄影期間不要在 `draw()` 內呼叫。'
         ],
         examples: [
             {
-                label: '變更設定後觸發重繪',
+                label: '設定變更後重繪',
                 code: `ctx.render.requestRedraw();`
             }
         ],
@@ -2144,12 +2142,12 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         category: 'extension-api',
         groupId: 'group-ctx-render',
         stability: 'stable',
-        title: '建立逐幀影片解碼器',
+        title: 'ctx.render.createVideoFrameDecoder()',
         codeTitle: 'ctx.render.createVideoFrameDecoder()',
         sidebarLabel: 'createVideoFrameDecoder()',
         sidebarMono: true,
         badge: '渲染',
-        subtitle: '為離線匯出建立影片解碼器，依時間取得影格，並處理循環播放與資源釋放。',
+        subtitle: '建立離線匯出用的影片解碼器，依時間取影格，含循環與資源釋放。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2158,8 +2156,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             apiVersion: 'API v1'
         },
         overview: [
-            '供需要將外部影片整合進離線錄影匯出的擴充程式使用，內部會自動維護循序影格迭代器推進、循環回繞與跳轉重建，避免直接以 `video.currentTime` 逐幀跳轉導致匯出緩慢。',
-            '若圖層僅使用 Canvas 畫筆繪製圖形或繪製靜態圖片，只需在 `registerOverlay` 設定 `includeInVideo: true` 並於 `draw` 依 `globalTime` 繪圖即可，無需呼叫此方法。'
+            '把外部影片畫進匯出影片時使用。內部維護影格迭代器、循環與跳轉重建，避免用 `video.currentTime` 逐幀跳轉拖慢匯出。',
+            '只畫圖形或靜態圖片時不需此方法，`registerOverlay` 設 `includeInVideo: true` 並在 `draw` 依 `globalTime` 繪圖即可。'
         ],
         syntax: `const decoder = await ctx.render.createVideoFrameDecoder(source, options)`,
         parameters: [
@@ -2203,8 +2201,8 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
         },
         tables: [
             {
-                title: '解碼器回傳介面與方法',
-                columns: ['屬性或方法', '型別', '說明'],
+                title: '回傳物件',
+                columns: ['屬性／方法', '型別', '說明'],
                 rows: [
                     ['`duration`', '`number`', '影片總長度秒數'],
                     ['`getFrameAt(time, callOptions)`', '`Function`', '非同步函式，依目標秒數 `time` 與選填 `{ endBehavior }` 回傳影格物件 `{ canvas, timestamp, duration, width, height }` 或 `null`'],
@@ -2223,12 +2221,12 @@ if (mode.isVerticalMode && mode.isEditorHidden) {
             }
         ],
         notes: [
-            '順向取幀會直接推進底層 `CanvasSink` 迭代器；若時間倒退或向前跳轉超過 2 秒，解碼器會自動重建迭代器。',
-            '擴充停用或卸載時系統會自動呼叫 `dispose()` 回收資源；非影片匯出時的即時預覽畫面若使用 `<video>` 元素，在 iOS WebKit 上應配合 `playsInline`、`webkit-playsinline` 與靜音設定以確保內嵌播放正常。'
+            '順向取幀推進 `CanvasSink` 迭代器；時間倒退或向前跳超過 2 秒時自動重建。',
+            '停用或卸載時自動呼叫 `dispose()`。即時預覽用 `<video>` 時，iOS WebKit 需 `playsInline`、`webkit-playsinline` 與靜音才能內嵌播放。'
         ],
         examples: [
             {
-                label: '搭配 prepareVideoFrame 進行離線逐幀繪製',
+                label: '搭配 prepareVideoFrame 逐幀繪製',
                 code: `const decoder = await ctx.render.createVideoFrameDecoder(videoFile, {
     endBehavior: 'loop',
     width: 320
@@ -2265,19 +2263,19 @@ ctx.render.registerOverlay({
     },
 
     /* ======================================================================
-       八、ctx.commands 指令註冊介面
+       八、ctx.commands ctx.commands
        ====================================================================== */
     {
         id: 'ctx.commands',
         category: 'extension-api',
         groupId: 'group-ctx-commands',
         stability: 'stable',
-        title: '指令註冊介面',
+        title: 'ctx.commands',
         codeTitle: 'ctx.commands',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '在全域指令中心註冊擴充程式專屬的指令。',
+        subtitle: '在指令中心註冊擴充程式的指令。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2286,12 +2284,12 @@ ctx.render.registerOverlay({
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `commands:register` 權限時注入此介面；未宣告時為 `undefined`。',
-            '註冊的指令可與頂欄選單項目綁定，並強制以 `ext.${extensionId}.` 作為命名空間前綴隔離。'
+            '需宣告 `commands:register` 權限，未宣告時為 `undefined`。',
+            '指令可綁定頂欄選單項目，名稱強制加 `ext.${extensionId}.` 前綴。'
         ],
         tables: [
             {
-                title: 'ctx.commands 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`register(localCommandId, handler, meta)`', '`commands:register`', '註冊擴充專屬指令並回傳註銷函式']
@@ -2313,12 +2311,12 @@ ctx.render.registerOverlay({
         category: 'extension-api',
         groupId: 'group-ctx-commands',
         stability: 'stable',
-        title: '註冊命名空間自訂指令',
+        title: 'ctx.commands.register()',
         codeTitle: 'ctx.commands.register()',
         sidebarLabel: 'register()',
         sidebarMono: true,
         badge: '註冊',
-        subtitle: '註冊指令及其執行函式。主程式會在指令名稱前加上擴充程式的命名空間。',
+        subtitle: '註冊指令與執行函式，名稱自動加命名空間前綴。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2327,7 +2325,7 @@ ctx.render.registerOverlay({
             apiVersion: 'API v1'
         },
         overview: [
-            '系統會自動將傳入的本地指令名稱組合為 `ext.${extensionId}.${localCommandId}`，避免覆寫主程式指令，或與其他擴充程式的指令同名。'
+            '本地名稱自動組成 `ext.${extensionId}.${localCommandId}`，不會覆寫主程式或其他擴充程式的指令。'
         ],
         syntax: `const unregister = ctx.commands.register(localCommandId, handler, meta = {})`,
         parameters: [
@@ -2356,11 +2354,11 @@ ctx.render.registerOverlay({
             description: '清理函式。呼叫後可提前註銷該指令。'
         },
         notes: [
-            '擴充停用時系統會自動註銷所有透過此介面註冊的指令。'
+            '停用時自動註銷以此註冊的指令。'
         ],
         examples: [
             {
-                label: '註冊指令並綁定至頂欄選單',
+                label: '註冊指令並綁定選單',
                 code: `const offCmd = ctx.commands.register('openPanel', ({ anchorEl }) => {
     ctx.ui.openPopover({ title: '設定', schema: [], anchorEl });
 }, { title: '開啟擴充程式設定' });
@@ -2384,19 +2382,19 @@ ctx.ui.registerMenuItem({
     },
 
     /* ======================================================================
-       九、ctx.events 事件訂閱介面
+       九、ctx.events ctx.events
        ====================================================================== */
     {
         id: 'ctx.events',
         category: 'extension-api',
         groupId: 'group-ctx-events',
         stability: 'stable',
-        title: '事件訂閱介面',
+        title: 'ctx.events',
         codeTitle: 'ctx.events',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '監聽主程式開放的生命週期與狀態變更事件。',
+        subtitle: '訂閱主程式開放的生命週期與狀態事件。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2405,11 +2403,11 @@ ctx.ui.registerMenuItem({
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `events:subscribe` 權限時注入此介面；未宣告時為 `undefined`。'
+            '需宣告 `events:subscribe` 權限，未宣告時為 `undefined`。'
         ],
         tables: [
             {
-                title: 'ctx.events 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`on(eventName, callback)`', '`events:subscribe`', '訂閱白名單系統事件並回傳取消訂閱函式']
@@ -2431,12 +2429,12 @@ ctx.ui.registerMenuItem({
         category: 'extension-api',
         groupId: 'group-ctx-events',
         stability: 'stable',
-        title: '訂閱白名單事件',
+        title: 'ctx.events.on()',
         codeTitle: 'ctx.events.on()',
         sidebarLabel: 'on()',
         sidebarMono: true,
         badge: '事件',
-        subtitle: '訂閱指定的系統事件，例如專案載入、譜面解碼、播放狀態或設定變更。',
+        subtitle: '訂閱系統事件，如專案載入、譜面解碼、播放狀態、設定變更。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2445,7 +2443,7 @@ ctx.ui.registerMenuItem({
             apiVersion: 'API v1'
         },
         overview: [
-            '僅允許訂閱開放白名單所列的系統事件。訂閱未開放的事件時，主程式會在主控台顯示警告，並回傳不執行任何操作的函式。'
+            '只能ctx.events.on()。訂閱未開放事件時主控台警告，並回傳無作用的函式。'
         ],
         syntax: `const off = ctx.events.on(eventName, callback)`,
         parameters: [
@@ -2468,7 +2466,7 @@ ctx.ui.registerMenuItem({
         },
         examples: [
             {
-                label: '監聽譜面重新解碼事件',
+                label: '監聽譜面重新解碼',
                 code: `const off = ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
     console.log('目前難度音符總數:', difficulty, noteCount);
 });`
@@ -2486,19 +2484,19 @@ ctx.ui.registerMenuItem({
     },
 
     /* ======================================================================
-       十、ctx.ui 使用者介面
+       十、ctx.ui ctx.ui
        ====================================================================== */
     {
         id: 'ctx.ui',
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '使用者介面',
+        title: 'ctx.ui',
         codeTitle: 'ctx.ui',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '顯示通知、加入頂欄選單項目，或建立設定面板與浮動元件。',
+        subtitle: '通知、頂欄選單項目、設定面板與浮動元件。',
         status: {
             variant: 'perm',
             label: '細粒度 UI 權限',
@@ -2507,18 +2505,18 @@ ctx.ui.registerMenuItem({
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `ui:toast`、`ui:menu`、`ui:popover` 或 `ui:overlay` 任一權限時注入 `ctx.ui`。物件只提供已授權的方法。'
+            '宣告 `ui:toast`、`ui:menu`、`ui:popover`、`ui:overlay` 任一權限時提供 `ctx.ui`，只含已授權的方法。'
         ],
         tables: [
             {
-                title: 'ctx.ui 方法與權限對照',
+                title: '方法與權限',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
-                    ['`toast(options)`', '`ui:toast`', '顯示全域通知'],
+                    ['`toast(options)`', '`ui:toast`', 'ctx.ui.toast()'],
                     ['`registerMenuItem(item)`', '`ui:menu`', '於頂欄拼圖選單註冊二級選單項目'],
                     ['`openPopover(options)`', '`ui:popover`', '開啟宣告式設定彈窗'],
                     ['`closePopover()`', '`ui:popover`', '關閉目前開啟的擴充設定彈窗'],
-                    ['`getSettings(schema)`', '`ui:popover`', '讀取並自動補全預設值的隔離設定物件'],
+                    ['`getSettings(schema)`', '`ui:popover`', '讀取並自動補全預設的隔離設定物件'],
                     ['`createFloatingWidget(options)`', '`ui:overlay`', '建立受控頁面浮動元件容器']
                 ]
             }
@@ -2538,12 +2536,12 @@ ctx.ui.registerMenuItem({
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '顯示全域通知',
+        title: 'ctx.ui.toast()',
         codeTitle: 'ctx.ui.toast()',
         sidebarLabel: 'toast()',
         sidebarMono: true,
         badge: '介面',
-        subtitle: '透過主程式的通知系統顯示簡短訊息。',
+        subtitle: '以主程式通知系統顯示簡短訊息。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2552,8 +2550,8 @@ ctx.ui.registerMenuItem({
             apiVersion: 'API v1'
         },
         overview: [
-            '通知顯示於畫面左上方，開啟對話框時會調整顯示位置。可傳入純文字或通知設定物件。',
-            '系統會自動在提示元素上標記 `dataset.extensionId`（及 `_extensionId`）供識別來源，並於擴充程式停用時自動關閉尚未消失的提示。'
+            '顯示於畫面左上方，對話框開啟時調整位置。參數可為純文字或設定物件。',
+            '提示元素標記 `dataset.extensionId`（及 `_extensionId`）識別來源；停用時自動關閉未消失的提示。'
         ],
         syntax: `const controller = ctx.ui.toast(options)`,
         parameters: [
@@ -2577,7 +2575,7 @@ ctx.ui.registerMenuItem({
         },
         examples: [
             {
-                label: '顯示成功通知並透過控制器更新或關閉通知',
+                label: '顯示通知並更新／關閉',
                 code: `const toast = ctx.ui.toast({
     id: 'render-status',
     title: '自訂渲染',
@@ -2605,12 +2603,12 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '註冊頂欄擴充選單項目',
+        title: 'ctx.ui.registerMenuItem()',
         codeTitle: 'ctx.ui.registerMenuItem()',
         sidebarLabel: 'registerMenuItem()',
         sidebarMono: true,
         badge: '介面',
-        subtitle: '在頂欄的擴充程式子選單中加入可執行的項目。',
+        subtitle: '在頂欄擴充程式子選單加入項目。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2619,7 +2617,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '系統會於頂欄拼圖選單自動為每個有註冊項目的擴充產生折疊或二級選單群組，並支援透過 `labelKey` 自動綁定多語系翻譯。'
+            '頂欄拼圖選單會為每個有註冊項目的擴充程式建立群組；`labelKey` 可綁定多語系翻譯。'
         ],
         syntax: `const unregister = ctx.ui.registerMenuItem(item)`,
         parameters: [
@@ -2643,7 +2641,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         },
         examples: [
             {
-                label: '註冊開啟設定彈窗的選單項目',
+                label: '註冊開啟設定面板的項目',
                 code: `ctx.ui.registerMenuItem({
     id: 'config',
     label: '參數設定',
@@ -2672,12 +2670,12 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '開啟宣告式設定面板',
+        title: 'ctx.ui.openPopover()',
         codeTitle: 'ctx.ui.openPopover()',
         sidebarLabel: 'openPopover()',
         sidebarMono: true,
         badge: '彈窗',
-        subtitle: '依欄位定義開啟設定面板。主程式負責繪製表單與儲存設定。',
+        subtitle: '依欄位定義開啟設定面板，表單繪製與儲存由主程式處理。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2686,7 +2684,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '由主程式統一渲染表單控制項與原站樣式，並自動於底部提供「重設為預設值」按鈕。資料隔離儲存於 `wmcx_ext_settings_${extensionId}`。'
+            '表單與樣式由主程式渲染，底部附「重設為預設」。設定存於 `wmcx_ext_settings_${extensionId}`。'
         ],
         syntax: `const popover = ctx.ui.openPopover(options)`,
         parameters: [
@@ -2713,7 +2711,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         },
         examples: [
             {
-                label: '開啟設定面板並即時同步選項',
+                label: '開啟設定面板並同步選項',
                 code: `ctx.ui.openPopover({
     title: '外觀調節',
     schema: [
@@ -2741,12 +2739,12 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '關閉擴充設定面板',
+        title: 'ctx.ui.closePopover()',
         codeTitle: 'ctx.ui.closePopover()',
         sidebarLabel: 'closePopover()',
         sidebarMono: true,
         badge: '彈窗',
-        subtitle: '若目前顯示的是這個擴充程式的設定面板，關閉面板並移除背景遮罩。',
+        subtitle: '關閉此擴充程式的設定面板與背景遮罩。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2755,7 +2753,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '用於關閉此擴充程式開啟的設定面板。若目前開啟的是其他擴充或主程式彈窗，則不會受影響。'
+            '只關閉此擴充程式的面板；其他擴充程式或主程式的彈窗不受影響。'
         ],
         syntax: `ctx.ui.closePopover()`,
         returns: {
@@ -2764,7 +2762,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         },
         examples: [
             {
-                label: '完成動作後自動關閉設定面板',
+                label: '完成後關閉面板',
                 code: `ctx.ui.closePopover();`
             }
         ],
@@ -2783,21 +2781,21 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '讀取擴充設定值',
+        title: 'ctx.ui.getSettings()',
         codeTitle: 'ctx.ui.getSettings()',
         sidebarLabel: 'getSettings()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取此擴充程式已儲存的設定，缺少的欄位使用綱要中的預設值。',
+        subtitle: '讀取已儲存的設定，缺漏欄位用欄位定義的預設。',
         status: {
             variant: 'perm',
             label: '需要權限',
             permissions: ['ui:popover'],
-            envs: ['預設值回填', '記憶體降級保護'],
+            envs: ['預設回填', '記憶體降級保護'],
             apiVersion: 'API v1'
         },
         overview: [
-            '通常於 `activate(ctx)` 啟動階段呼叫一次以取得完整初始化設定。當瀏覽器無法存取 `localStorage` 時，底層會自動降級為記憶體快取。'
+            '通常在 `activate(ctx)` 呼叫一次取得初始化設定。`localStorage` 不可用時改用記憶體快取。'
         ],
         syntax: `const settings = ctx.ui.getSettings(schema = [])`,
         parameters: [
@@ -2815,7 +2813,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
         },
         examples: [
             {
-                label: '於擴充啟動時讀取設定並套用預設值',
+                label: '啟動時讀取設定',
                 code: `const SETTINGS_SCHEMA = [
     { key: 'enabled', type: 'boolean', default: true, label: '啟用' },
     { key: 'blurRadius', type: 'number', default: 14, label: '模糊半徑' }
@@ -2839,12 +2837,12 @@ const settings = ctx.ui.getSettings(SETTINGS_SCHEMA);`
         category: 'extension-api',
         groupId: 'group-ctx-ui',
         stability: 'stable',
-        title: '建立浮動元件容器',
+        title: 'ctx.ui.createFloatingWidget()',
         codeTitle: 'ctx.ui.createFloatingWidget()',
         sidebarLabel: 'createFloatingWidget()',
         sidebarMono: true,
         badge: '介面',
-        subtitle: '在頁面上建立浮動元件容器。停用擴充程式時，主程式會移除容器。',
+        subtitle: 'ctx.ui.createFloatingWidget()，停用時由主程式移除。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2853,8 +2851,8 @@ const settings = ctx.ui.getSettings(SETTINGS_SCHEMA);`
             apiVersion: 'API v1'
         },
         overview: [
-            '建立帶有 `.extension-floating-widget` 樣式規則的 DOM 掛載容器。開啟系統彈窗時，此容器會處於 `.popup-backdrop` 模糊遮罩下方，不遮蔽系統操作視窗。',
-            '建議於回傳的 `element` 上掛載 Shadow DOM，確保擴充程式樣式與主站完全隔離。'
+            '容器帶 `.extension-floating-widget` 樣式。系統彈窗開啟時位於 `.popup-backdrop` 遮罩下方，不遮擋系統視窗。',
+            '建議在回傳的 `element` 上掛載 Shadow DOM，隔離樣式。'
         ],
         syntax: `const widget = ctx.ui.createFloatingWidget(options = {})`,
         parameters: [
@@ -2880,7 +2878,7 @@ const settings = ctx.ui.getSettings(SETTINGS_SCHEMA);`
         },
         examples: [
             {
-                label: '建立附帶 Shadow DOM 的浮動計時面板',
+                label: '建立 Shadow DOM 浮動面板',
                 code: `const widget = ctx.ui.createFloatingWidget({ id: 'timer', position: 'right' });
 const shadow = widget.element.attachShadow({ mode: 'open' });
 const text = document.createElement('div');
@@ -2900,19 +2898,19 @@ shadow.appendChild(text);`
     },
 
     /* ======================================================================
-       十一、ctx.storage 資料儲存介面
+       十一、ctx.storage ctx.storage
        ====================================================================== */
     {
         id: 'ctx.storage',
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '資料儲存介面',
+        title: 'ctx.storage',
         codeTitle: 'ctx.storage',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '在擴充程式專屬的儲存空間中讀取、寫入或刪除資料。',
+        subtitle: '在擴充程式專屬空間讀寫、刪除資料。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2921,15 +2919,15 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `storage` 權限時注入此介面；未宣告時為 `undefined`。',
-            '資料依擴充程式識別碼存放於 `localStorage` 的 `wmcx_ext_data_<id>` 欄位中，解除安裝擴充程式時系統會自動移除對應資料與設定。此為邏輯命名空間隔離，請勿儲存敏感密碼或明文機密。'
+            '需宣告 `storage` 權限，未宣告時為 `undefined`。',
+            '資料存於 `localStorage` 的 `wmcx_ext_data_<id>`，解除安裝時自動移除。僅為命名空間隔離，不要存密碼或機密。'
         ],
         tables: [
             {
-                title: 'ctx.storage 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
-                    ['`get(key, defaultValue)`', '`storage`', '讀取指定鍵的資料，不存在時回傳預設值'],
+                    ['`get(key, defaultValue)`', '`storage`', '讀取指定鍵的資料，不存在時回傳預設'],
                     ['`set(key, value)`', '`storage`', '寫入可 JSON 序列化的資料至隔離空間'],
                     ['`remove(key)`', '`storage`', '移除指定鍵的資料'],
                     ['`clear()`', '`storage`', '清空目前擴充在隔離儲存區內的所有資料'],
@@ -2952,12 +2950,12 @@ shadow.appendChild(text);`
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '讀取隔離儲存資料',
+        title: 'ctx.storage.get()',
         codeTitle: 'ctx.storage.get()',
         sidebarLabel: 'get()',
         sidebarMono: true,
         badge: '唯讀',
-        subtitle: '讀取指定鍵的值。若鍵不存在，回傳呼叫時指定的預設值。',
+        subtitle: '讀取指定鍵的值，鍵不存在時回傳指定的預設。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -2966,12 +2964,12 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '從此擴充程式的儲存區讀取資料，將 JSON 還原為原來的值。'
+            '從儲存區讀取並將 JSON 還原為原值。'
         ],
         syntax: `ctx.storage.get(key, defaultValue = null)`,
         parameters: [
             { name: 'key', type: 'string', required: true, description: '儲存鍵名。' },
-            { name: 'defaultValue', type: 'any', required: false, defaultValue: 'null', description: '當鍵不存在時回傳的備援預設值。' }
+            { name: 'defaultValue', type: 'any', required: false, defaultValue: 'null', description: '當鍵不存在時回傳的備援預設。' }
         ],
         returns: {
             type: 'any',
@@ -2979,7 +2977,7 @@ shadow.appendChild(text);`
         },
         examples: [
             {
-                label: '讀取歷史紀錄清單',
+                label: '讀取歷史紀錄',
                 code: `const presets = ctx.storage.get('presets', []);`
             }
         ],
@@ -2998,12 +2996,12 @@ shadow.appendChild(text);`
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '寫入隔離儲存資料',
+        title: 'ctx.storage.set()',
         codeTitle: 'ctx.storage.set()',
         sidebarLabel: 'set()',
         sidebarMono: true,
         badge: '寫入',
-        subtitle: '將資料序列化為 JSON，寫入此擴充程式的儲存空間。',
+        subtitle: '將資料序列化為 JSON 後寫入儲存空間。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -3012,7 +3010,7 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '將數值寫入擴充專屬的持久化儲存物件中。僅支援可安全進行 JSON 序列化的資料結構。'
+            '只支援可 JSON 序列化的資料。'
         ],
         syntax: `ctx.storage.set(key, value)`,
         parameters: [
@@ -3025,7 +3023,7 @@ shadow.appendChild(text);`
         },
         examples: [
             {
-                label: '儲存使用者自訂預設集',
+                label: '儲存自訂預設集',
                 code: `ctx.storage.set('lastUsedMode', 'compact');`
             }
         ],
@@ -3044,7 +3042,7 @@ shadow.appendChild(text);`
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '移除隔離儲存項目',
+        title: 'ctx.storage.remove()',
         codeTitle: 'ctx.storage.remove()',
         sidebarLabel: 'remove()',
         sidebarMono: true,
@@ -3058,7 +3056,7 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '從擴充專屬儲存區刪除指定的鍵名與其對應內容。'
+            '刪除指定鍵與其值。'
         ],
         syntax: `ctx.storage.remove(key)`,
         parameters: [
@@ -3070,7 +3068,7 @@ shadow.appendChild(text);`
         },
         examples: [
             {
-                label: '刪除特定快取鍵',
+                label: '寫法',
                 code: `ctx.storage.remove('tempDraft');`
             }
         ],
@@ -3089,7 +3087,7 @@ shadow.appendChild(text);`
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '清空隔離儲存空間',
+        title: 'ctx.storage.clear()',
         codeTitle: 'ctx.storage.clear()',
         sidebarLabel: 'clear()',
         sidebarMono: true,
@@ -3103,7 +3101,7 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '清空所有寫入於 `wmcx_ext_data_<id>` 的鍵值資料，不影響其他擴充程式或主程式設定。'
+            '清空此擴充程式的全部鍵值（`wmcx_ext_data_<id>`），不影響其他擴充程式與編輯器設定。'
         ],
         syntax: `ctx.storage.clear()`,
         returns: {
@@ -3112,7 +3110,7 @@ shadow.appendChild(text);`
         },
         examples: [
             {
-                label: '重設所有擴充程式內部狀態',
+                label: '寫法',
                 code: `ctx.storage.clear();`
             }
         ],
@@ -3131,7 +3129,7 @@ shadow.appendChild(text);`
         category: 'extension-api',
         groupId: 'group-ctx-storage',
         stability: 'stable',
-        title: '列出已儲存鍵名',
+        title: 'ctx.storage.keys()',
         codeTitle: 'ctx.storage.keys()',
         sidebarLabel: 'keys()',
         sidebarMono: true,
@@ -3145,7 +3143,7 @@ shadow.appendChild(text);`
             apiVersion: 'API v1'
         },
         overview: [
-            '回傳字串陣列，列出此擴充程式目前已寫入儲存區的所有鍵名。'
+            '回傳已儲存的全部鍵名，字串陣列。'
         ],
         syntax: `ctx.storage.keys()`,
         returns: {
@@ -3154,7 +3152,7 @@ shadow.appendChild(text);`
         },
         examples: [
             {
-                label: '檢視目前所有儲存鍵',
+                label: '寫法',
                 code: `const allKeys = ctx.storage.keys();
 console.log('儲存鍵數目:', allKeys.length);`
             }
@@ -3171,19 +3169,19 @@ console.log('儲存鍵數目:', allKeys.length);`
     },
 
     /* ======================================================================
-       十二、ctx.i18n 國際化多語系介面
+       十二、ctx.i18n ctx.i18n
        ====================================================================== */
     {
         id: 'ctx.i18n',
         category: 'extension-api',
         groupId: 'group-ctx-i18n',
         stability: 'stable',
-        title: '國際化多語系介面',
+        title: 'ctx.i18n',
         codeTitle: 'ctx.i18n',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '註冊擴充程式的翻譯，並依目前的介面語言查詢文字。',
+        subtitle: '註冊翻譯文字，依目前介面語言查詢。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -3192,12 +3190,12 @@ console.log('儲存鍵數目:', allKeys.length);`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `i18n:register` 權限時注入此介面；未宣告時為 `undefined`。',
-            '所有翻譯鍵自動綁定於 `ext.${extensionId}.` 命名空間下，搭配選單項目與設定面板的 `labelKey`、`placeholderKey` 與 `noticeKey` 時可直接填寫本地鍵名，系統會優先於該命名空間解析並支援語言即時熱更新。'
+            '需宣告 `i18n:register` 權限，未宣告時為 `undefined`。',
+            '翻譯鍵自動加上 `ext.${extensionId}.` 前綴。選單與設定面板的 `labelKey`、`placeholderKey`、`noticeKey` 直接填本地鍵名即可；語言切換時即時更新。'
         ],
         tables: [
             {
-                title: 'ctx.i18n 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`registerTranslations(localeMap)`', '`i18n:register`', '註冊各語系翻譯字典至擴充命名空間'],
@@ -3220,12 +3218,12 @@ console.log('儲存鍵數目:', allKeys.length);`
         category: 'extension-api',
         groupId: 'group-ctx-i18n',
         stability: 'stable',
-        title: '註冊擴充多語系詞典',
+        title: 'ctx.i18n.registerTranslations()',
         codeTitle: 'ctx.i18n.registerTranslations()',
         sidebarLabel: 'registerTranslations()',
         sidebarMono: true,
         badge: '註冊',
-        subtitle: '按語言代碼註冊翻譯。停用擴充程式時，主程式會移除這些翻譯。',
+        subtitle: '依語言代碼註冊翻譯；擴充程式停用時自動移除。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -3234,7 +3232,7 @@ console.log('儲存鍵數目:', allKeys.length);`
             apiVersion: 'API v1'
         },
         overview: [
-            '系統會自動將傳入字典內的鍵名掛載於 `ext.${extensionId}` 之下，防止覆蓋核心應用程式既有文案。'
+            '鍵名自動掛在 `ext.${extensionId}` 之下，不會覆蓋主程式文案。'
         ],
         syntax: `const unregister = ctx.i18n.registerTranslations(localeMap)`,
         parameters: [
@@ -3251,7 +3249,7 @@ console.log('儲存鍵數目:', allKeys.length);`
         },
         examples: [
             {
-                label: '註冊雙語詞典並於設定面板使用',
+                label: '寫法',
                 code: `ctx.i18n.registerTranslations({
     'zh-TW': {
         menuTitle: '顯示時間標尺',
@@ -3279,12 +3277,12 @@ console.log('儲存鍵數目:', allKeys.length);`
         category: 'extension-api',
         groupId: 'group-ctx-i18n',
         stability: 'stable',
-        title: '查詢擴充翻譯字串',
+        title: 'ctx.i18n.t()',
         codeTitle: 'ctx.i18n.t()',
         sidebarLabel: 't()',
         sidebarMono: true,
         badge: '方法',
-        subtitle: '依目前的介面語言取得翻譯文字，並將參數代入字串。',
+        subtitle: '依目前介面語言取得翻譯，並代入參數。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -3293,7 +3291,7 @@ console.log('儲存鍵數目:', allKeys.length);`
             apiVersion: 'API v1'
         },
         overview: [
-            '傳入本地翻譯鍵名後，系統自動解析為 `ext.${extensionId}.${key}` 並代入參數。若找不到對應翻譯，則回傳完整鍵名路徑。'
+            '傳入本地鍵名，自動解析為 `ext.${extensionId}.${key}`。找不到翻譯時回傳完整鍵名。'
         ],
         syntax: `ctx.i18n.t(key, params = {})`,
         parameters: [
@@ -3306,7 +3304,7 @@ console.log('儲存鍵數目:', allKeys.length);`
         },
         examples: [
             {
-                label: '使用插值參數顯示翻譯通知',
+                label: '寫法',
                 code: `const msg = ctx.i18n.t('countMsg', { count: 128 });
 ctx.ui.toast({ content: msg, type: 'info' });`
             }
@@ -3323,14 +3321,14 @@ ctx.ui.toast({ content: msg, type: 'info' });`
     },
 
     /* ======================================================================
-       十三、ctx.settings 原生設定介面
+       十三、ctx.settings ctx.settings
        ====================================================================== */
     {
         id: 'ctx.settings',
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '原生設定介面',
+        title: 'ctx.settings',
         codeTitle: 'ctx.settings',
         sidebarLabel: '總覽',
         sidebarMono: false,
@@ -3344,24 +3342,24 @@ ctx.ui.toast({ content: msg, type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `settings:read` 或 `settings:override` 權限時注入此介面；未宣告時為 `undefined`。',
-            '擴充程式進行的所有設定覆寫僅於執行期記憶體中層疊生效，不會寫入使用者儲存於本機的持久化基準設定。'
+            '需宣告 `settings:read` 或 `settings:override` 權限，未宣告時為 `undefined`。',
+            '覆寫只在執行期記憶體中生效，不寫入使用者儲存的設定。'
         ],
         notes: [
-            '執行期層疊堆疊：多個擴充程式覆寫同一設定項時依啟用順序堆疊，後啟用者優先；上層擴充程式釋放或停用時自動回退至次層覆寫或原始基準值。',
-            '持久化隔離保護：使用者於原生設定彈窗儲存設定時，系統會自動濾除所有擴充程式覆寫，僅保存使用者的基準設定。',
-            '即時連動與重繪：覆寫生效或還原時會自動發布 `settings:changed` 事件且事件資料附帶 `isExtensionOverride: true`，並觸發畫布重繪。',
-            '原型鏈安全檢查：嚴格禁止傳入包含 `__proto__`、`constructor` 或 `prototype` 之設定路徑。'
+            '多個擴充程式覆寫同一設定時，後啟用者優先；上層停用後自動回退至次層覆寫或原值。',
+            '使用者在編輯器設定儲存時，只保存使用者自己的設定，覆寫不寫入。',
+            '覆寫生效或還原時發布 `settings:changed`（附 `isExtensionOverride: true`）並重繪畫布。',
+            '路徑不可包含 `__proto__`、`constructor`、`prototype`。'
         ],
         tables: [
             {
-                title: 'ctx.settings 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`get(key, defaultValue)`', '`settings:read` 或 `settings:override`', '讀取指定路徑設定的深層凍結唯讀值'],
                     ['`getAll()`', '`settings:read` 或 `settings:override`', '讀取應用程式完整設定的深層凍結快照'],
                     ['`override(key, value)`', '`settings:override`', '層疊覆寫單一設定鍵並回傳撤銷函式'],
-                    ['`overrideMany(entries)`', '`settings:override`', '批次層疊覆寫多項設定，失敗時原子性回復'],
+                    ['`overrideMany(entries)`', '`settings:override`', 'ctx.settings.overrideMany()，失敗時原子性回復'],
                     ['`clearOverrides()`', '`settings:override`', '一次撤銷本擴充註冊的所有設定覆寫']
                 ]
             }
@@ -3381,7 +3379,7 @@ ctx.ui.toast({ content: msg, type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '讀取單一原生設定項目',
+        title: 'ctx.settings.get()',
         codeTitle: 'ctx.settings.get()',
         sidebarLabel: 'get()',
         sidebarMono: true,
@@ -3395,12 +3393,12 @@ ctx.ui.toast({ content: msg, type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '支援以小數點分隔的多層屬性路徑，例如 `noteSpeed` 或 `skin.note`。若路徑不存在或鍵名無效，則回傳 `defaultValue`。'
+            '路徑以小數點分隔，如 `noteSpeed`、`skin.note`。路徑不存在時回傳 `defaultValue`。'
         ],
         syntax: `ctx.settings.get(key, defaultValue = undefined)`,
         parameters: [
             { name: 'key', type: 'string', required: true, description: '設定路徑鍵名，支援點號分隔巢狀路徑。' },
-            { name: 'defaultValue', type: 'any', required: false, defaultValue: 'undefined', description: '當路徑不存在時回傳的預設值。' }
+            { name: 'defaultValue', type: 'any', required: false, defaultValue: 'undefined', description: '當路徑不存在時回傳的預設。' }
         ],
         returns: {
             type: 'any',
@@ -3408,7 +3406,7 @@ ctx.ui.toast({ content: msg, type: 'info' });`
         },
         examples: [
             {
-                label: '讀取音符流速設定',
+                label: '寫法',
                 code: `const speed = ctx.settings.get('noteSpeed', 6.5);`
             }
         ],
@@ -3427,7 +3425,7 @@ ctx.ui.toast({ content: msg, type: 'info' });`
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '取得完整原生設定快照',
+        title: 'ctx.settings.getAll()',
         codeTitle: 'ctx.settings.getAll()',
         sidebarLabel: 'getAll()',
         sidebarMono: true,
@@ -3441,7 +3439,7 @@ ctx.ui.toast({ content: msg, type: 'info' });`
             apiVersion: 'API v1'
         },
         overview: [
-            '用於一次檢視包含外觀、音訊音量、判定與預覽等在內的所有原生設定值。回傳快照經過深層凍結，無法就地修改。'
+            '回傳全部編輯器設定（外觀、音量、判定、預覽等），深層凍結，不可修改。'
         ],
         syntax: `ctx.settings.getAll()`,
         returns: {
@@ -3450,7 +3448,7 @@ ctx.ui.toast({ content: msg, type: 'info' });`
         },
         examples: [
             {
-                label: '讀取完整設定快照',
+                label: '寫法',
                 code: `const allSettings = ctx.settings.getAll();
 console.log(allSettings);`
             }
@@ -3470,12 +3468,12 @@ console.log(allSettings);`
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '層疊覆寫單一原生設定',
+        title: 'ctx.settings.override()',
         codeTitle: 'ctx.settings.override()',
         sidebarLabel: 'override()',
         sidebarMono: true,
         badge: '覆寫',
-        subtitle: '暫時覆寫一項設定。主程式將覆寫值加入記憶體中的堆疊，並更新畫面。',
+        subtitle: '暫時覆寫一項編輯器設定，立即生效並更新畫面。',
         status: {
             variant: 'perm',
             label: '需要覆寫權限',
@@ -3484,8 +3482,8 @@ console.log(allSettings);`
             apiVersion: 'API v1'
         },
         overview: [
-            '將覆寫條目推入目標設定鍵的堆疊頂端，即時更新運作設定、發布 `settings:changed` 事件並觸發 `appContext.draw()` 重繪。',
-            '內部會對傳入數值進行深層複製，並攔截包含 `__proto__`、`constructor`、`prototype` 的不安全路徑。'
+            '覆寫推入該設定鍵的堆疊頂端，發布 `settings:changed` 並以 `appContext.draw()` 重繪。',
+            '傳入值會深層複製。路徑不可包含 `__proto__`、`constructor`、`prototype`。'
         ],
         syntax: `const revert = ctx.settings.override(key, value)`,
         parameters: [
@@ -3498,7 +3496,7 @@ console.log(allSettings);`
         },
         examples: [
             {
-                label: '暫時隱藏原生黑色外框遮罩',
+                label: '寫法',
                 code: `const revertNoBorder = ctx.settings.override('noBorder', true);
 
 // 需要恢復原生設定時呼叫
@@ -3520,7 +3518,7 @@ revertNoBorder();`
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '批次層疊覆寫多項設定',
+        title: 'ctx.settings.overrideMany()',
         codeTitle: 'ctx.settings.overrideMany()',
         sidebarLabel: 'overrideMany()',
         sidebarMono: true,
@@ -3534,7 +3532,7 @@ revertNoBorder();`
             apiVersion: 'API v1'
         },
         overview: [
-            '接受包含多個設定路徑與數值的鍵值物件，依序驗證並套用覆寫。若中途發生路徑錯誤，系統會自動回復本次呼叫已套用的所有項目。'
+            '傳入路徑與值的物件，依序驗證並套用。任一項失敗時，撤銷本次已套用的全部項目。'
         ],
         syntax: `const revertAll = ctx.settings.overrideMany(entries)`,
         parameters: [
@@ -3546,7 +3544,7 @@ revertNoBorder();`
         },
         examples: [
             {
-                label: '批次切換簡潔預覽模式設定',
+                label: '寫法',
                 code: `const revertPreset = ctx.settings.overrideMany({
     noteSpeed: 7.5,
     touchEffect: false
@@ -3568,7 +3566,7 @@ revertNoBorder();`
         category: 'extension-api',
         groupId: 'group-ctx-settings',
         stability: 'stable',
-        title: '清除所有設定覆寫',
+        title: 'ctx.settings.clearOverrides()',
         codeTitle: 'ctx.settings.clearOverrides()',
         sidebarLabel: 'clearOverrides()',
         sidebarMono: true,
@@ -3582,7 +3580,7 @@ revertNoBorder();`
             apiVersion: 'API v1'
         },
         overview: [
-            '將此擴充建立的全部設定覆寫條目從堆疊中移除，還原受影響的設定至次層覆寫或原始基準值。'
+            '移除此擴充程式的全部設定覆寫，還原為次層覆寫或原值。'
         ],
         syntax: `ctx.settings.clearOverrides()`,
         returns: {
@@ -3591,7 +3589,7 @@ revertNoBorder();`
         },
         examples: [
             {
-                label: '於特定模式結束時一次恢復原生設定',
+                label: '寫法',
                 code: `ctx.settings.clearOverrides();`
             }
         ],
@@ -3607,19 +3605,19 @@ revertNoBorder();`
     },
 
     /* ======================================================================
-       十四、ctx.assets 素材覆寫介面
+       十四、ctx.assets ctx.assets
        ====================================================================== */
     {
         id: 'ctx.assets',
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '素材覆寫介面',
+        title: 'ctx.assets',
         codeTitle: 'ctx.assets',
         sidebarLabel: '總覽',
         sidebarMono: false,
         badge: '命名空間',
-        subtitle: '查詢可用的圖片與音效，並在執行期間替換指定素材。',
+        subtitle: '查詢可用圖片與音效，執行期替換指定素材。',
         status: {
             variant: 'perm',
             label: '需要權限',
@@ -3628,23 +3626,23 @@ revertNoBorder();`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `assets:read` 或 `assets:override` 權限時注入此介面；未宣告時為 `undefined`。',
-            '覆寫後的圖片材質與音效緩衝會直接同步至主畫布渲染器、視覺化編輯器、預覽畫布與音訊管理器，於譜面影片錄製與離線匯出期間亦能完整生效。'
+            '需宣告 `assets:read` 或 `assets:override` 權限，未宣告時為 `undefined`。',
+            '覆寫同步至主畫布、視覺編輯器、預覽與音訊，影片錄製與匯出時同樣生效。'
         ],
         notes: [
-            '支援豐富來源格式：圖片支援 `HTMLImageElement`、`HTMLCanvasElement`、`ImageBitmap`、`Blob`、圖片網址或 Base64 字串；音效支援 `AudioBuffer`、`ArrayBuffer`、`ArrayBufferView`、`Blob`、音訊網址或 Data URL 字串。',
-            '切換外觀自動重套用：當使用者在設定中切換 Skin 重新載入整套原生素材時，系統會更新底層基準並自動重新套用已啟用的擴充程式圖片覆寫。',
-            '自動清理資源：擴充停用時系統自動還原原始素材、釋放系統建立的二進位物件網址，並取消尚未完成的非同步載入或解碼作業。'
+            '圖片來源：`HTMLImageElement`、`HTMLCanvasElement`、`ImageBitmap`、`Blob`、圖片網址、Base64 字串。音效來源：`AudioBuffer`、`ArrayBuffer`、`ArrayBufferView`、`Blob`、音訊網址、Data URL 字串。',
+            '使用者切換 Skin 後，圖片覆寫自動重新套用。',
+            '擴充程式停用時自動還原素材、釋放物件網址，並取消未完成的載入與解碼。'
         ],
         tables: [
             {
-                title: 'ctx.assets 方法清單',
+                title: '方法',
                 columns: ['方法', '所需權限', '說明'],
                 rows: [
                     ['`listImageKeys()`', '`assets:read` 或 `assets:override`', '取得系統目前載入的圖片貼圖鍵名陣列'],
                     ['`listSoundKeys()`', '`assets:read` 或 `assets:override`', '取得音訊管理器註冊的打擊音效鍵名陣列'],
                     ['`overrideImage(key, source)`', '`assets:override`', '非同步解析並層疊覆寫單一圖片素材'],
-                    ['`overrideImages(entries)`', '`assets:override`', '非同步批次覆寫多組圖片素材'],
+                    ['`overrideImages(entries)`', '`assets:override`', '非同步ctx.assets.overrideImages()'],
                     ['`overrideSound(key, source)`', '`assets:override`', '非同步解碼並層疊覆寫單一音效緩衝'],
                     ['`overrideSounds(entries)`', '`assets:override`', '非同步批次解碼覆寫多組音效素材'],
                     ['`clearOverrides()`', '`assets:override`', '一次撤銷所有圖片與音效素材覆寫']
@@ -3666,7 +3664,7 @@ revertNoBorder();`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '列出可用圖片素材鍵名',
+        title: 'ctx.assets.listImageKeys()',
         codeTitle: 'ctx.assets.listImageKeys()',
         sidebarLabel: 'listImageKeys()',
         sidebarMono: true,
@@ -3680,7 +3678,7 @@ revertNoBorder();`
             apiVersion: 'API v1'
         },
         overview: [
-            '列出各類音符外觀、點擊特效、判定字樣與按鍵圖樣等系統圖片素材鍵名。'
+            '回傳可覆寫的圖片鍵名：音符外觀、點擊特效、判定字樣、按鍵圖樣等。'
         ],
         syntax: `ctx.assets.listImageKeys()`,
         returns: {
@@ -3689,7 +3687,7 @@ revertNoBorder();`
         },
         examples: [
             {
-                label: '查詢所有可用貼圖鍵名',
+                label: '寫法',
                 code: `const imageKeys = ctx.assets.listImageKeys();
 console.log('貼圖清單:', imageKeys);`
             }
@@ -3709,7 +3707,7 @@ console.log('貼圖清單:', imageKeys);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '列出可用音效素材鍵名',
+        title: 'ctx.assets.listSoundKeys()',
         codeTitle: 'ctx.assets.listSoundKeys()',
         sidebarLabel: 'listSoundKeys()',
         sidebarMono: true,
@@ -3723,7 +3721,7 @@ console.log('貼圖清單:', imageKeys);`
             apiVersion: 'API v1'
         },
         overview: [
-            '列出包含 tap、each、break、slide、judge 等在內的系統打擊音效鍵名，便於覆寫前確認目標鍵。'
+            '回傳已註冊的音效鍵名（tap、each、break、slide、judge 等），覆寫前先確認目標鍵。'
         ],
         syntax: `ctx.assets.listSoundKeys()`,
         returns: {
@@ -3732,7 +3730,7 @@ console.log('貼圖清單:', imageKeys);`
         },
         examples: [
             {
-                label: '查詢所有可用打擊音效鍵名',
+                label: '寫法',
                 code: `const soundKeys = ctx.assets.listSoundKeys();
 console.log('音效清單:', soundKeys);`
             }
@@ -3752,12 +3750,12 @@ console.log('音效清單:', soundKeys);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '覆寫單一圖片貼圖素材',
+        title: 'ctx.assets.overrideImage()',
         codeTitle: 'ctx.assets.overrideImage()',
         sidebarLabel: 'overrideImage()',
         sidebarMono: true,
         badge: '非同步',
-        subtitle: '非同步載入圖片，將它加入指定素材的覆寫堆疊，並更新畫布。',
+        subtitle: '非同步載入圖片，覆寫指定素材並更新畫布。',
         status: {
             variant: 'perm',
             label: '需要覆寫權限',
@@ -3766,7 +3764,7 @@ console.log('音效清單:', soundKeys);`
             apiVersion: 'API v1'
         },
         overview: [
-            '非同步將傳入來源解析為已載入的 `HTMLImageElement`，推入該鍵名覆寫堆疊頂端，並自動同步至主畫布渲染器、視覺化編輯器與預覽畫布後觸發重繪。'
+            '來源解析為 `HTMLImageElement` 後推入覆寫堆疊，同步至主畫布、視覺編輯器與預覽並重繪。'
         ],
         syntax: `const revert = await ctx.assets.overrideImage(key, source)`,
         parameters: [
@@ -3779,7 +3777,7 @@ console.log('音效清單:', soundKeys);`
         },
         examples: [
             {
-                label: '使用自訂 Canvas 畫布動態繪製並覆寫音符貼圖',
+                label: '寫法',
                 code: `const canvas = document.createElement('canvas');
 canvas.width = 128;
 canvas.height = 128;
@@ -3808,7 +3806,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '批次覆寫多組圖片素材',
+        title: 'ctx.assets.overrideImages()',
         codeTitle: 'ctx.assets.overrideImages()',
         sidebarLabel: 'overrideImages()',
         sidebarMono: true,
@@ -3822,7 +3820,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            '同時解析並覆寫多組圖片貼圖，完成後統一更新渲染器與觸發重繪。若其中任一素材載入或解析失敗，會自動回復本次呼叫已套用的項目。'
+            '同時載入並覆寫多張圖片，完成後統一重繪。任一項失敗時撤銷本次已套用的項目。'
         ],
         syntax: `const revertAll = await ctx.assets.overrideImages(entries)`,
         parameters: [
@@ -3834,7 +3832,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         },
         examples: [
             {
-                label: '同時替換多項自訂貼圖',
+                label: '寫法',
                 code: `const revertTheme = await ctx.assets.overrideImages({
     tap: customTapCanvas,
     each: customEachCanvas
@@ -3856,12 +3854,12 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '覆寫單一打擊音效素材',
+        title: 'ctx.assets.overrideSound()',
         codeTitle: 'ctx.assets.overrideSound()',
         sidebarLabel: 'overrideSound()',
         sidebarMono: true,
         badge: '非同步',
-        subtitle: '非同步將音訊來源解碼為 AudioBuffer，再覆寫指定音效。',
+        subtitle: '非同步解碼音訊來源，覆寫指定音效。',
         status: {
             variant: 'perm',
             label: '需要覆寫權限',
@@ -3870,7 +3868,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            '系統會自動濾除音訊檔內嵌的 ID3 標籤並透過 Web Audio 上下文解碼為 `AudioBuffer`，推入音效覆寫堆疊並同步更新 `AudioManager` 緩衝映射表。'
+            '解碼前先濾除 ID3 標籤，解碼為 `AudioBuffer` 後推入覆寫堆疊並同步至 `AudioManager`。'
         ],
         syntax: `const revert = await ctx.assets.overrideSound(key, source)`,
         parameters: [
@@ -3883,7 +3881,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         },
         examples: [
             {
-                label: '以使用者的 Blob 音訊檔案覆寫 Break 音效',
+                label: '寫法',
                 code: `const revertSound = await ctx.assets.overrideSound('break', audioFileBlob);`
             }
         ],
@@ -3902,7 +3900,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '批次覆寫多組打擊音效',
+        title: 'ctx.assets.overrideSounds()',
         codeTitle: 'ctx.assets.overrideSounds()',
         sidebarLabel: 'overrideSounds()',
         sidebarMono: true,
@@ -3916,7 +3914,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            '同時解碼並覆寫多個音效鍵的音訊緩衝。若其中任一音訊解碼失敗，系統自動還原本次呼叫已套用的項目。'
+            '同時解碼並覆寫多組音效。任一項失敗時撤銷本次已套用的項目。'
         ],
         syntax: `const revertAll = await ctx.assets.overrideSounds(entries)`,
         parameters: [
@@ -3928,7 +3926,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         },
         examples: [
             {
-                label: '同時替換多項判定音效',
+                label: '寫法',
                 code: `const revertPack = await ctx.assets.overrideSounds({
     tap: tapBuffer,
     break: breakBuffer
@@ -3950,7 +3948,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-ctx-assets',
         stability: 'stable',
-        title: '清除所有素材覆寫',
+        title: 'ctx.assets.clearOverrides()',
         codeTitle: 'ctx.assets.clearOverrides()',
         sidebarLabel: 'clearOverrides()',
         sidebarMono: true,
@@ -3964,7 +3962,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            '一次還原所有受影響的圖片與音效資源至前一層覆寫或系統原始素材，並同步更新主畫布、視覺化編輯器與預覽畫布。'
+            '還原全部圖片與音效覆寫至前一層或原始素材，同步更新主畫布、視覺編輯器與預覽。'
         ],
         syntax: `ctx.assets.clearOverrides()`,
         returns: {
@@ -3973,7 +3971,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         },
         examples: [
             {
-                label: '卸載自訂音效與皮膚資源包',
+                label: '寫法',
                 code: `ctx.assets.clearOverrides();`
             }
         ],
@@ -3996,11 +3994,11 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-events-schema',
        stability: 'stable',
-        title: '生命週期與事件總表',
+        title: '生命週期與事件',
         codeTitle: 'Lifecycle & Events',
-        sidebarLabel: '生命週期與事件總表',
+        sidebarLabel: '生命週期與事件',
         sidebarMono: false,
-        subtitle: '查閱從載入到移除的執行順序，以及各事件的觸發時機與參數。',
+        subtitle: '載入到移除的執行順序，各事件的觸發時機與參數。',
         status: {
             variant: 'perm',
             label: '生命週期與事件',
@@ -4009,13 +4007,13 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            'Web mai Chart X 由 `extensionLoader.js` 負責套件封裝解析與持久化，並由 `extensionManager.js` 負責狀態機、權限上下文建構與資源回收。',
-            '所有透過官方 `ctx` 介面建立的訂閱與註冊項都會登錄於該次啟用世代的 `disposables` 清單；當擴充程式停用、更新重載或遭遇初始化例外時，系統會逆序自動回收資源。'
+            '載入與儲存由 `extensionLoader.js` 處理，狀態、權限與資源回收由 `extensionManager.js` 處理。',
+            '經 `ctx` 建立的訂閱與註冊都記入該次啟用的 `disposables`；停用、重載或初始化失敗時逆序回收。'
         ],
         tables: [
             {
-                title: '擴充程式載入、啟用與卸載順序',
-                columns: ['階段', '執行動作與狀態轉換', '說明與對應系統行為'],
+                title: '載入、啟用與卸載順序',
+                columns: ['階段', '動作與狀態', '說明'],
                 rows: [
                     ['1. 啟動安全檢查', '讀取 `wmcx_ext_activating` 與 `?safeMode` 參數', '若上次啟動期間發生未攔截崩潰導致重載，自動將該擴充程式標記停用；網址含 `?safeMode=1` 或 `true` 時僅載入登錄而不自動啟用'],
                     ['2. 解析與驗證', '`parseExtensionZip()` → `validateExtensionManifest()`', '檢查 `.zip` 結構、`manifest.json` 欄位格式、20 項權限白名單與 `https://` 連結'],
@@ -4026,8 +4024,8 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
                 ]
             },
             {
-                title: '系統白名單事件觸發時機與參數總表',
-                columns: ['事件名稱', '觸發時機', '事件資料型別與參數欄位'],
+                title: '事件與參數',
+                columns: ['事件名稱', '觸發時機', '事件資料'],
                 rows: [
                     ['`app:ready`', '主程式初始化與擴充選單掛載完成後觸發一次', '無參數'],
                     ['`project:loaded`', '建立新專案、切換專案或匯入譜面資料完成後觸發', '無參數'],
@@ -4053,7 +4051,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         ],
         examples: [
             {
-                label: '完整生命週期、事件訂閱與清理寫法',
+                label: '寫法',
                 code: `export default function activate(ctx) {
     const cleanups = [];
 
@@ -4084,9 +4082,9 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             }
         ],
         notes: [
-            '若 `activate(ctx)` 回傳 Promise 且在等待解析期間擴充程式已被停用，系統會在 Promise 解析後檢查 `activationGen`，立即執行其回傳的清理函式以避免資源洩漏。',
-            '非同步 `activate(ctx)` 若在執行途中拋出例外，系統會自動關閉設定面板、執行已登錄的 `disposables` 並將狀態切換為 `error`。',
-            '編輯器輸入、按鍵與選取區事件不屬於全域 `ctx.events`，須透過 `ctx.editor.on` 訂閱，並宣告 `editor:read` 權限。'
+            '`activate(ctx)` 回傳 Promise 期間若已停用，解析後檢查 `activationGen` 並立即執行其清理函式。',
+            '非同步 `activate(ctx)` 拋出例外時，關閉設定面板、執行 `disposables`，狀態切換為 `error`。',
+            '編輯器輸入、按鍵、選取區事件不在 `ctx.events`，用 `ctx.editor.on` 訂閱，需 `editor:read` 權限。'
         ],
         summary: {
             namespace: 'Lifecycle & Events',
@@ -4103,11 +4101,11 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         category: 'extension-api',
         groupId: 'group-events-schema',
        stability: 'stable',
-        title: '可訂閱事件白名單',
+        title: '可訂閱事件',
         codeTitle: 'SUBSCRIBABLE_EVENTS',
         sidebarLabel: '可訂閱事件清單',
         sidebarMono: false,
-        subtitle: '查閱 ctx.events.on 支援的 9 個事件、各事件的觸發時機與傳入資料。',
+        subtitle: 'ctx.events.on 支援的事件、觸發時機與傳入資料。',
         status: {
             variant: 'perm',
             label: '需要事件權限',
@@ -4116,12 +4114,12 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
             apiVersion: 'API v1'
         },
         overview: [
-            '宣告 `events:subscribe` 權限後，擴充程式可訂閱下方列出的 9 項白名單事件。嘗試訂閱不在清單內的內部事件名稱時將被安全略過，並於主控台輸出警告。'
+            '需宣告 `events:subscribe` 權限。訂閱清單外事件會被略過並在主控台警告。'
         ],
         tables: [
             {
-                title: '系統白名單事件與事件資料規格',
-                columns: ['事件名稱', '觸發時機', '回呼傳入參數說明'],
+                title: '事件與資料',
+                columns: ['事件名稱', '觸發時機', '回呼參數'],
                 rows: [
                     ['`app:ready`', '應用程式核心模組與介面元件初始化完成', '無傳入參數'],
                     ['`project:loaded`', '建立、開啟新專案或匯入譜面資料完成', '無傳入參數'],
@@ -4137,7 +4135,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
         ],
         examples: [
             {
-                label: '追蹤播放切換與譜面重新解碼',
+                label: '寫法',
                 code: `ctx.events.on('playback:state-changed', ({ isPlaying }) => {
     console.log(isPlaying ? '開始播放' : '已暫停');
 });
@@ -4162,26 +4160,26 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
         category: 'extension-api',
         groupId: 'group-events-schema',
         stability: 'stable',
-        title: '原生設定面板與綱要格式',
+        title: '設定面板欄位定義',
         codeTitle: 'SETTINGS_SCHEMA',
-        sidebarLabel: '設定面板與 Schema',
+        sidebarLabel: '設定面板欄位定義',
         sidebarMono: false,
-        subtitle: '定義設定面板的欄位、預設值與型別。主程式會建立表單，並為各擴充程式分別儲存設定。',
+        subtitle: '設定面板欄位的型別與預設；主程式建立表單，各擴充程式分開儲存。',
         status: {
             variant: 'perm',
             label: '需要面板權限',
             permissions: ['ui:popover'],
-            envs: ['5 種支援欄位型別', '還原預設值'],
+            envs: ['5 種支援欄位型別', '還原預設'],
             apiVersion: 'API v1'
         },
         overview: [
-            '設定面板透過 `ctx.ui.openPopover` 沿用主程式 `popupWindow` 與 `.popup-backdrop` 模糊遮罩，支援點擊外部遮罩或按下 Escape 鍵關閉，且開啟時會自動覆蓋 `.extension-floating-widget` 避免元件交錯干擾。',
-            '每位擴充程式的設定數值以 `wmcx_ext_settings_${extensionId}` 鍵名儲存於 `localStorage`，若環境無法存取則自動降級為記憶體快取。'
+            '面板以 `ctx.ui.openPopover` 開啟（`popupWindow`、`.popup-backdrop`），點外部或按 Escape 關閉，開啟時覆蓋 `.extension-floating-widget`。',
+            '設定以 `wmcx_ext_settings_${extensionId}` 存入 `localStorage`；無法存取時改用記憶體快取。'
         ],
         tables: [
             {
-                title: '支援的表單欄位型別',
-                columns: ['型別值', '呈現控制項', '特有支援屬性'],
+                title: '欄位型別',
+                columns: ['型別值', '呈現控制項', '專屬屬性'],
                 rows: [
                     ['`boolean`', '核取方塊開關', '`default`、`label`、`labelKey`、`notice`、`noticeKey`'],
                     ['`number`', '數字微調輸入框', '`default`、`min`、`max`、`step`、`label`、`labelKey`'],
@@ -4192,13 +4190,13 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
             }
         ],
         notes: [
-            '面板底部預設提供「重設為預設值」按鈕，點擊後自動還原所有欄位為 `default` 並觸發 `onChange` 與同步持久化。',
-            '`labelKey`、`placeholderKey` 與 `noticeKey` 皆會優先查詢 `ext.<擴充識別碼>.<鍵名>`，找不到時才回退全域翻譯鍵，開發者可直接填寫於 `ctx.i18n.registerTranslations` 註冊的本地鍵名。',
-            '密碼欄位的資料儲存於本機 `localStorage` 仍為純文字格式，若擴充程式向使用者收集第三方服務金鑰，應於 `notice` 明確說明保存方式。'
+            '面板底部有「重設為預設」按鈕，還原全部欄位為 `default`，觸發 `onChange` 並儲存。',
+            '`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全域翻譯；直接填 `ctx.i18n.registerTranslations` 註冊的本地鍵名即可。',
+            '密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。'
         ],
         examples: [
             {
-                label: '完整五種欄位綱要定義範例',
+                label: '寫法',
                 code: `const SETTINGS_SCHEMA = [
     {
         key: 'visible',
@@ -5280,7 +5278,7 @@ E`
 將當前區段音符替換顏色與寬高縮放 ... <COLOR*FF5500><SIZE*(1.5,1)>3/4,
 將當前區段設為 40% 不透明度並旋轉 45 度 ... <ALPHA*0.4><ANGLE*45>5,
 將當前區段標記為假音符 ... <FAKE*True>6/7,
-將流速重設回預設值 1 ... <HS*NULL>8,`
+將流速重設回預設 1 ... <HS*NULL>8,`
             }
         ],
         notes: [
