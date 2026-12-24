@@ -2071,5 +2071,7 @@
   "專屬屬性": "専用プロパティ",
   "面板底部有「重設為預設」按鈕，還原全部欄位為 `default`，觸發 `onChange` 並儲存。": "パネル下部に「デフォルトにリセット」ボタンがあり、全フィールドを `default` に戻し、`onChange` を発火して保存する。",
   "`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全域翻譯；直接填 `ctx.i18n.registerTranslations` 註冊的本地鍵名即可。": "`labelKey`、`placeholderKey`、`noticeKey` はまず `ext.<擴充識別碼>.<鍵名>` を探し、なければグローバル翻訳を探す。`ctx.i18n.registerTranslations` で登録したローカルキー名をそのまま書けばよい。",
-  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "パスワードフィールドは平文でローカルの `localStorage` に保存される。第三者キーを収集する場合は、`notice` で保存方法を説明すること。"
+  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "パスワードフィールドは平文でローカルの `localStorage` に保存される。第三者キーを収集する場合は、`notice` で保存方法を説明すること。",
+  "開啟搜尋": "検索を開く",
+  "關閉搜尋": "検索を閉じる"
 }

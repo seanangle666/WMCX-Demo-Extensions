@@ -27,15 +27,20 @@ const UI_ELEMENT_IDS = new Set([
     'docArticle',
     'tocList',
     'mobileMenuBtn',
+    'mobileSearchBtn',
+    'mobileSearchCloseBtn',
     'brandHomeLink',
     'copyPageMdBtn'
 ]);
 
 const dom = {
+    topbar: document.querySelector('.doc-topbar'),
     breadcrumbBar: document.getElementById('docBreadcrumbBar'),
     sidebar: document.getElementById('docSidebar'),
     sidebarBackdrop: document.getElementById('sidebarBackdrop'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+    mobileSearchBtn: document.getElementById('mobileSearchBtn'),
+    mobileSearchCloseBtn: document.getElementById('mobileSearchCloseBtn'),
     sidebarFilterInput: document.getElementById('sidebarFilterInput'),
     sidebarFilterClear: document.getElementById('sidebarFilterClear'),
     toggleAllGroupsBtn: document.getElementById('toggleAllGroupsBtn'),
@@ -282,8 +287,32 @@ function setBackgroundInert(isInert) {
     if (dom.toc) dom.toc.inert = isInert;
 }
 
+function openMobileSearch() {
+    if (!dom.topbar || !dom.searchInput) return;
+    if (dom.sidebar?.classList.contains('is-open')) {
+        closeMobileSidebar(false);
+    }
+    dom.topbar.classList.add('is-search-open');
+    dom.mobileSearchBtn?.setAttribute('aria-expanded', 'true');
+    loadSearchIndex();
+    dom.searchInput.focus();
+}
+
+function closeMobileSearch(restoreFocus = true) {
+    if (!dom.topbar || !dom.topbar.classList.contains('is-search-open')) return;
+    dom.topbar.classList.remove('is-search-open');
+    dom.mobileSearchBtn?.setAttribute('aria-expanded', 'false');
+    if (dom.searchResults) dom.searchResults.hidden = true;
+    if (restoreFocus && mobileSidebarMql.matches) {
+        dom.mobileSearchBtn?.focus();
+    }
+}
+
 function openMobileSidebar() {
     if (!dom.sidebar) return;
+    if (dom.topbar?.classList.contains('is-search-open')) {
+        closeMobileSearch(false);
+    }
     dom.sidebar.classList.add('is-open');
     dom.sidebar.setAttribute('role', 'dialog');
     dom.sidebar.setAttribute('aria-modal', 'true');
@@ -474,6 +503,9 @@ function bindEvents() {
         syncToggleAllButtonText();
     });
 
+    dom.mobileSearchBtn?.addEventListener('click', () => openMobileSearch());
+    dom.mobileSearchCloseBtn?.addEventListener('click', () => closeMobileSearch(true));
+
     dom.searchInput?.addEventListener('input', updateGlobalSearch);
     dom.searchInput?.addEventListener('focus', () => {
         loadSearchIndex();
@@ -494,14 +526,26 @@ function bindEvents() {
                 window.location.href = picked.url;
             }
         } else if (e.key === 'Escape' && dom.searchResults) {
-            dom.searchResults.hidden = true;
-            dom.searchInput.blur();
+            if (mobileSidebarMql.matches && dom.topbar?.classList.contains('is-search-open')) {
+                closeMobileSearch(true);
+            } else {
+                dom.searchResults.hidden = true;
+                dom.searchInput.blur();
+            }
         }
     });
 
     document.addEventListener('click', (e) => {
-        if (dom.searchWrap && dom.searchResults && !dom.searchWrap.contains(e.target)) {
+        if (
+            dom.searchWrap
+            && dom.searchResults
+            && !dom.searchWrap.contains(e.target)
+            && !dom.mobileSearchBtn?.contains(e.target)
+        ) {
             dom.searchResults.hidden = true;
+            if (dom.topbar?.classList.contains('is-search-open')) {
+                closeMobileSearch(false);
+            }
         }
     });
 
@@ -510,8 +554,14 @@ function bindEvents() {
         const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.isContentEditable;
         if (e.key === '/' && !isTyping && dom.searchInput) {
             e.preventDefault();
-            dom.searchInput.focus();
+            if (mobileSidebarMql.matches && !dom.topbar?.classList.contains('is-search-open')) {
+                openMobileSearch();
+            } else {
+                dom.searchInput.focus();
+            }
             dom.searchInput.select();
+        } else if (e.key === 'Escape' && dom.topbar?.classList.contains('is-search-open')) {
+            closeMobileSearch(true);
         } else if (e.key === 'Escape' && dom.sidebar?.classList.contains('is-open')) {
             closeMobileSidebar();
         }
@@ -528,6 +578,9 @@ function bindEvents() {
     dom.sidebarBackdrop?.addEventListener('click', () => closeMobileSidebar());
 
     mobileSidebarMql.addEventListener('change', (e) => {
+        if (!e.matches && dom.topbar?.classList.contains('is-search-open')) {
+            closeMobileSearch(false);
+        }
         if (!e.matches && dom.sidebar?.classList.contains('is-open')) {
             closeMobileSidebar(false);
         }

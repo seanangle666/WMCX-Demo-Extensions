@@ -2071,5 +2071,7 @@
   "專屬屬性": "专属属性",
   "面板底部有「重設為預設」按鈕，還原全部欄位為 `default`，觸發 `onChange` 並儲存。": "面板底部有“重置为默认”按钮，还原全部字段为 `default`，触发 `onChange` 并存储。",
   "`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全域翻譯；直接填 `ctx.i18n.registerTranslations` 註冊的本地鍵名即可。": "`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全局翻译；直接填 `ctx.i18n.registerTranslations` 注册的本地键名即可。",
-  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "密码字段以纯文本存入本地 `localStorage`。收集第三方密钥时，在 `notice` 说明保存方式。"
+  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "密码字段以纯文本存入本地 `localStorage`。收集第三方密钥时，在 `notice` 说明保存方式。",
+  "開啟搜尋": "打开搜索",
+  "關閉搜尋": "关闭搜索"
 }

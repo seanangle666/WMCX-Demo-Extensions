@@ -2071,5 +2071,7 @@
   "專屬屬性": "전용 속성",
   "面板底部有「重設為預設」按鈕，還原全部欄位為 `default`，觸發 `onChange` 並儲存。": "패널 아래에는 「기본값으로 재설정」 버튼이 있어 모든 필드를 `default`로 복원하고 `onChange`를 발생시켜 저장합니다.",
   "`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全域翻譯；直接填 `ctx.i18n.registerTranslations` 註冊的本地鍵名即可。": "`labelKey`, `placeholderKey`, `noticeKey`는 먼저 `ext.<擴充識別碼>.<鍵名>`을 찾고, 없으면 전역 번역을 찾습니다. `ctx.i18n.registerTranslations`로 등록한 로컬 키 이름만 입력하면 됩니다.",
-  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "비밀번호 필드는 일반 텍스트로 로컬 `localStorage`에 저장됩니다. 제3자 키를 수집할 때는 `notice`에 저장 방식을 설명하세요."
+  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "비밀번호 필드는 일반 텍스트로 로컬 `localStorage`에 저장됩니다. 제3자 키를 수집할 때는 `notice`에 저장 방식을 설명하세요.",
+  "開啟搜尋": "검색 열기",
+  "關閉搜尋": "검색 닫기"
 }

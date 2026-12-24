@@ -395,6 +395,10 @@ a:hover {
     display: none;
 }
 
+.doc-search-close {
+    display: none;
+}
+
 /* --------------------------------------------------------------------------
    2. 次級麵包屑導覽列
    -------------------------------------------------------------------------- */
@@ -1499,6 +1503,21 @@ a:hover {
 }
 
 @media (max-width: 840px) {
+    .doc-topbar {
+        padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+        gap: 6px;
+    }
+
+    .doc-topbar-left {
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .doc-brand {
+        padding: 4px 2px;
+        gap: 6px;
+    }
+
     .doc-mobile-only {
         display: inline-flex;
     }
@@ -1516,20 +1535,42 @@ a:hover {
         flex: 1;
         min-width: 0;
         justify-content: flex-end;
+        gap: 2px;
     }
 
     .doc-search-wrap {
-        width: min(100%, 248px);
-        min-width: 0;
+        display: none;
     }
 
-    .doc-search-input {
-        padding-right: 8px;
+    .doc-topbar.is-search-open .doc-search-wrap {
+        display: flex;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        padding: 0 max(6px, env(safe-area-inset-right)) 0 max(6px, env(safe-area-inset-left));
+        gap: 4px;
+        background: var(--doc-bg-glass);
+        z-index: 410;
+    }
+
+    .doc-topbar.is-search-open .doc-search-icon {
+        left: calc(max(6px, env(safe-area-inset-left)) + 10px);
+    }
+
+    .doc-topbar.is-search-open .doc-search-input {
+        flex: 1;
+        min-width: 0;
+        padding-right: 10px;
+    }
+
+    .doc-topbar.is-search-open .doc-search-close {
+        display: inline-flex;
+        flex-shrink: 0;
     }
 
     .doc-search-results {
         position: fixed;
-        inset: var(--doc-topbar-height) 12px auto;
+        inset: var(--doc-topbar-height) 6px auto;
         width: auto;
     }
 

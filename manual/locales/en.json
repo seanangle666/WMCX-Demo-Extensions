@@ -2071,5 +2071,7 @@
   "專屬屬性": "Specific Properties",
   "面板底部有「重設為預設」按鈕，還原全部欄位為 `default`，觸發 `onChange` 並儲存。": "The \"Reset to Defaults\" button at the panel bottom restores all fields to `default`, triggers `onChange`, and saves.",
   "`labelKey`、`placeholderKey`、`noticeKey` 先查 `ext.<擴充識別碼>.<鍵名>`，找不到才查全域翻譯；直接填 `ctx.i18n.registerTranslations` 註冊的本地鍵名即可。": "`labelKey`, `placeholderKey`, and `noticeKey` first look up `ext.<擴充識別碼>.<鍵名>`, and only if not found, the global translation; enter the local key name registered with `ctx.i18n.registerTranslations` directly.",
-  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "Password fields are stored as plain text in local `localStorage`. When collecting third-party keys, explain the storage method in `notice`."
+  "密碼欄位以純文字存入本機 `localStorage`。收集第三方金鑰時，在 `notice` 說明保存方式。": "Password fields are stored as plain text in local `localStorage`. When collecting third-party keys, explain the storage method in `notice`.",
+  "開啟搜尋": "Open search",
+  "關閉搜尋": "Close search"
 }

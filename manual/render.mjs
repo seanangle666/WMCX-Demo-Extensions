@@ -731,10 +731,16 @@ function renderItemHtml(item, itemIndex) {
         <nav class="doc-topnav" id="topCategoryNav" aria-label="${translate('手冊主分類')}">${topNavHtml}</nav>
 
         <div class="doc-topbar-right">${languageMenu(item.id)}
+            <button type="button" id="mobileSearchBtn" class="doc-icon-btn doc-mobile-only" aria-label="${translate('開啟搜尋')}" aria-expanded="false" aria-controls="globalSearchWrap">
+                <span class="material-symbols-outlined" aria-hidden="true">search</span>
+            </button>
             <search class="doc-search-wrap" id="globalSearchWrap">
                 <span class="material-symbols-outlined doc-search-icon" aria-hidden="true">search</span>
                 <input type="search" id="globalSearchInput" class="doc-search-input" placeholder="${translate('搜尋 API、權限或主題...')}" aria-label="${translate('全站搜尋文件')}" autocomplete="off" spellcheck="false">
                 <kbd class="doc-search-kbd" aria-hidden="true">/</kbd>
+                <button type="button" id="mobileSearchCloseBtn" class="doc-icon-btn doc-search-close" aria-label="${translate('關閉搜尋')}">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
                 <div id="globalSearchResults" class="doc-search-results" role="listbox" aria-label="${translate('搜尋結果')}" hidden></div>
             </search>
         </div>
