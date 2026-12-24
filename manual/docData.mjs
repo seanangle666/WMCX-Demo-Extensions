@@ -176,7 +176,7 @@ export const DOC_GROUPS = [
     {
         id: 'group-simai-alpha',
         category: 'simai-syntax',
-        title: 'Alpha 兼容語法',
+        title: '非標準 Simai 語法',
         mono: false,
         defaultOpen: true
     }
@@ -4768,10 +4768,10 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'simai-syntax',
         groupId: 'group-simai-general',
         stability: 'stable',
-        title: '什麼是 Simai 語法與鍵位編號',
-        sidebarLabel: 'Simai 概念與鍵位編號',
+        title: '鍵位編號與 maidata.txt 欄位',
+        sidebarLabel: '鍵位編號與欄位',
         sidebarMono: false,
-        subtitle: '介紹 Web mai Chart X 支援的 Simai 語法定位、外圈 1 至 8 按鍵圓環座標、內圈 Touch 感應區與 maidata.txt 檔案結構。',
+        subtitle: '外圈按鍵 1–8、內圈 TOUCH 感應區，以及 maidata.txt 欄位。〔標準 simai；wmcx_ 開頭為 WMCX 欄位〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -4780,47 +4780,47 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             apiVersion: 'Simai'
         },
         overview: [
-            'Simai 是用來以純文字記述 maimai 譜面的標記語言。本指南依序從空間座標與時間軸出發，逐步介紹各類音符與演出語法；所有規則皆以 Web mai Chart X 解碼器實際支援的標準與擴充行為為準。',
-            '讀取 `maidata.txt` 時，系統透過 `parseMaidata()` 先以 `&` 分割欄位，再僅以第一個 `=` 切分鍵名與值；值內容中的後續 `=` 會完整保留，鍵名與值兩端皆會去除多餘空白。'
+            'simai 以純文字記述 maimai 譜面，存放在 maidata.txt 的 `inote_1` 至 `inote_7` 欄位。',
+            'maidata.txt 每個欄位以 `&鍵名=值` 開頭。值裡的 `=` 會保留，鍵名與值兩端的空白會去除。'
         ],
         tables: [
             {
-                title: '外圈按鍵與內圈 Touch 座標總覽',
-                columns: ['區域', '編號範圍', '用途與備註'],
+                title: '鍵位編號',
+                columns: ['區域', '編號', '說明'],
                 rows: [
-                    ['外圈按鍵', '`1` 至 `8`', '自右上角 `1` 起順時針編號，用於 TAP、HOLD 與 SLIDE 起終點'],
-                    ['內圈 Touch', '`A1` 至 `A8`、`B1` 至 `B8`、`D1` 至 `D8`、`E1` 至 `E8`', '對應盤面四圈觸控感應區'],
-                    ['中央 Touch', '`C`', '亦接受 `C1` 至 `C8`，判定引擎會將 `C1` 與 `C2` 統一歸為 `C`']
+                    ['外圈按鍵', '`1` 至 `8`', '右上角為 `1`，順時針編號；TAP、HOLD、SLIDE 起終點共用'],
+                    ['內圈 Touch', '`A1` 至 `A8`、`B1` 至 `B8`、`D1` 至 `D8`、`E1` 至 `E8`', '內圈四組感應區'],
+                    ['中央 Touch', '`C`', '`C1` 至 `C8` 也可，`C1`、`C2` 視為 `C`']
                 ]
             },
             {
-                title: 'maidata.txt 標準欄位與 WMCX 擴充中繼鍵',
+                title: 'maidata.txt 欄位',
                 columns: ['鍵名', '用途', '備註'],
                 rows: [
-                    ['`title`', '曲目標題', '顯示於專案清單與影片輸出資訊'],
-                    ['`artist`', '作曲與演出者', '曲目中繼資訊'],
-                    ['`des`、`des_1` 至 `des_7`', '譜師名稱', '`des` 為預設值，各難度可個別覆寫'],
-                    ['`lv_1` 至 `lv_7`', '難度等級', '對應 1 至 7 難度槽位'],
-                    ['`inote_1` 至 `inote_7`', '各難度 Simai 譜面本文', '由解碼器逐難度解析'],
-                    ['`first`', '全域起始時間偏移', '單位為秒，正值代表音符相對音訊延後'],
-                    ['`wholebpm`', '全曲代表 BPM', '僅供編輯器補全候選參考使用'],
-                    ['`wmcx_type_1` 至 `wmcx_type_6`', '譜面類型', '允許值為 `dx` 或 `std`'],
+                    ['`title`', '曲目標題', '專案清單與影片資訊顯示'],
+                    ['`artist`', '作曲與演出者', '—'],
+                    ['`des`、`des_1` 至 `des_7`', '譜師名稱', '`des` 為預設，各難度可覆寫'],
+                    ['`lv_1` 至 `lv_7`', '難度等級', '1 至 7 難度'],
+                    ['`inote_1` 至 `inote_7`', '各難度 simai 譜面', '—'],
+                    ['`first`', '譜面起始偏移', '秒；正值表示音符相對音訊延後'],
+                    ['`wholebpm`', '全曲代表 BPM', '編輯器補全參考'],
+                    ['`wmcx_type_1` 至 `wmcx_type_6`', '譜面類型', '`dx` 或 `std`'],
                     ['`wmcx_chart_prop_7`', '宴譜屬性標籤', '文字字串'],
-                    ['自訂鍵名', '任意自訂欄位', '讀寫時原樣保留於 `maidata.txt`']
+                    ['自訂鍵名', '自訂欄位', '原樣保留']
                 ]
             }
         ],
         examplesTitle: '鍵位圓環示意與檔案結構範例',
         examples: [
             {
-                label: '外圈 1 至 8 順時針鍵位圓環',
+                label: '外圈鍵位',
                 code: `    8  1
   7      2
   6      3
     5  4`
             },
             {
-                label: 'maidata.txt 基本結構',
+                label: 'maidata.txt',
                 code: `&title=Sample Track
 &artist=Composer
 &des=Mapper
@@ -4835,9 +4835,9 @@ E`
             }
         ],
         notes: [
-            'BREAK 修飾旗標 `b` 並非獨立章節，而是會分散於後續的 TAP、HOLD、SLIDE 與 TOUCH 章節中說明。',
-            '整篇格式化功能會辨識 `&inote_1=` 至 `&inote_7=` 等難度區塊並分別排版，同時保留自訂 `&key=value` 欄位。',
-            '`first` 偏移只影響音訊與譜面的對齊起點，不改變 `(BPM)` 與 `{SPLIT}` 的相對計算。'
+            'BREAK 旗標 `b` 寫在各音符章節，沒有獨立頁面。',
+            '格式化會分別排版各 `inote_` 區塊，自訂欄位保留。',
+            '`first` 只影響音訊對齊，不影響拍數計算。'
         ],
         seeAlso: ['simai-general-timing', 'simai-tap', 'simai-touch']
     },
@@ -4846,10 +4846,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-general',
         stability: 'stable',
-        title: '譜面結構、時間軸與節拍定義',
-        sidebarLabel: '時間軸與節拍定義',
+        title: '逗號、BPM 與分音',
+        sidebarLabel: '逗號、BPM 與分音',
         sidebarMono: false,
-        subtitle: '從節奏拍點模型切入，說明逗號時間單位、註解與空白前處理、結尾標記 E，以及 BPM 與分音定義。',
+        subtitle: '以拍為單位的時間軸，以及 `(BPM)` 與 `{分音}` 的設定方式。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -4858,59 +4858,51 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            '若直接以秒數撰寫 16 分音符等拍點既繁瑣又容易產生誤差，因此 Simai 使用逗號 `,` 作為固定時間間隔單位，再搭配 `(BPM)` 與 `{SPLIT}` 控制每一個逗號所推進的時間長度。',
-            '解碼器在前處理階段會先移除多行區塊註解與單行註解，接著清除所有空白與換行字元，因此縮排與斷行不會影響譜面時間。多行註解以 `|*` 開頭並以 `*|` 結束，未閉合時會一路吃到檔尾；單行註解以雙直線記號開頭至行尾。'
+            '以拍為時間單位。逗號分隔時間點，每個逗號推進一個音符長度；逗號前為該時間點的音符，沒有音符時為空拍。',
+            '一個逗號的長度由 BPM（每分鐘拍數，以四分音符為一拍）與分音（一個逗號的音符長度）決定。預設 BPM 60、`{4}`，此時一個逗號為一拍、恰好 1 秒。'
         ],
         tables: [
             {
-                title: '節拍與細分標籤',
-                columns: ['標籤語法', '有效數值', '時間計算與預設值'],
+                title: '標籤',
+                columns: ['寫法', '意義', '預設'],
                 rows: [
-                    ['`(BPM)`', '正整數或正浮點數', '更新當前 BPM，預設初始值為 `60`'],
-                    ['`{SPLIT}`', '正整數或正浮點數', '設定拍號細分，預設初始值為 `4`，每逗號推進 `(60 / BPM) * (4 / SPLIT)` 秒'],
-                    ['`{#seconds}`', '非負數秒數', '覆寫該段每逗號固定間隔秒數，等效 BPM 為 `240 / seconds`']
-                ]
-            },
-            {
-                title: '結尾標記與逗號檢查',
-                columns: ['結尾寫法', '解析結果', '說明'],
-                rows: [
-                    ['以 `,` 結尾', '正常結束', '最後一段為空時直接忽略'],
-                    ['以 `,E` 結尾', '正常結束', '不可再接逗號，否則進入音符解析'],
-                    ['以 `E,` 結尾', '格式錯誤', '`E` 後方缺少數字，不符 Touch 格式'],
-                    ['末段有音符無 `,` 與 `E`', '發出警告', '觸發缺少結尾逗號警告']
+                    ['`(BPM)`', '每分鐘的拍數（四分音符為一拍），可用小數', '`60`'],
+                    ['`{分音}`', '一個逗號的音符長度', '`4`'],
+                    ['`{#秒數}`', '一個逗號固定為指定秒數', '—'],
+                    ['`E`', '譜面結尾', '—']
                 ]
             }
         ],
-        examplesTitle: '時間軸與節拍情境範例',
+        examplesTitle: '範例',
         examples: [
             {
-                label: '情境對照語法寫法',
-                code: `設定 BPM 為 120 ... (120)
-設定每個逗號為 4 分音 ... {4}
-切換每個逗號為 8 分音 ... {8}
-固定每個逗號間隔 0.35 秒 ... {#0.35}
-單行註解 ... || 這裡不會被解碼
-多行註解 ... |* 可跨越多行 *|
-正常結尾 ... ,E`
+                label: '拍數計算',
+                code: `(120){4}1,1,1,1,   每拍一顆，共 4 拍
+(120){8}1,1,1,1,   每半拍一顆，共 2 拍
+(120){4}1,,,1,,,   第 1 拍與第 5 拍各一顆`
             },
             {
-                label: '完整節拍切換範例',
-                code: `|* 多行區塊註解
-   可跨越多行 *|
-|| 單行註解
-(140){4}
+                label: '中途變更',
+                code: `(140){4}
+1,2,3,4,           四分音符，共 4 拍
+{8}1,2,3,4,5,6,7,8, 八分音符，共 4 拍
+(160){4}
 1,2,3,4,
-{8}1,2,3,4,5,6,7,8,
-(160){#0.25}1,2,3,4,
 E`
+            },
+            {
+                label: '註解與結尾',
+                code: `|| 單行註解
+|* 多行註解 *|
+1,2,3,4,E`
             }
         ],
         notes: [
-            '`/* ... */` 不是核心解碼器支援的註解格式，寫入譜面後會被當作音符字元並觸發格式錯誤。',
-            '`(BPM)` 與 `{SPLIT}` 必須寫在逗號區段開頭，且不可置於音符之後，否則會觸發錯位錯誤。',
-            '位於 `(...)`、`{...}`、`[...]` 與 `<KEY*...>` 內部的逗號受保護而不被切開；若括號未閉合，解碼器會記錄語法錯誤。',
-            '解碼器內部支援 `baseOffset` 參數以在第一個 `(BPM)` 前推進一小節，但 Web mai Chart X 編輯器與遊玩端呼叫時皆傳入 `0`，直接以 `first` 對齊時間軸。'
+            '每逗號秒數 = 240 ÷ BPM ÷ 分音。',
+            '`(BPM)` 與 `{分音}` 寫在逗號區段開頭，不能寫在音符之後；譜面中途可重新設定。',
+            '換行與空白不影響解析。',
+            '註解 `||`、`|* ... *|` 為 WMCX／Majdata 寫法，非標準 simai；`/* ... */` 不是註解。',
+            'HOLD、SLIDE 的長度 `[分音:倍數]` 使用同一套分音。'
         ],
         seeAlso: ['simai-general-overview', 'simai-tap', 'simai-alpha-tags']
     },
@@ -4922,7 +4914,7 @@ E`
         title: 'TAP 音符',
         sidebarLabel: 'TAP 音符',
         sidebarMono: false,
-        subtitle: '介紹最基礎的外圈單鍵 TAP 寫法、休止空拍與 BREAK TAP 標記方式。',
+        subtitle: '外圈按鍵編號即 TAP；`b` 為 BREAK。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -4931,20 +4923,20 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            'TAP 是最基礎的單點音符，只需寫出外圈按鍵編號 `1` 至 `8` 並以逗號 `,` 分隔拍點即可。連續出現多個逗號時，空白拍點會作為休止空拍推進時間。',
-            '若要將該顆音符設為 BREAK TAP，只要在按鍵編號後方加上修飾旗標 `b` 即可，解碼器會自動計入 Break 物量。'
+            '寫外圈按鍵編號 `1` 至 `8` 即為 TAP。逗號之間沒有音符時為空拍。',
+            '編號後加 `b` 為 BREAK TAP，計入 Break 物量。'
         ],
-        examplesTitle: 'TAP 情境範例',
+        examplesTitle: '範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `在 1 號鍵放置普通 TAP ... 1,
 在 5 號鍵放置普通 TAP ... 5,
 休止一拍不放音符 ... ,
 在 1 號鍵放置 BREAK TAP ... 1b,`
             },
             {
-                label: '連續拍點與空拍範例',
+                label: '空拍',
                 code: `(140){4}
 1,2,3,4,
 5,,6b,,
@@ -4952,8 +4944,8 @@ E`
             }
         ],
         notes: [
-            '若需將普通 TAP 轉換為星星外觀，可加上 `$` 旗標；若需保護判定，可加上 `x` 旗標，詳見後續章節。',
-            '換行與空白會於解碼前被移除，可依小節自由排版以提升可讀性。'
+            '星星外觀加 `$`，EX 保護判定加 `x`，見〈特殊語法〉與〈EACH 與 EX〉。',
+            '換行與空白不影響解析。'
         ],
         seeAlso: ['simai-general-timing', 'simai-hold', 'simai-each-and-ex']
     },
@@ -4962,10 +4954,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: 'HOLD 長按音符',
-        sidebarLabel: 'HOLD 長按音符',
+        title: 'HOLD',
+        sidebarLabel: 'HOLD',
         sidebarMono: false,
-        subtitle: '說明外圈 HOLD 的基本拍數時長、指定 BPM 與秒數寫法、極短 HOLD 與 BREAK 組合。',
+        subtitle: '按鍵編號加 `h[長度]`；長度以分音或秒數指定。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -4974,36 +4966,36 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            'HOLD 在 TAP 的基礎上增加了「按住持續時間」這個參數，基本格式為按鍵編號搭配 `h` 與方括號時長 `[...]`。',
-            '加上 `b` 旗標即可構成 BREAK HOLD，且旗標可寫在 `h` 前方或後方，例如 `5bh[2:1]` 與 `5hb[2:1]` 效果相同。'
+            '格式為編號加 `h` 加長度，例如 `5h[2:1]` 為 5 號鍵按住二分音符（2 拍）。',
+            'BREAK HOLD 加 `b`，寫在 `h` 前後皆可：`5bh[2:1]`、`5hb[2:1]`。'
         ],
         tables: [
             {
-                title: 'Hold 合法時長格式',
-                columns: ['格式', '意義與計算方式', '限制'],
+                title: '長度格式',
+                columns: ['格式', '意義', '限制'],
                 rows: [
-                    ['`[t:b]`', '以當前 BPM 計算 `(240 / currentBpm) * (b / t)` 秒', '`t` 須為正數'],
-                    ['`[bpm#t:b]`', '以指定 `bpm` 計算 `(240 / bpm) * (b / t)` 秒', '`bpm` 須大於 `0`'],
-                    ['`[bpm#s]`', '直接使用指定秒數 `s`', '會驗證 `bpm` 大於 `0`'],
-                    ['`[#s]`', '直接指定持續秒數 `s`', '`s` 為非負數'],
-                    ['省略 `[...]`', '極短 Hold', '持續時間固定為 `1e-4` 秒']
+                    ['`[t:b]`', '分音 `t` 的 `b` 倍，以當前 BPM 計算', '`t` 須為正數'],
+                    ['`[bpm#t:b]`', '同上，改以指定 BPM 計算', '`bpm` 須大於 `0`'],
+                    ['`[bpm#s]`', '指定秒數（BPM 仍須大於 0）', '`bpm` 須大於 `0`'],
+                    ['`[#s]`', '指定秒數', '`s` 為非負數'],
+                    ['省略 `[...]`', '極短 HOLD', '0.0001 秒']
                 ]
             }
         ],
         examplesTitle: 'HOLD 情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
-                code: `在 5 號鍵按住 2 分音 1 拍 ... 5h[2:1],
+                label: '寫法',
+                code: `5 號鍵 HOLD，二分音符（2 拍） ... 5h[2:1],
 在 4 號鍵直接按住 5.678 秒 ... 4h[#5.678],
-以 BPM 150 計算 2 分音 1 拍 ... 4h[150#2:1],
+以 BPM 150 計算二分音符 ... 4h[150#2:1],
 在 5 號鍵放置 BREAK HOLD ... 5hb[2:1], 或 5bh[2:1],
 省略時長的極短 HOLD ... 3h,`
             }
         ],
         notes: [
-            '解碼器對 Hold 時長採用嚴格解析，不允許寫成未帶 `#` 的裸純數字例如 `[98]`，否則會觸發語法錯誤。',
-            '`h` 旗標不可與 Slide 軌跡符號混用；若同時需要按壓與滑動，請使用 `/` 寫成同時押，例如 `1h[4:1]/1-5[4:1]`。'
+            '長度不能只寫數字，`[98]` 會出錯；秒數要寫 `[#98]`。',
+            'HOLD 與 SLIDE 同時出現時用 `/` 同時押：`1h[4:1]/1-5[4:1]`。'
         ],
         seeAlso: ['simai-tap', 'simai-slide-basics', 'simai-touch']
     },
@@ -5012,10 +5004,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: 'SLIDE 基礎與軌跡形狀',
-        sidebarLabel: 'SLIDE 基礎與軌跡',
+        title: 'SLIDE 軌跡',
+        sidebarLabel: 'SLIDE 軌跡',
         sidebarMono: false,
-        subtitle: '說明 SLIDE 的起終點組成、13 種軌跡符號與合法起終點條件、待機與追蹤時間寫法，以及 BREAK 規則。',
+        subtitle: '起點、軌跡符號、終點、長度；13 種軌跡與起終點限制。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5024,13 +5016,13 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            'SLIDE 由星頭起點、軌跡符號、終點鍵位與方括號時長組成。星頭出現後預設等待 1 拍，再沿著軌跡滑動至終點；也可以透過 `##` 自訂待機秒數。',
-            'WMCX 解碼器支援 13 種軌跡符號，計算路徑時會依據幾何規則檢查合法性；若起終點或中繼點不符條件，會標記為非法路徑並發出警告。'
+            '格式為起點加軌跡符號加終點加長度，例如 `1-5[4:1]`。星頭出現後預設等待 1 拍再開始移動。',
+            '起終點不符下表條件時，該 SLIDE 會被標記為非法路徑。'
         ],
         tables: [
             {
-                title: '13 種 SLIDE 軌跡與合法起終點條件',
-                columns: ['符號', '軌跡形狀', '合法起終點條件與說明', '寫法範例'],
+                title: '軌跡符號',
+                columns: ['符號', '形狀', '起終點限制', '範例'],
                 rows: [
                     ['`-`', '直線', '不可同點或相鄰鍵，順逆距離需為 2 至 4 格', '`1-5[4:1]`'],
                     ['`^`', '短弧', '不可同點或正對面，自動取較短弧線', '`1^3[4:1]`'],
@@ -5048,32 +5040,32 @@ E`
                 ]
             },
             {
-                title: 'Slide 等待與移動時長語法',
-                columns: ['類型', '合法格式', '說明'],
+                title: '等待與移動時間',
+                columns: ['類型', '格式', '說明'],
                 rows: [
-                    ['預設等待 1 拍', '`[t:b]`、`[bpm#t:b]`、`[bpm#s]`、`[#s]`', '待機時間為 `60 / overrideBpm` 或 `60 / currentBpm` 秒；不可裸寫純數字如 `[1.5]`'],
-                    ['自訂等待秒數', '`[delay##t:b]`、`[delay##bpm#t:b]`、`[delay##bpm#s]`、`[delay##s]`', '以 `##` 指定起始等待秒數；`##` 後方允許直接寫秒數']
+                    ['等待 1 拍（預設）', '`[t:b]`、`[bpm#t:b]`、`[bpm#s]`、`[#s]`', '`[...]` 為移動時間，格式同 HOLD 長度；不能只寫數字'],
+                    ['自訂等待時間', '`[delay##t:b]`、`[delay##bpm#t:b]`、`[delay##bpm#s]`、`[delay##s]`', '`##` 前為等待秒數，後為移動時間，可直接寫秒數']
                 ]
             }
         ],
         examplesTitle: 'SLIDE 基礎情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
-                code: `從 1 直線滑至 4，追蹤時間為 8 分音 3 拍 ... 1-4[8:3],
+                label: '寫法',
+                code: `1 直線滑至 4，移動八分音符 × 3（1.5 拍） ... 1-4[8:3],
 以 BPM 160 計算追蹤時間 ... 1-4[160#8:3],
 以 BPM 160 計算 1 拍待機，追蹤時間 2 秒 ... 1-4[160#2],
 等待 3 秒，再以 1.5 秒追蹤 ... 1-4[3##1.5],
-等待 3 秒，再以 8 分音 3 拍追蹤 ... 1-4[3##8:3],
-等待 3 秒，以 BPM 160 計算 8 分音 3 拍追蹤 ... 1-4[3##160#8:3],
+等待 3 秒，移動八分音符 × 3 ... 1-4[3##8:3],
+等待 3 秒，以 BPM 160 計算移動時間 ... 1-4[3##160#8:3],
 僅將星頭設為 BREAK ... 1b-5[4:1],
 僅將軌身設為 BREAK ... 1-5[4:1]b,
 星頭與軌身皆設為 BREAK ... 1b-5[4:1]b,`
             }
         ],
         notes: [
-            '星頭旗標 `b`、`m`、`x`、`@`、`?`、`!` 須寫在第一段軌跡符號之前。',
-            '軌身 `b` 與 `m` 建議寫在片段或 `[...]` 結尾；若誤寫在軌跡符號與終點之間如 `1-b5[4:1]`，會觸發旗標位置警告。'
+            '星頭旗標 `b`、`m`、`x`、`@`、`?`、`!` 寫在軌跡符號之前。',
+            '軌身 `b`、`m` 寫在 `[...]` 之後；寫在符號與終點之間（`1-b5[4:1]`）會警告。'
         ],
         seeAlso: ['simai-slide-advanced', 'simai-hold', 'simai-other-notations']
     },
@@ -5082,10 +5074,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: 'SLIDE 多分支與多段串接',
+        title: 'SLIDE 多分支與串接',
         sidebarLabel: 'SLIDE 多分支與串接',
         sidebarMono: false,
-        subtitle: '介紹共用同一星頭的 * 多分支 SLIDE、連續多段串接的時長分配規則與複合 BREAK 寫法。',
+        subtitle: '`*` 分支共用星頭；多段軌跡連寫為串接。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5094,13 +5086,13 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            '多分支 SLIDE 透過 `*` 連接兩條以上共用同一顆星頭的獨立軌道，可省略分支起點鍵位以自動繼承星頭位置；每一條 `*` 分支皆須自帶 `[...]` 時長區塊。',
-            '串接 SLIDE 則是在同一分支內連續寫出多段軌跡，既可在最後一段共用單一時長，也可在各段分別填寫時長。若出現多組 `[...]`，解碼器會加總所有移動時間，以第一段的等待時間作為整體延遲，再依各段路徑長度比例分配時長。'
+            '`*` 連接共用同一星頭的分支，分支起點可省略。每條分支各自寫 `[...]` 長度。',
+            '串接為同一分支連寫多段軌跡。只在最後寫一組 `[...]` 時為總移動時間；各段都寫時加總，等待時間以第一段為準，各段依路徑長度比例分配。'
         ],
         examplesTitle: '多分支與串接情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `同一星頭分出兩條軌道 ... 1-4[4:3]*-6[8:5],
 明確寫出第二分支起點 ... 1-4[4:3]*1-6[8:5],
 各分支獨立指定軌身 BREAK ... 1-4[4:3]b*-6[8:5],
@@ -5110,8 +5102,8 @@ E`
             }
         ],
         notes: [
-            '串接 SLIDE 若只想將其中一段軌身設為 BREAK，無法在中間段落單獨生效，建議統一寫在整個串接的最後一個 `]` 後方。',
-            '同星頭多分支 SLIDE 的各分支在同位置出現時，不會觸發同位置重疊警告。'
+            '串接的軌身 BREAK 寫在最後一個 `]` 之後，中間段落單獨寫不生效。',
+            '多分支同位置不算重疊。'
         ],
         seeAlso: ['simai-slide-basics', 'simai-other-notations', 'simai-alpha-notes']
     },
@@ -5120,10 +5112,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: 'TOUCH、TOUCH HOLD 與煙火特效',
-        sidebarLabel: 'TOUCH 與煙火特效',
+        title: 'TOUCH 與 TOUCH HOLD',
+        sidebarLabel: 'TOUCH 與 TOUCH HOLD',
         sidebarMono: false,
-        subtitle: '說明內圈觸控感應區寫法、TOUCH HOLD 時長沿用規則、煙火特效 f 與 Break Touch 支援。',
+        subtitle: '感應區編號即 TOUCH；`f` 煙火、`b` Break。〔標準 simai；Break Touch 為 Majdata 相容〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5132,14 +5124,14 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            '內圈 TOUCH 感應區涵蓋 `A1` 至 `A8`、`B1` 至 `B8`、`D1` 至 `D8`、`E1` 至 `E8` 與中央區 `C`。解碼器亦接受 `C1` 至 `C8`，判定引擎會將 `C1` 與 `C2` 統一歸為 `C`。',
-            'TOUCH HOLD 只要將外圈按鍵編號替換為感應區座標，就能直接沿用所有 HOLD 時長格式。煙火特效旗標 `f` 僅適用於 TOUCH 與 TOUCH HOLD，且 `h` 與 `f` 順序可互換。',
-            'Web mai Chart X 亦支援於 TOUCH 與 TOUCH HOLD 加上 `b` 旗標成為 Break Touch，解碼器會將其計入 Break 物量。'
+            '感應區為 `A1`–`A8`、`B1`–`B8`、`D1`–`D8`、`E1`–`E8` 與中央 `C`（`C1`、`C2` 視為 `C`）。',
+            'TOUCH HOLD 為感應區編號加 `h[長度]`，長度格式同 HOLD。煙火旗標 `f` 只用於 TOUCH 類，`h`、`f` 順序不限。',
+            '加 `b` 為 Break Touch，計入 Break 物量。'
         ],
         examplesTitle: 'TOUCH 與特效情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `在 B1 放置普通 TOUCH ... B1,
 在中央放置 TOUCH ... C, 或 C1, 或 C2,
 在中央放置 TOUCH HOLD ... Ch[4:3],
@@ -5149,8 +5141,8 @@ E`
             }
         ],
         notes: [
-            '同一顆 TOUCH 重複填寫兩個 `f` 旗標會發出警告並略過。',
-            '視覺編輯器阻擋對 TOUCH 套用 `x` 旗標；如需使用 Break 演出，請改用 `b`。'
+            '`f` 重複寫只生效一次，並發出警告。',
+            'TOUCH 不能加 EX 旗標 `x`（視覺編輯器會擋）。'
         ],
         seeAlso: ['simai-hold', 'simai-each-and-ex', 'simai-alpha-notes']
     },
@@ -5159,10 +5151,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: 'EACH 同時押與 EX 音符',
-        sidebarLabel: 'EACH 同時押與 EX',
+        title: 'EACH 與 EX',
+        sidebarLabel: 'EACH 與 EX',
         sidebarMono: false,
-        subtitle: '說明以斜線組合任意同時押音符、雙普通 TAP 簡寫限制，以及 EX 保護判定旗標 x 的用法。',
+        subtitle: '`/` 連接同時出現的音符（雙押）；`x` 為 EX 保護判定。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5171,13 +5163,13 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            '當多顆音符於同一時間點出現時，以斜線 `/` 連接即構成 EACH 同時押，可自由混搭 TAP、HOLD、SLIDE 與 TOUCH。',
-            'EX 音符透過旗標 `x` 標記，適用於 TAP、HOLD 與 SLIDE 星頭。在 TAP 與 HOLD 上可與 `b`、`h` 任意順序組合；在 SLIDE 上 `x` 只套用於星頭而非軌身。'
+            '同一時間點的音符以 `/` 連接，可混搭 TAP、HOLD、SLIDE、TOUCH。',
+            '`x` 適用於 TAP、HOLD、SLIDE 星頭，與 `b`、`h` 順序不限；SLIDE 只作用於星頭。'
         ],
         examplesTitle: '同時押與 EX 情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `1 號 TAP 與 8 號 HOLD 同時押 ... 1/8h[2:1],
 三顆音符同時押 ... 3/A3/E7,
 雙普通 TAP 省略斜線簡寫 ... 12, 或 38,
@@ -5188,9 +5180,9 @@ E`
             }
         ],
         notes: [
-            '雙位數 Tap 簡寫僅限兩個相異的 `1` 至 `8` 純數字，不接受附加 `b`、`x`、`m` 等旗標；如需附加旗標請改寫為 `1b/2x`。',
-            '雙位數簡寫若兩位相同例如 `11`，或斜線組合出現同位置重疊如 `3/3`、`A1/A1`，會發出重疊警告；共星頭多條 SLIDE 或無頭 `?`、隱藏星頭 `!` 的 SLIDE 例外。',
-            '視覺編輯器阻擋對 Touch 套用 EX 旗標 `x`。'
+            '兩顆普通 TAP 可省略 `/` 連寫（`12`），僅限兩個不同數字；要加旗標須寫回斜線（`1b/2x`）。',
+            '同位置重疊（`11`、`3/3`、`A1/A1`）會警告；多分支 SLIDE、`?`、`!` 例外。',
+            'TOUCH 不能加 `x`。'
         ],
         seeAlso: ['simai-tap', 'simai-hold', 'simai-other-notations']
     },
@@ -5199,10 +5191,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-standard',
         stability: 'stable',
-        title: '特殊與進階演出記法',
-        sidebarLabel: '特殊與進階記法',
+        title: '特殊語法',
+        sidebarLabel: '特殊語法',
         sidebarMono: false,
-        subtitle: '整理普通 TAP 轉星星、SLIDE 改一般 TAP 頭、極短 HOLD、反引號偽同時與無星頭 SLIDE 等進階語法。',
+        subtitle: '`$`、`@`、`?`、`!` 與反引號偽 EACH／BOTH。〔標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5211,37 +5203,37 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            '本章整理用於改變預設外觀或製造特殊時序效果的進階語法，適合在熟悉基礎音符後用來製作特殊演出或還原宴譜配置。'
+            '改變音符外觀與出現方式的旗標，宴譜常用。'
         ],
         tables: [
             {
-                title: '特殊記法總覽',
-                columns: ['記法', '名稱', '適用對象與行為'],
+                title: '旗標',
+                columns: ['旗標', '名稱', '說明'],
                 rows: [
-                    ['`$`', '強制星星 TAP', '僅 TAP 可用；用於 Slide 會警告多餘，用於 Touch 或 Hold 會警告並略過'],
-                    ['`@`', '一般 TAP 星頭', '僅 SLIDE 可用，將星頭改為一般 TAP 頭；不可與 `?` 或 `!` 並用'],
-                    ['省略時長的 `h`', '偽 TAP 與偽 TOUCH', '建立持續 `1e-4` 秒的極短 Hold，例如 `3h` 或 `Ch`'],
-                    ['反引號記號', '偽同時', '同一逗號區段內以反引號分隔多組音符，第 `i` 組時間遞增 `0.001` 秒且不標記為黃色同時押；空白子項會產生警告'],
-                    ['`?`', '無頭 SLIDE', '僅 SLIDE 可用，不生成星頭音符且不計入 Tap 物量'],
-                    ['`!`', '隱藏星頭 SLIDE', '僅 SLIDE 可用，隱藏星頭音符；同時寫 `!` 與 `?` 會觸發衝突警告']
+                    ['`$`', '強制星星 TAP', '僅 TAP 可用；用於其他音符會警告並略過'],
+                    ['`@`', '一般 TAP 星頭', '僅 SLIDE 可用，星頭改為一般 TAP；不可與 `?`、`!` 並用'],
+                    ['省略時長的 `h`', '偽 TAP 與偽 TOUCH', '0.0001 秒的極短 HOLD，如 `3h`、`Ch`'],
+                    ['反引號記號', '偽 EACH／BOTH', '反引號分隔的音符依序延後 0.001 秒，不算 EACH／BOTH'],
+                    ['`?`', '無頭 SLIDE', '僅 SLIDE 可用，不生成星頭、不計 TAP 物量'],
+                    ['`!`', '隱藏星頭 SLIDE', '僅 SLIDE 可用，星頭隱藏；不可與 `?` 並用']
                 ]
             }
         ],
         examplesTitle: '進階演出情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `將普通 TAP 顯示為星星 ... 1$,
 將 SLIDE 星頭改為一般 TAP ... 1@-5[8:1],
 極短偽 TAP 與偽 TOUCH ... 3h, Ch,
-微錯位 1 毫秒的偽同時 ... 1\`2\`3/4,
+微錯位 1 毫秒的偽 EACH／BOTH ... 1\`2\`3/4,
 不生成星頭的無頭 SLIDE ... 1?-5[2:1],
 隱藏星頭的 SLIDE ... 1!-5[2:1],`
             }
         ],
         notes: [
-            'SLIDE 星頭的 `@`、`?`、`!` 旗標彼此互斥或語意重疊，組合使用時應留意解碼器警告。',
-            'WMCX 解碼器中 `$` 旗標皆解析為強制星星 TAP；若要對多顆音符搭配特殊旗標同時押，請使用 `/` 分隔。'
+            '`@`、`?`、`!` 三者互斥。',
+            '同時押多顆帶旗標的音符用 `/` 分隔。'
         ],
         seeAlso: ['simai-slide-basics', 'simai-each-and-ex', 'simai-alpha-tags']
     },
@@ -5250,11 +5242,11 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-alpha',
         stability: 'stable',
-        title: '屬性演出標籤',
+        title: 'MajdataAlpha 擴充語法',
         codeTitle: '<KEY*VALUE>',
-        sidebarLabel: '屬性演出標籤',
+        sidebarLabel: 'MajdataAlpha 擴充語法',
         sidebarMono: false,
-        subtitle: '說明相容 MajdataViewAlpha 與 MajdataPlay 風格的六種譜面演出屬性標籤與作用域規則。',
+        subtitle: '`<KEY*VALUE>` 屬性標籤：流速、尺寸、顏色、透明度、旋轉、假音符。〔非標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5263,27 +5255,27 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            'Web mai Chart X 內建六種 `<KEY*VALUE>` 屬性演出標籤，用於調整音符流速、尺寸、顏色、透明度、旋轉角度與假音符狀態。標籤鍵名不分大小寫，例如 `<hs*0.5>` 與 `<HS*0.5>` 等價。',
-            '所有屬性標籤皆須寫在逗號區段開頭，且可與 `(BPM)` 或 `{SPLIT}` 依序交錯於區段最前方；若置於音符後方，解碼器會發出錯位錯誤並移除該標籤。'
+            'Web mai Chart X 尚未支援所有 MajdataAlpha 擴充語法，實際支援的類別以本頁所列為準。鍵名不分大小寫，`<hs*0.5>` 與 `<HS*0.5>` 相同。',
+            '標籤寫在逗號區段開頭，可與 `(BPM)`、`{分音}` 交錯；寫在音符之後會被移除並出錯。'
         ],
         tables: [
             {
-                title: '六種屬性標籤與作用域',
-                columns: ['標籤語法', '重設寫法', '作用域與渲染行為'],
+                title: '標籤與作用範圍',
+                columns: ['標籤', '重設', '作用範圍與說明'],
                 rows: [
-                    ['`<HS*number>`', '`<HS*NULL>`', '持久生效。調整流速倍率並支援負數如 `<HS*-1>`，持續至下一個 `<HS*...>` 或重設為 `1`'],
-                    ['`<SIZE*number>` 或 `<SIZE*(x,y)>`', '`<SIZE*NULL>`', '僅作用於當前逗號區段。單一數值等比縮放，二維元組分別縮放寬高，渲染端取絕對值'],
-                    ['`<COLOR*RRGGBB>` 或 `<COLOR*RRGGBBAA>`', '`<COLOR*NULL>`', '僅作用於當前逗號區段。以 6 位或 8 位十六進位替換音符顏色與可選透明度'],
-                    ['`<ALPHA*number>`', '`<ALPHA*NULL>`', '僅作用於當前逗號區段。設定不透明度倍率，夾限於 `0` 至 `1` 並與顏色透明度相乘'],
-                    ['`<ANGLE*number>`', '`<ANGLE*NULL>`', '僅作用於當前逗號區段。額外疊加旋轉角度，單位為度'],
-                    ['`<FAKE*value>`', '`<FAKE*NULL>`', '僅作用於當前逗號區段。接受 `True`、`False`、`1`、`0`，設為真時標記為假音符']
+                    ['`<HS*number>`', '`<HS*NULL>`', '持續生效。流速倍率，可為負數（`<HS*-1>`），至下一個 `<HS>` 或重設'],
+                    ['`<SIZE*number>` 或 `<SIZE*(x,y)>`', '`<SIZE*NULL>`', '當前區段。單值等比縮放，`(x,y)` 分別縮放寬高'],
+                    ['`<COLOR*RRGGBB>` 或 `<COLOR*RRGGBBAA>`', '`<COLOR*NULL>`', '當前區段。6 位或 8 位十六進位顏色，8 位含透明度'],
+                    ['`<ALPHA*number>`', '`<ALPHA*NULL>`', '當前區段。不透明度倍率，範圍 0–1'],
+                    ['`<ANGLE*number>`', '`<ANGLE*NULL>`', '當前區段。額外旋轉角度（度）'],
+                    ['`<FAKE*value>`', '`<FAKE*NULL>`', '當前區段。`True`／`False`／`1`／`0`，為真時是假音符']
                 ]
             }
         ],
         examplesTitle: '演出標籤情境範例',
         examples: [
             {
-                label: '情境對照語法寫法',
+                label: '寫法',
                 code: `持久將流速調整為 0.5 倍 ... <HS*0.5>1,
 將當前區段音符替換顏色與寬高縮放 ... <COLOR*FF5500><SIZE*(1.5,1)>3/4,
 將當前區段設為 40% 不透明度並旋轉 45 度 ... <ALPHA*0.4><ANGLE*45>5,
@@ -5292,9 +5284,9 @@ E`
             }
         ],
         notes: [
-            '六種標籤中只有 `<HS*...>` 會跨逗號持續生效；其餘五種 `<SIZE*...>`、`<COLOR*...>`、`<ALPHA*...>`、`<ANGLE*...>` 與 `<FAKE*...>` 皆只作用於當前逗號區段。',
-            '假音符不計入物量統計、Combo 與分數，不播放音符音效與打擊特效，且不參與遊玩判定與無理檢測。',
-            '`<HS*...>`、`<SIZE*...>` 與 `<COLOR*...>` 等標籤中的逗號受 `splitChartByComma()` 保護，不會切斷拍點區段。'
+            '只有 `<HS>` 跨區段持續，其餘只作用於當前區段。',
+            '假音符不計物量、Combo、分數，不判定、無音效。',
+            '標籤內的逗號不會切斷區段。'
         ],
         seeAlso: ['simai-general-timing', 'simai-alpha-notes']
     },
@@ -5303,10 +5295,10 @@ E`
         category: 'simai-syntax',
         groupId: 'group-simai-alpha',
         stability: 'stable',
-        title: '地雷音符、Break Touch 與 Majdata 相容設定',
-        sidebarLabel: '地雷音符與相容設定',
+        title: 'Mine 音符',
+        sidebarLabel: 'Mine 音符',
         sidebarMono: false,
-        subtitle: '說明 m 地雷音符、Break Touch 的語法與判定規則，以及編輯器內建的 Majdata 相容選項。',
+        subtitle: '`m` 旗標的寫法、判定與相關設定。〔非標準 simai〕',
         status: {
             variant: 'free',
             label: '譜面語法參考',
@@ -5315,34 +5307,63 @@ E`
             apiVersion: 'Simai'
         },
         overview: [
-            'Web mai Chart X 原生支援 MajdataPlay 風格的 `m` 地雷音符與 Break Touch。地雷音符可搭配 Tap、Hold、Touch、Touch Hold、Slide 星頭與 Slide 軌身使用；Break Touch 則在 Touch 或 Touch Hold 加上 `b` 旗標。',
-            '編輯器沒有獨立的 Alpha 相容模式全域開關，上述 `<KEY*VALUE>` 標籤、`m` 地雷音符與 Break Touch 預設皆可直接解析與渲染。'
+            'Mine（地雷）音符以 `m` 旗標標記，可加在 TAP、HOLD、TOUCH、TOUCH HOLD、SLIDE 星頭與軌身。'
         ],
         tables: [
             {
-                title: 'Majdata 相關相容設定',
-                columns: ['設定項目', '行為差異'],
+                title: '相關設定',
+                columns: ['設定', '說明'],
                 rows: [
-                    ['Mine Slide 隨星星消除', '開啟時 Mine Slide 隨 `slideDelay + slideDuration` 時間流逝並消失；關閉時保持完整顯示至該組結束'],
-                    ['Mine 音符播放正解音', '控制非遊玩模式與模擬模式下地雷音符是否播放正解音']
+                    ['Mine Slide 隨星星消除', '開啟時 Mine SLIDE 隨移動進度消失；關閉時完整顯示至結束'],
+                    ['Mine 音符播放正解音', '非遊玩／模擬模式下 Mine 是否播放正解音']
                 ]
             }
         ],
-        examplesTitle: '地雷音符與 Break Touch 情境範例',
+        examplesTitle: '範例',
         examples: [
             {
-                label: '情境對照語法寫法',
-                code: `地雷 TAP 與地雷 HOLD ... 1m, 2hm[4:1],
-地雷 TOUCH 與地雷 TOUCH HOLD ... A1m, A2hm[4:1],
-星頭地雷與軌身地雷 SLIDE ... 1m-5[4:1], 1-5[4:1]m,
-Break Touch 與 Break Touch Hold ... A3b, Chb[4:1],`
+                label: '寫法',
+                code: `Mine TAP 與 Mine HOLD ... 1m, 2hm[4:1],
+Mine TOUCH 與 Mine TOUCH HOLD ... A1m, A2hm[4:1],
+星頭 Mine 與軌身 Mine SLIDE ... 1m-5[4:1], 1-5[4:1]m,`
             }
         ],
         notes: [
-            '地雷音符判定邏輯參照 MajdataPlay：頭判視窗寬度為正負 3 幀並區分 TooFast 與 Miss，Mine Slide 會隨進度自動消耗判定區。',
-            'Break Touch 與 Break Touch Hold 會由解碼器計入 Break 物量，並套用 Break 顯示與計分規則。',
-            'Slide 軌身的 `m` 旗標建議寫在片段或 `[...]` 末尾，若寫於軌跡符號與終點之間如 `1-m5[4:1]`，會觸發旗標位置警告。'
+            'Mine 判定同 MajdataPlay：頭判 ±3 幀，分 TooFast 與 Miss；Mine SLIDE 隨進度消耗判定區。',
+            '軌身 `m` 寫在 `[...]` 之後；寫在符號與終點之間（`1-m5[4:1]`）會警告。'
         ],
-        seeAlso: ['simai-alpha-tags', 'simai-touch', 'simai-slide-advanced']
+        seeAlso: ['simai-alpha-tags', 'simai-break-touch', 'simai-touch']
+    },
+    {
+        id: 'simai-break-touch',
+        category: 'simai-syntax',
+        groupId: 'group-simai-alpha',
+        stability: 'stable',
+        title: 'Break Touch',
+        sidebarLabel: 'Break Touch',
+        sidebarMono: false,
+        subtitle: 'TOUCH 與 TOUCH HOLD 加 `b` 旗標。〔非標準 simai〕',
+        status: {
+            variant: 'free',
+            label: '譜面語法參考',
+            permissions: ['無需權限'],
+            envs: ['WMCX 解碼器', 'Web mai Chart X'],
+            apiVersion: 'Simai'
+        },
+        overview: [
+            'Break Touch 為 TOUCH 或 TOUCH HOLD 加上 `b` 旗標，計入 Break 物量，顯示與計分同 BREAK。'
+        ],
+        examplesTitle: '範例',
+        examples: [
+            {
+                label: '寫法',
+                code: `Break Touch ... A3b,
+Break Touch Hold ... Chb[4:1],`
+            }
+        ],
+        notes: [
+            'TOUCH 不能加 EX 旗標 `x`，Break 演出用 `b`。'
+        ],
+        seeAlso: ['simai-touch', 'simai-alpha-notes']
     }
 ];

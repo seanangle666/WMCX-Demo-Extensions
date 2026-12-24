@@ -74,18 +74,18 @@
     <main class="doc-home-main" id="docMain">
         <section class="doc-home-hero" aria-labelledby="docMainHeading">
             <h1 class="doc-home-title" id="docMainHeading" tabindex="-1">Web mai Chart X Wiki</h1>
-            <p class="doc-home-subtitle">為所有使用 Web mai Chart X 的創作者準備的指南</p>
+            <p class="doc-home-subtitle">Web mai Chart X 的 simai 語法、擴充程式 API、開放協定與核心架構文件。</p>
         </section>
 
         <section class="doc-home-section" id="sec-categories" aria-labelledby="sec-categories-heading">
-            <h2 class="doc-section-title" id="sec-categories-heading">探索手冊分類</h2>
+            <h2 class="doc-section-title" id="sec-categories-heading">文件分類</h2>
             <div class="doc-home-grid">
                 <article class="doc-home-card">
                     <div class="doc-home-card-head">
                         <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">music_note</span>
                         <h3 class="doc-home-card-title"><a href="./simai-general-overview.html">Simai 語法指南</a></h3>
                     </div>
-                    <p class="doc-home-card-desc">從基礎座標與時間軸開始，依序學習 Simai 標準音符語法與 Alpha 相容擴充標籤。</p>
+                    <p class="doc-home-card-desc">鍵位與節拍、TAP／HOLD／SLIDE／TOUCH 等音符記法，以及 Alpha 相容標籤。</p>
                     <ul class="doc-home-card-links" role="list">
                         <li><a href="./simai-general-overview.html">Simai 概念與鍵位編號</a></li>
                         <li><a href="./simai-general-timing.html">時間軸與節拍定義</a></li>
@@ -100,7 +100,7 @@
                         <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">code</span>
                         <h3 class="doc-home-card-title"><a href="./guide-overview.html">擴充程式 API</a></h3>
                     </div>
-                    <p class="doc-home-card-desc">涵蓋擴充程式開發入門、描述檔與權限規範、ctx 受限上下文介面、事件訂閱與原生設定面板。</p>
+                    <p class="doc-home-card-desc">擴充程式的建立方式與權限，以及 ctx 提供的各項 API。</p>
                     <ul class="doc-home-card-links" role="list">
                         <li><a href="./guide-overview.html">系統架構概述</a></li>
                         <li><a href="./guide-minimal-plugin.html">建立第一個擴充程式</a></li>
@@ -115,7 +115,7 @@
                         <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">inventory_2</span>
                         <h3 class="doc-home-card-title"><a href="./werp-overview.html">開放協定</a></h3>
                     </div>
-                    <p class="doc-home-card-desc">查閱 WERP 靜態擴充儲存庫規格與近場區網配對信令協定。</p>
+                    <p class="doc-home-card-desc">WERP 擴充程式來源格式與區網配對協定，供自行架設來源或配對伺服器時參考。</p>
                     <ul class="doc-home-card-links" role="list">
                         <li><a href="./werp-overview.html">WERP 協定架構</a></li>
                         <li><a href="./werp-index-spec.html">index.json 規格</a></li>
@@ -129,7 +129,7 @@
                         <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">account_tree</span>
                         <h3 class="doc-home-card-title"><a href="./arch-overview.html">核心架構</a></h3>
                     </div>
-                    <p class="doc-home-card-desc">深入了解主程式生命週期、模組目錄分工與渲染音訊引擎機制。</p>
+                    <p class="doc-home-card-desc">主程式的啟動流程、模組分工，以及渲染與音訊的運作方式。</p>
                     <ul class="doc-home-card-links" role="list">
                         <li><a href="./arch-overview.html">核心系統架構</a></li>
                         <li><a href="./arch-modules.html">模組職責索引</a></li>
@@ -140,7 +140,7 @@
         </section>
 
         <section class="doc-home-section" id="sec-ai-endpoints">
-            <h2 class="doc-section-title" id="sec-ai-endpoints-heading">給 AI Agent 與自動化工具的 Markdown 端點</h2>
+            <h2 class="doc-section-title" id="sec-ai-endpoints-heading">Markdown 格式文件</h2>
             <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="sec-ai-endpoints-heading">
                 <table class="doc-table">
                     <thead>
@@ -154,7 +154,7 @@
                         <tr>
                             <td><a href="./llms.txt">./llms.txt</a></td>
                             <td>Markdown 索引</td>
-                            <td>依 API 分類列出全部詞條一行摘要與獨立 Markdown 連結</td>
+                            <td>全部文件的索引與摘要，附各篇 Markdown 連結</td>
                         </tr>
                         <tr>
                             <td><a href="./llms-full.txt">./llms-full.txt</a></td>
@@ -163,18 +163,18 @@
                         </tr>
                         <tr>
                             <td><a href="./md/ctx-base.md">./md/&lt;id&gt;.md</a></td>
-                            <td>單詞條純 Markdown</td>
-                            <td>按詞條識別碼精準讀取單一 API 或規範文件，節省上下文用量</td>
+                            <td>單篇 Markdown</td>
+                            <td>依文件 ID 讀取單篇 Markdown</td>
                         </tr>
                         <tr>
                             <td><a href="./search-index.json">./search-index.json</a></td>
                             <td>JSON</td>
-                            <td>結構化詞條、分類與權限搜尋索引</td>
+                            <td>文件、分類與權限的搜尋索引</td>
                         </tr>
                         <tr>
                             <td><a href="./sitemap.xml">./sitemap.xml</a></td>
                             <td>XML</td>
-                            <td>全部靜態詞條頁面網址清單</td>
+                            <td>全部頁面的網址清單</td>
                         </tr>
                     </tbody>
                 </table>
