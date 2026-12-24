@@ -15,7 +15,7 @@ const ROOT_DIR = path.resolve(SOURCE_DIR, '../dist');
 const prefix = locale === 'zh-TW' ? '' : locale;
 const DOC_DIR = path.join(ROOT_DIR, prefix);
 const MD_DIR = path.join(DOC_DIR, 'md');
-const SITE_BASE_URL = 'https://seanangle666.github.io/wmcxExt';
+const SITE_BASE_URL = 'https://seanangle666.github.io/WMCX-Demo-Extensions';
 const DOC_BASE_URL = prefix ? `${SITE_BASE_URL}/${prefix}` : SITE_BASE_URL;
 const { DOC_CORE_NOTICES, DOC_CATEGORIES, DOC_GROUPS, DOC_ITEMS } = localizeData(source);
 
@@ -307,20 +307,18 @@ function renderItemMarkdown(item, headingLevel = 1) {
         }
     }
 
-    // 5. 呼叫時機與生命週期
-    if (!item.guideSections && (item.summary || item.callouts?.length)) {
-        lines.push(`${h2} ${translate('呼叫時機與生命週期')}`);
+    // 5. 權限（僅需要權限的 API 頁；其餘 summary 欄位與標題/內文重複，不顯示）
+    const showPermission = item.category === 'extension-api' && item.summary
+        && !['無', '免權限'].includes(item.summary.permission);
+    if (!item.guideSections && (showPermission || item.callouts?.length)) {
+        lines.push(`${h2} ${translate('權限')}`);
         lines.push('');
-        if (item.summary) {
+        if (showPermission) {
             lines.push(('| ' + translate('屬性') + ' | ' + translate('說明') + ' |'));
             lines.push('| --- | --- |');
             const summaryRows = [
-                [translate('所屬命名空間'), item.summary.namespace || translate('未標註')],
-                [translate('權限需求'), item.summary.permission || translate('未標註')],
-                [translate('權限常數'), item.summary.constant || translate('未標註')],
-                [translate('呼叫時機與執行型態'), item.summary.async || translate('未標註')],
-                [translate('執行環境與生命週期'), item.summary.runtime || translate('未標註')],
-                [translate('適用版本'), item.summary.since || item.status?.apiVersion || translate('未標註')]
+                [translate('權限需求'), item.summary.permission],
+                [translate('權限常數'), item.summary.constant || translate('未標註')]
             ];
             for (const [k, v] of summaryRows) {
                 lines.push(`| ${escapeMdTableCell(k)} | ${escapeMdTableCell(v)} |`);
@@ -532,17 +530,15 @@ function renderItemHtml(item, itemIndex) {
         });
     }
 
-    // 5. 呼叫時機與生命週期
-    if (!item.guideSections && (item.summary || item.callouts?.length)) {
+    // 5. 權限（僅需要權限的 API 頁；其餘 summary 欄位與標題/內文重複，不顯示）
+    const showPermission = item.category === 'extension-api' && item.summary
+        && !['無', '免權限'].includes(item.summary.permission);
+    if (!item.guideSections && (showPermission || item.callouts?.length)) {
         const inner = [];
-        if (item.summary) {
+        if (showPermission) {
             const rows = [
-                [translate('所屬命名空間'), item.summary.namespace || translate('未標註')],
-                [translate('權限需求'), item.summary.permission || translate('未標註')],
-                [translate('權限常數'), item.summary.constant || translate('未標註')],
-                [translate('呼叫時機與執行型態'), item.summary.async || translate('未標註')],
-                [translate('執行環境與生命週期'), item.summary.runtime || translate('未標註')],
-                [translate('適用版本'), item.summary.since || item.status?.apiVersion || translate('未標註')]
+                [translate('權限需求'), item.summary.permission],
+                [translate('權限常數'), item.summary.constant || translate('未標註')]
             ];
             inner.push(renderTableHtml([], rows, 'sec-lifecycle-heading', true));
         }
@@ -559,7 +555,7 @@ function renderItemHtml(item, itemIndex) {
                 ].join('\n'));
             }
         }
-        sectionsHtml.push(addSection('sec-lifecycle', translate('呼叫時機與生命週期'), inner.join('\n')));
+        sectionsHtml.push(addSection('sec-lifecycle', translate('權限'), inner.join('\n')));
     }
 
     // 6. 範例

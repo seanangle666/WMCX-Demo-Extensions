@@ -10,7 +10,7 @@ export const DOC_CORE_NOTICES = [
     },
     {
         label: 'Worker 模式未實作',
-        text: '將 `runtime` 設為 `worker` 可通過描述檔格式檢查，但啟用會失敗，狀態會設為 `error`。'
+        text: '將 `runtime` 設為 `worker` 可通過manifest 格式檢查，但啟用會失敗，狀態會設為 `error`。'
     },
     {
         label: '錄影逐幀離線渲染',
@@ -141,21 +141,21 @@ export const DOC_GROUPS = [
     {
         id: 'group-werp',
         category: 'protocols',
-        title: '擴充儲存庫協定',
+        title: 'WERP 儲存庫',
         mono: false,
         defaultOpen: true
     },
     {
         id: 'group-architecture',
         category: 'architecture',
-        title: '主程式架構與引擎',
+        title: '主程式架構',
         mono: false,
         defaultOpen: true
     },
     {
         id: 'group-pair-sync',
         category: 'protocols',
-        title: '近場配對信令協定',
+        title: '近場配對',
         mono: false,
         defaultOpen: true
     },
@@ -204,7 +204,7 @@ export const DOC_ITEMS = [
                 ],
                 warning: {
                     title: 'Worker 模式尚未支援',
-                    text: '在 `manifest.json` 將 `runtime` 設為 `worker` 可通過描述檔格式檢查，但啟用會失敗，擴充程式的狀態會設為 `error`。'
+                    text: '在 `manifest.json` 將 `runtime` 設為 `worker` 可通過manifest 格式檢查，但啟用會失敗，擴充程式的狀態會設為 `error`。'
                 }
             },
             {
@@ -282,8 +282,8 @@ export const DOC_ITEMS = [
                     ['`description`', 'string', '否', '`""`', '顯示於管理視窗與權限確認框的簡要功能說明'],
                     ['`author`', 'string', '否', '`""`', '開發者或維護團隊名稱'],
                     ['`entry`', 'string', '否', '`"index.js"`', '進入點 ESM 模組於壓縮檔內的相對路徑'],
-                    ['`permissions`', 'Array<string>', '否', '`[]`', '宣告所需官方權限識別碼陣列，出現任何不在 20 項白名單內的字串即拒絕載入'],
-                    ['`runtime`', 'string', '否', '`"trusted"`', '執行環境宣告，僅支援 `trusted`；`worker` 字串雖可通過描述檔格式驗證，但屬於保留但未實作功能，啟用時會進入錯誤狀態'],
+                    ['`permissions`', 'Array<string>', '否', '`[]`', '宣告所需官方權限識別碼陣列，出現任何不在白名單內的字串即拒絕載入'],
+                    ['`runtime`', 'string', '否', '`"trusted"`', '執行環境宣告，僅支援 `trusted`；`worker` 字串雖可通過manifest 格式驗證，但屬於保留但未實作功能，啟用時會進入錯誤狀態'],
                     ['`homepage`', 'string', '否', '`""`', '擴充程式首頁或原始碼倉庫網址，非空時必須為 `https://` 協定'],
                     ['`termsUrl`', 'string', '否', '`""`', '服務條款頁面網址，非空時必須為 `https://` 協定'],
                     ['`privacyUrl`', 'string', '否', '`""`', '隱私權政策頁面網址，非空時必須為 `https://` 協定']
@@ -468,7 +468,7 @@ my-extension.zip
             namespace: '封裝規範',
             permission: '無',
             constant: '無',
-            async: '靜態描述檔',
+            async: '靜態 manifest',
             runtime: '匯入階段驗證',
             since: 'API v1'
         },
@@ -487,7 +487,7 @@ my-extension.zip
         status: {
             variant: 'perm',
             label: '權限白名單',
-            permissions: ['20 項官方權限'],
+            permissions: ['官方權限'],
             envs: ['Strict 白名單驗證'],
             apiVersion: 'API v1'
         },
@@ -510,13 +510,13 @@ my-extension.zip
                     ['`render:overlay`', '`EXTENSION_PERMISSIONS.RENDER_OVERLAY`', '註冊畫布自訂疊加圖層、請求畫布重繪與建立受控逐幀影片解碼器'],
                     ['`commands:register`', '`EXTENSION_PERMISSIONS.COMMANDS_REGISTER`', '註冊具備擴充名稱空間的自訂指令'],
                     ['`events:subscribe`', '`EXTENSION_PERMISSIONS.EVENTS_SUBSCRIBE`', '訂閱系統開放白名單事件'],
-                    ['`settings:read`', '`EXTENSION_PERMISSIONS.SETTINGS_READ`', '讀取應用程式原生設定的深層凍結唯讀快照'],
-                    ['`settings:override`', '`EXTENSION_PERMISSIONS.SETTINGS_OVERRIDE`', '動態層疊覆寫應用程式原生設定'],
+                    ['`settings:read`', '`EXTENSION_PERMISSIONS.SETTINGS_READ`', '讀取編輯器設定的深層凍結唯讀快照'],
+                    ['`settings:override`', '`EXTENSION_PERMISSIONS.SETTINGS_OVERRIDE`', '動態層疊覆寫編輯器設定'],
                     ['`assets:read`', '`EXTENSION_PERMISSIONS.ASSETS_READ`', '讀取系統目前載入的圖片貼圖與音效素材鍵名清單'],
                     ['`assets:override`', '`EXTENSION_PERMISSIONS.ASSETS_OVERRIDE`', '動態層疊覆寫圖片貼圖與判定打擊音效素材'],
                     ['`ui:toast`', '`EXTENSION_PERMISSIONS.UI_TOAST`', '呼叫全域通知'],
                     ['`ui:menu`', '`EXTENSION_PERMISSIONS.UI_MENU`', '於頂欄拼圖選單註冊二級選單項目'],
-                    ['`ui:popover`', '`EXTENSION_PERMISSIONS.UI_POPOVER`', '開啟原生設定面板與存取隔離設定值'],
+                    ['`ui:popover`', '`EXTENSION_PERMISSIONS.UI_POPOVER`', '開啟編輯器設定面板與存取隔離設定值'],
                     ['`ui:overlay`', '`EXTENSION_PERMISSIONS.UI_OVERLAY`', '建立受控的浮動元件掛載容器'],
                     ['`storage`', '`EXTENSION_PERMISSIONS.STORAGE`', '於系統分配的隔離儲存空間讀寫擴充專屬資料'],
                     ['`i18n:register`', '`EXTENSION_PERMISSIONS.I18N_REGISTER`', '註冊多語系字典並使用擴充翻譯函式']
@@ -2695,7 +2695,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
                 description: '設定面板配置物件。',
                 children: [
                     { name: 'title', type: 'string', required: false, defaultValue: 'manifest.name', description: '面板頂部標題文字' },
-                    { name: 'schema', type: 'Array<Object>', required: false, defaultValue: '[]', description: '宣告式設定欄位綱要清單' },
+                    { name: 'schema', type: 'Array<Object>', required: false, defaultValue: '[]', description: '宣告式設定欄位定義清單' },
                     { name: 'anchorEl', type: 'HTMLElement | null', required: false, description: '保留相容性定位錨點參數' },
                     { name: 'onChange', type: 'Function', required: false, description: '任一欄位數值異動時觸發，接收 `(key, value, allValues)`' }
                 ]
@@ -2804,7 +2804,7 @@ toast?.update({ content: '已完成畫面重繪', type: 'info' });`
                 type: 'Array<Object>',
                 required: false,
                 defaultValue: '[]',
-                description: '宣告式設定欄位綱要清單，系統依據各欄位的 `key` 與 `default` 組成最終物件。'
+                description: '宣告式設定欄位定義清單，系統依據各欄位的 `key` 與 `default` 組成最終物件。'
             }
         ],
         returns: {
@@ -3499,7 +3499,7 @@ console.log(allSettings);`
                 label: '寫法',
                 code: `const revertNoBorder = ctx.settings.override('noBorder', true);
 
-// 需要恢復原生設定時呼叫
+// 需要恢復編輯器設定時呼叫
 revertNoBorder();`
             }
         ],
@@ -4016,7 +4016,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
                 columns: ['階段', '動作與狀態', '說明'],
                 rows: [
                     ['1. 啟動安全檢查', '讀取 `wmcx_ext_activating` 與 `?safeMode` 參數', '若上次啟動期間發生未攔截崩潰導致重載，自動將該擴充程式標記停用；網址含 `?safeMode=1` 或 `true` 時僅載入登錄而不自動啟用'],
-                    ['2. 解析與驗證', '`parseExtensionZip()` → `validateExtensionManifest()`', '檢查 `.zip` 結構、`manifest.json` 欄位格式、20 項權限白名單與 `https://` 連結'],
+                    ['2. 解析與驗證', '`parseExtensionZip()` → `validateExtensionManifest()`', '檢查 `.zip` 結構、`manifest.json` 欄位格式、權限白名單與 `https://` 連結'],
                     ['3. 匯入與註冊', '產生 `blob:` 網址 → 動態 `import()` → `extensionManager.register()`', '識別 `default` 或 `activate` 工廠函式；狀態設為 `registered` 或 `inactive`，發布內部事件 `extension:registered`'],
                     ['4. 建構與啟用', '`extensionManager.activate()` → `_createScopedContext()` → `factory(ctx)`', '先檢查 `runtime === "worker"`，若為 worker 直接標記 `error` 並停止；否則遞增 `activationGen`、凍結組裝 `ctx`、呼叫 `activate(ctx)` 並收集回傳的清理函式或 `dispose()` 物件，發布 `extension:activated`'],
                     ['5. 停用與回收', '`extensionManager.deactivate()` → `_runDisposables()`', '先關閉設定彈窗，再由後往前執行 `disposables` 清單並呼叫 `clearAllOverrides()` 還原設定與素材覆寫，狀態改為 `inactive`，發布 `extension:deactivated`'],
@@ -4035,7 +4035,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
                     ['`playback:state-changed`', '播放引擎切換播放與暫停狀態時', '`{ isPlaying }` 布林值物件'],
                     ['`playback:seek`', '使用者拖曳進度條或程式跳轉時間軸位置時', '`{ time }`，代表跳轉目標秒數'],
                     ['`canvas:redraw`', '畫布完成一次重繪請求或主動呼叫 `ctx.render.requestRedraw()`', '無參數'],
-                    ['`settings:changed`', '使用者調整原生設定，或擴充透過 `ctx.settings` 變更覆寫時', '`{ key, value, oldVal, allSettings, isExtensionOverride }`，整份資料為唯讀副本，修改設定請使用 `ctx.settings.override`']
+                    ['`settings:changed`', '使用者調整編輯器設定，或擴充透過 `ctx.settings` 變更覆寫時', '`{ key, value, oldVal, allSettings, isExtensionOverride }`，整份資料為唯讀副本，修改設定請使用 `ctx.settings.override`']
                 ]
             }
         ],
@@ -4129,7 +4129,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
                     ['`playback:state-changed`', '播放引擎切換播放或暫停狀態', '`{ isPlaying }` 布林狀態物件'],
                     ['`playback:seek`', '使用者或程式主動調整時間軸進度', '`{ time }`，代表目標秒數'],
                     ['`canvas:redraw`', '畫布完成一次重繪週期', '無傳入參數'],
-                    ['`settings:changed`', '應用程式原生設定變更，或由擴充程式套用或解除覆寫', '`{ key, value, oldVal, allSettings, isExtensionOverride }`，整份資料為唯讀副本，修改設定請使用 `ctx.settings.override`']
+                    ['`settings:changed`', '編輯器設定變更，或由擴充程式套用或解除覆寫', '`{ key, value, oldVal, allSettings, isExtensionOverride }`，整份資料為唯讀副本，修改設定請使用 `ctx.settings.override`']
                 ]
             }
         ],
@@ -4253,18 +4253,18 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
     },
 
     /* ======================================================================
-       十六、WERP 擴充儲存庫協定
+       十六、WERP WERP 儲存庫
        ====================================================================== */
     {
         id: 'werp-overview',
         category: 'protocols',
         groupId: 'group-werp',
         stability: 'stable',
-        title: 'WERP 協定架構與安全規範',
+        title: 'WERP 協定',
         codeTitle: 'WERP v1.0',
-        sidebarLabel: '協定架構與安全',
+        sidebarLabel: 'WERP 協定',
         sidebarMono: false,
-        subtitle: '說明 WERP 靜態儲存庫如何提供擴充程式，以及索引與套件下載的安全限制。',
+        subtitle: '靜態儲存庫發佈擴充程式的協定，以及下載的安全限制。',
         status: {
             variant: 'free',
             label: '協定規格',
@@ -4273,18 +4273,18 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
             apiVersion: 'WERP v1.0'
         },
         overview: [
-            'WMCX Extension Repository Protocol 簡稱 WERP，是一套用於發佈、探索、下載及更新 Web mai Chart X 擴充程式的開放式靜態儲存庫協定。',
-            '任何開發者皆可透過支援 HTTPS 靜態檔案託管與 CORS 跨來源回應標頭的服務架設獨立儲存庫，無需專用後端伺服器或帳號驗證系統。'
+            'WERP（WMCX Extension Repository Protocol）是發佈、探索、下載與更新擴充程式的靜態儲存庫協定。',
+            '儲存庫只需 HTTPS 靜態檔案託管與 CORS 回應標頭，不需要後端伺服器或帳號系統。'
         ],
         notes: [
-            '去中心化與靜態託管：僅需提供 JSON 索引文件與 ZIP 套件，可部署於 GitHub Pages、Cloudflare Pages 等靜態託管環境。',
-            '同源相對路徑限制：套件路徑 `file` 必須為相對於索引網址的 `.zip` 相對路徑，不得包含 `..` 區段迴退、反斜線、查詢參數、URL 片段或絕對網址，解析後必須為 HTTPS 且與索引網址同源。',
-            '資料完整性非安全背書：下載安裝前必經 Web Cryptography 計算 SHA-256 校驗，但 SHA-256 僅能保證傳輸內容一致，不代表程式碼已通過安全審核。',
-            '來源隔離保護：已安裝套件會記錄 `sourceRepoUrl` 與 `packageSha256`，檢查更新僅向原始來源查詢，禁止未經同意跨來源以相同 ID 覆蓋。'
+            '儲存庫只包含 JSON 索引與 ZIP 檔案，可部署於 GitHub Pages、Cloudflare Pages 等靜態託管。',
+            '`file` 必須是相對於索引網址的 `.zip` 相對路徑，不得包含 `..`、反斜線、查詢參數、URL 片段或絕對網址；解析後必須為 HTTPS 且與索引同源。',
+            '安裝前以 SHA-256 校驗下載內容。校驗只保證內容與索引一致，不代表程式碼通過安全審核。',
+            '已安裝的擴充程式記錄 `sourceRepoUrl` 與 `packageSha256`；更新只向原始來源查詢，不可未經同意以相同 ID 跨來源覆蓋。'
         ],
         examples: [
             {
-                label: '建議儲存庫目錄結構',
+                label: '目錄結構',
                 code: `Repository/
 ├── index.json
 └── Extensions/
@@ -4308,11 +4308,11 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
         category: 'protocols',
         groupId: 'group-werp',
         stability: 'stable',
-        title: '索引 JSON 規格與錯誤碼',
+        title: '索引 JSON 規格',
         codeTitle: 'index.json',
-        sidebarLabel: '索引規格與錯誤碼',
+        sidebarLabel: '索引 JSON 規格',
         sidebarMono: false,
-        subtitle: '查閱儲存庫索引與套件的欄位、版本格式及用戶端錯誤碼。',
+        subtitle: '索引與擴充程式項目的欄位、版本格式與錯誤碼。',
         status: {
             variant: 'free',
             label: 'Schema 規格',
@@ -4321,22 +4321,22 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
             apiVersion: 'WERP v1.0'
         },
         overview: [
-            '儲存庫根目錄索引必須為有效的 UTF-8 JSON 物件。用戶端遇到不支援的 `schemaVersion` 時必須立即終止解析並回報版本不相容。'
+            '索引是 UTF-8 JSON 物件。`schemaVersion` 不支援時，用戶端停止解析並回報版本不相容。'
         ],
         tables: [
             {
-                title: '索引根節點欄位定義',
+                title: '索引欄位',
                 columns: ['欄位', '型別', '必填', '說明'],
                 rows: [
                     ['`schemaVersion`', '`Integer`', '是', '索引協定版本，本版協定必須為整數 `1`'],
                     ['`name`', '`String`', '是', '儲存庫顯示名稱，必須為非空字串'],
                     ['`identifier`', '`String`', '是', '儲存庫宣告識別碼，須符合 `^[a-z0-9]+(?:[.-][a-z0-9]+)*$`'],
                     ['`description`', '`String`', '是', '儲存庫簡介字串，可為空字串'],
-                    ['`extensions`', '`Array`', '是', '可供安裝的擴充套件項目陣列']
+                    ['`extensions`', '`Array`', '是', '可供安裝的擴充程式項目陣列']
                 ]
             },
             {
-                title: 'extensions 陣列項目欄位',
+                title: 'extensions 項目欄位',
                 columns: ['欄位', '型別', '必填', '說明'],
                 rows: [
                     ['`id`', '`String`', '是', '擴充唯一識別碼，同一份索引不得重複'],
@@ -4348,7 +4348,7 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
                 ]
             },
             {
-                title: '用戶端標準錯誤碼',
+                title: '錯誤碼',
                 columns: ['錯誤碼', '說明'],
                 rows: [
                     ['`REGISTRY_FETCH_FAILED`', '無法取得遠端索引檔案'],
@@ -4367,7 +4367,7 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
         ],
         examples: [
             {
-                label: 'WERP Schema v1 索引範例',
+                label: '寫法',
                 code: `{
   "schemaVersion": 1,
   "name": "WMCX Example Extensions",
@@ -4401,10 +4401,10 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
         category: 'protocols',
         groupId: 'group-werp',
         stability: 'stable',
-        title: '來源管理、安裝程序與部署',
-        sidebarLabel: '安裝流程與部署指南',
+        title: '來源與安裝',
+        sidebarLabel: '來源與安裝',
         sidebarMono: false,
-        subtitle: '說明如何部署靜態儲存庫，以及管理器如何新增來源、安裝套件與檢查更新。',
+        subtitle: '新增儲存庫來源、安裝擴充程式與檢查更新。',
         status: {
             variant: 'free',
             label: '操作與部署',
@@ -4413,18 +4413,18 @@ ctx.events.on('chart:decoded', ({ difficulty, noteCount }) => {
             apiVersion: 'WERP v1.0'
         },
         overview: [
-            '在擴充程式管理器的「擴充來源」分頁中，使用者可新增並獨立重新整理多個第三方索引網址。單一來源連線失敗時系統會保留上次有效快取，不影響其他正常來源。'
+            '「擴充來源」分頁可新增多個索引網址並分別重新整理。單一來源連線失敗時保留上次快取，不影響其他來源。'
         ],
         notes: [
-            '完整安裝程序：選擇擴充程式、解析同源網址、下載 ZIP、驗證 SHA-256、檢驗 ZIP 結構與 `manifest.json`、檢查相容性、開啟權限清單由使用者確認授權，最後保存至本機 IndexedDB。',
-            '更新與異常偵測：若同來源版本高於本機版本，提示可更新的版本；若版本號相同但 SHA-256 不同，系統將標記為套件內容異動而非一般升級。',
-            '移除來源不卸載擴充程式：移除已加入的來源網址時，不會自動解除安裝先前自該來源安裝的擴充程式，僅停止後續檢查更新。',
-            '來源網址輸入支援簡寫自動補全，可輸入 `owner/reponame`、`owner.github.io/reponame` 或 `github.com/owner/reponame`，系統會自動正規化為對應的 HTTPS `index.json` 網址。',
-            '伺服器 CORS 設定：使用自架靜態伺服器託管時，必須包含 `Access-Control-Allow-Origin: *` 回應標頭。'
+            '安裝順序：解析同源網址、下載 ZIP、驗證 SHA-256、檢驗 ZIP 結構與 `manifest.json`、檢查相容性、使用者確認權限、保存至 IndexedDB。',
+            '同來源版本高於本機時提示更新；版本相同但 SHA-256 不同時，標記為內容異動，不是一般升級。',
+            '移除來源不會解除安裝已安裝的擴充程式，只停止檢查更新。',
+            '來源網址可簡寫為 `owner/reponame`、`owner.github.io/reponame` 或 `github.com/owner/reponame`，自動轉為對應的 HTTPS `index.json` 網址。',
+            '自架靜態伺服器必須回傳 `Access-Control-Allow-Origin: *`。'
         ],
         examples: [
             {
-                label: '計算 ZIP 檔案 SHA-256 雜湊值指令',
+                label: '寫法',
                 code: `# Windows PowerShell
 Get-FileHash -Path "Extensions\\bouncing-pet-1.0.0.zip" -Algorithm SHA256
 
@@ -4451,11 +4451,11 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'architecture',
         groupId: 'group-architecture',
         stability: 'stable',
-        title: '核心系統生命週期與事件通訊',
+        title: '主程式架構',
         codeTitle: 'AppContext & EventBus',
-        sidebarLabel: '生命週期與事件匯流排',
+        sidebarLabel: '主程式架構',
         sidebarMono: false,
-        subtitle: '說明主程式的啟動順序，以及 AppContext 如何提供服務、EventBus 如何傳遞事件。',
+        subtitle: '啟動順序、AppContext 服務容器與 EventBus 事件。',
         status: {
             variant: 'free',
             label: '內部架構參考',
@@ -4464,12 +4464,12 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             apiVersion: 'Core'
         },
         overview: [
-            'Web mai Chart X 採用無大型框架的原生 ES Modules 架構，所有模組透過 `Scripts/core/appContext.js` 單例服務容器共享執行期實例與全域狀態，並透過 `Scripts/core/eventBus.js` 進行鬆耦合通訊。',
-            '擴充程式不可直接存取 `appContext` 或 `eventBus`，必須經由 `extensionManager` 提供的受限上下文 `ctx` 進行互動。'
+            '主程式使用原生 ES Modules。模組透過 `Scripts/core/appContext.js` 共享實例與狀態，透過 `Scripts/core/eventBus.js` 傳遞事件。',
+            '擴充程式不能直接存取 `appContext` 或 `eventBus`，只能使用 `extensionManager` 提供的 `ctx`。'
         ],
         tables: [
             {
-                title: '主程式內部 EventBus 核心事件',
+                title: 'EventBus 事件',
                 columns: ['事件常數', '事件名稱', '說明'],
                 rows: [
                     ['`EVENTS.APP_READY`', '`app:ready`', '主程式初始化與擴充選單掛載完成'],
@@ -4492,9 +4492,9 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             }
         ],
         notes: [
-            '啟動流程由 `Scripts/main.js` 驅動：先呼叫 `initServiceWorker()` 並等待 `i18nReady`，再委派 `Scripts/core/init.js` 的 `runInitModal()` 平行初始化專案與設定、背景載入圖片與音效及建立三大渲染器；完成後經 `onInitFinished` 交回 `main.js` 依 `isDatabaseEmpty` 決定是否顯示歡迎導覽、派發 `app:ready` 並啟用擴充程式；譜面背景解析則由 `main.js` 透過 `decodeWorkerManager` 呼叫。',
-            'Pure ESM 相對引用與分層規則：專案內相對路徑 `import` 須包含明確副檔名 `.js`、`.mjs`、`.cjs` 或 `.json`，並由 `npm run check` 驗證語法、副檔名、五語系同步、Service Worker 雙層守衛以及 `Scripts/engine/` 與 `Scripts/render/` 的相依隔離。',
-            'Service Worker 靜默首次安裝規範：初次訪問的使用者在背景快取完成前，不可彈出更新通知視窗。'
+            '啟動順序：`Scripts/main.js` 呼叫 `initServiceWorker()`、等待 `i18nReady`，再由 `Scripts/core/init.js` 的 `runInitModal()` 初始化專案與設定、載入圖片與音效、建立渲染器；完成後經 `onInitFinished` 回到 `main.js`，依 `isDatabaseEmpty` 決定是否顯示歡迎導覽，派發 `app:ready` 並啟用擴充程式。譜面背景解析由 `main.js` 經 `decodeWorkerManager` 呼叫。',
+            '相對路徑 `import` 必須帶副檔名（`.js`、`.mjs`、`.cjs` 或 `.json`）。`npm run check` 驗證語法、副檔名、語系同步、Service Worker 守衛，以及 `Scripts/engine/` 與 `Scripts/render/` 的相依隔離。',
+            '首次訪問時，背景快取完成前不顯示更新通知。'
         ],
         summary: {
             namespace: 'Core Infrastructure',
@@ -4511,10 +4511,10 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'architecture',
         groupId: 'group-architecture',
         stability: 'stable',
-        title: '專案模組與目錄職責手冊',
-        sidebarLabel: '模組職責索引',
+        title: '模組目錄',
+        sidebarLabel: '模組目錄',
         sidebarMono: false,
-        subtitle: '依目錄查找核心模組、編輯功能、對話框、雲端服務與語言模組。',
+        subtitle: '各目錄模組的位置與用途。',
         status: {
             variant: 'free',
             label: '程式碼索引',
@@ -4527,11 +4527,11 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         ],
         tables: [
             {
-                title: '擴充與基礎核心模組',
-                columns: ['模組路徑', '職責說明', '關鍵匯出項目'],
+                title: '核心模組',
+                columns: ['模組路徑', '用途', '主要匯出'],
                 rows: [
                     ['`Scripts/core/extensionManager.js`', '擴充程式生命週期、權限門面與資源回收管理器', '`EXTENSION_API_VERSION`、`EXTENSION_PERMISSIONS`、`extensionManager`'],
-                    ['`Scripts/core/extensionLoader.js`', '解析、驗證與動態載入第三方 `.zip` 擴充套件', '`parseExtensionZip()`、`installExtensionPackage()`、`loadStoredExtensions()`'],
+                    ['`Scripts/core/extensionLoader.js`', '解析、驗證與動態載入第三方 `.zip` 擴充程式', '`parseExtensionZip()`、`installExtensionPackage()`、`loadStoredExtensions()`'],
                     ['`Scripts/core/extensionRepo.js`', 'WERP 擴充來源管理、索引驗證與下載校驗', '儲存庫索引讀取與安全檢查 API'],
                     ['`Scripts/core/extensionOverrideRegistry.js`', '管理設定、圖片與音效的非破壞性層疊覆寫與還原', '`extensionOverrideRegistry`'],
                     ['`Scripts/core/renderOverlayRegistry.js`', '網站共用的疊加圖層註冊表單例接線層，包裝獨立核心類別並轉發自動停用事件', '`renderOverlayRegistry`'],
@@ -4546,8 +4546,8 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
                 ]
             },
             {
-                title: '特色功能、彈窗與服務模組',
-                columns: ['目錄或檔案', '職責說明'],
+                title: '功能與服務模組',
+                columns: ['目錄／檔案', '用途'],
                 rows: [
                     ['`Scripts/features/extensionMenu.js`', '頂欄拼圖擴充選單渲染與浮動元件建立'],
                     ['`Scripts/features/extensionPopover.js`', '沿用 `popupWindow` 的擴充宣告式設定面板與隔離儲存'],
@@ -4559,7 +4559,7 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
                     ['`Scripts/render/`', '獨立純 ESM 圓盤渲染套件，包含 `index.js`、`simaiRenderer.js` 與 `overlayRegistry.js` 等核心模組'],
                     ['`Scripts/workers/`', '背景 Web Worker 模組，包含 `decodeWorker.js` 譜面解析與 `impossibleWorker.js` 不可行譜面檢測'],
                     ['`Scripts/services/`', '處理 Google Drive OAuth2 授權與專案雲端同步備份'],
-                    ['`Scripts/sync/`', '近場區網 WebRTC 配對信令、譜面與音源分塊傳輸及多端同步起播'],
+                    ['`Scripts/sync/`', '近場區網 WebRTC 配對、譜面與音源分塊傳輸及多端同步起播'],
                     ['`signaling/`', '無伺服器邊緣閘道與單房有狀態實例參考實作'],
                     ['`Scripts/i18n.js` 與 `locales/`', 'BCP 47 系統語言偵測與繁中、簡中、英、日、韓熱切換']
                 ]
@@ -4580,11 +4580,11 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'architecture',
         groupId: 'group-architecture',
         stability: 'stable',
-        title: '渲染與音訊運算引擎機制',
+        title: '渲染與音訊',
         codeTitle: 'SimaiRenderer & AudioManager',
-        sidebarLabel: '渲染與音訊引擎',
+        sidebarLabel: '渲染與音訊',
         sidebarMono: false,
-        subtitle: '說明雙畫布的繪製順序、離屏快取，以及 Web Audio 如何分別控制各類判定音效的音量。',
+        subtitle: '繪製順序、離屏快取與判定音效音量。',
         status: {
             variant: 'caution',
             label: '效能注意事項',
@@ -4593,7 +4593,7 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             apiVersion: 'Core'
         },
         overview: [
-            '核心圓盤渲染器 `SimaiRenderer` 已獨立於 `Scripts/render/simaiRenderer.js` 並由 `Scripts/render/index.js` 統一匯出；`Scripts/renderer.js` 負責主編輯器相容包裝以及視覺化編輯渲染器 `SimaiVisualEditor` 與時間軸預覽縮圖渲染器 `SimaiPreviewRenderer`；音訊播放與混音則由 `Scripts/audioManager.js` 基於 Web Audio API 驅動。'
+            '`SimaiRenderer` 在 `Scripts/render/simaiRenderer.js`，由 `Scripts/render/index.js` 匯出。`Scripts/renderer.js` 是編輯器相容層，含 `SimaiVisualEditor` 與 `SimaiPreviewRenderer`。音訊由 `Scripts/audioManager.js` 以 Web Audio API 播放與混音。'
         ],
         callouts: [
             {
@@ -4608,8 +4608,8 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             }
         ],
         notes: [
-            '主渲染管線執行順序：清除畫布、煙火特效、外框輪廓、感應區、中央顯示、Slide 軌跡與滑星、Slide 判定特效、Tap 與 Hold 導引弧與 Each 線、Tap 與 Hold 音符、Touch 音符、打擊特效與非 Slide 判定特效、圓外黑色遮罩、虛擬手指、周邊輔助文字與介面；背景影片不在 `SimaiRenderer.drawFrame` 內繪製。',
-            '擴充程式可透過 `ctx.render.registerOverlay` 的 `phase` 參數精確安插在各繪製階段之間，並藉由 `ctx.assets` 替換渲染貼圖與音訊緩衝。'
+            '繪製順序：清除畫布、煙火特效、外框、感應區、中央顯示、Slide 軌跡與滑星、Slide 判定特效、Tap／Hold 導引弧與 Each 線、Tap／Hold 音符、Touch 音符、打擊特效、圓外遮罩、虛擬手指、輔助文字。背景影片不在 `SimaiRenderer.drawFrame` 內繪製。',
+            '擴充程式以 `ctx.render.registerOverlay` 的 `phase` 指定繪製階段，以 `ctx.assets` 替換貼圖與音訊。'
         ],
         summary: {
             namespace: 'Renderer & Audio',
@@ -4626,11 +4626,11 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'protocols',
         groupId: 'group-pair-sync',
         stability: 'stable',
-        title: '近場配對信令架構與邊界',
+        title: '近場配對',
         codeTitle: 'roomProtocol: 1',
-        sidebarLabel: '配對信令架構與邊界',
+        sidebarLabel: '近場配對',
         sidebarMono: false,
-        subtitle: '說明近場區網同播配對的定位、v1 不提供 TURN 能力的邊界，以及契約與實作的切分原則。',
+        subtitle: '自架伺服器必須相容端點路徑、JSON 訊息格式、交握順序、6 位數房號、錯誤碼與 WebSocket 關閉原因。其餘實作自由。',
         status: {
             variant: 'free',
             label: '協定規格',
@@ -4639,8 +4639,8 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             apiVersion: 'v1'
         },
         overview: [
-            '近場配對信令協定 v1 專為同一區域網路內的編輯器與遊玩端同步播放配對設計，以最低信令請求量與訊息數協助裝置完成 WebRTC 初始交握並建立點對點資料通道。',
-            '本協定僅約束 Web mai Chart X 客戶端實際依賴的對外介面契約，不綁定第三方自架後端的程式語言、框架、狀態儲存方式或部署架構。'
+            '近場配對協定 v1 用於同一區網內編輯器與遊玩端的同步播放配對，以最少的配對訊息完成 WebRTC 交握並建立點對點通道。',
+            '協定只規定客戶端依賴的對外規格，不限制自架後端的語言、框架、儲存方式或部署方式。'
         ],
         callouts: [
             {
@@ -4650,15 +4650,15 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
                     'v1 不提供 TURN 能力，不中繼任何媒體或資料封包。',
                     '不支援 Trickle ICE，僅透過單次完整 SDP 交換建立連線，客戶端 ICE 收集等待上限為 `1200` 毫秒。',
                     '不保證跨對稱 NAT 或行動網路直連；即使處於同一無線區域網路，若路由器啟用 AP 隔離、防火牆阻擋 UDP 或受限於瀏覽器 mDNS 隱私規則，仍可能無法建立直連。',
-                    '信令伺服器不提供房間列表、帳號驗證，也不轉發譜面、音源或播放控制封包。'
+                    '配對伺服器不提供房間列表、帳號驗證，也不轉發譜面、音源或播放控制封包。'
                 ]
             }
         ],
         notes: [
             '對外契約與實作自由切分：第三方自架伺服器必須相容端點路徑、雙向 JSON 訊息格式、交握順序、6 位數房號格式、錯誤碼與 WebSocket 關閉原因字串；其餘後端語言、儲存結構、房號產生演算法、逾時清理排程與限流機制皆可自由實作。',
-            '低額度消耗原則：建立房間僅需 `1` 次 WebSocket 升級，每位接收端加入僅需 `1` 次升級；不輪詢、不串流候選位址，完成交握即關閉信令連線。後續重構客戶端連線機制時仍須維持此消耗基準。',
-            'P2P 交接邊界：WebRTC 資料通道固定由接收端以名稱 `wmcx-sync` 建立，通道開啟後發起端送出 `connected` 通知信令伺服器關閉接收端連線；之後的譜面、音源與同步起播控制皆走點對點通道，不受配對信令關閉影響。',
-            '官方參考實作：主專案 `signaling/worker.mjs` 與 `signaling/syncRoom.mjs` 採無伺服器邊緣運算閘道搭配單房有狀態實例架構，實際部署於 Cloudflare Workers 與 Durable Objects，透過休眠式 WebSocket 附著狀態與單一到期排程計時器壓低額度消耗。'
+            '建立房間需 `1` 次 WebSocket 升級，每位接收端加入需 `1` 次。不輪詢、不串流候選位址，交握完成即關閉配對連線。',
+            'WebRTC 通道由接收端以名稱 `wmcx-sync` 建立。通道開啟後，發起端送出 `connected`，伺服器關閉接收端連線；譜面、音源與起播控制走點對點通道。',
+            '官方參考實作是 `signaling/worker.mjs` 與 `signaling/syncRoom.mjs`，部署於 Cloudflare Workers 與 Durable Objects。'
         ],
         summary: {
             namespace: 'Pair Signaling v1',
@@ -4675,11 +4675,11 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
         category: 'protocols',
         groupId: 'group-pair-sync',
         stability: 'stable',
-        title: '配對端點、訊息格式與錯誤碼',
+        title: '配對訊息規格',
         codeTitle: '/api/room/*',
-        sidebarLabel: '端點、訊息與錯誤碼',
+        sidebarLabel: '配對訊息規格',
         sidebarMono: false,
-        subtitle: '查閱第三方自架配對伺服器必須相容的 HTTP 與 WSS 端點、JSON 訊息、關閉原因與錯誤碼。',
+        subtitle: '自架配對伺服器必須相容的端點、JSON 訊息、關閉原因與錯誤碼。',
         status: {
             variant: 'free',
             label: '對外契約',
@@ -4688,12 +4688,12 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             apiVersion: 'v1'
         },
         overview: [
-            '客戶端透過 `new URL(\'api/room/\' + path, pairServerUrl + \'/\')` 組合信令網址，因此配對伺服器可部署於網域根路徑或任意子路徑前綴下。',
-            '瀏覽器 WebSocket API 無法讀取握手失敗回應本文，因此業務錯誤必須先完成 `101 Switching Protocols` 升級，送出 `{ "type": "error", "code": "..." }` 後再以關閉碼 `1008` 與相同錯誤碼作為 `reason` 斷線。'
+            '客戶端以 `new URL(\'api/room/\' + path, pairServerUrl + \'/\')` 組合配對網址，伺服器可部署於根路徑或任意子路徑。',
+            '瀏覽器讀不到握手失敗的回應內容，業務錯誤必須先完成 `101 Switching Protocols` 升級，送出 `{ "type": "error", "code": "..." }`，再以關閉碼 `1008` 與相同錯誤碼作為 `reason` 斷線。'
         ],
         tables: [
             {
-                title: '端點與升級契約',
+                title: '端點',
                 columns: ['方法與路徑', '升級要求', '預期行為'],
                 rows: [
                     ['`GET /` 或 `GET /health`', '無', '回傳 HTTP `200` JSON，建議包含 `service`、`status` 與 `roomProtocol: 1`'],
@@ -4703,7 +4703,7 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
                 ]
             },
             {
-                title: '雙向 JSON 訊息契約',
+                title: 'JSON 訊息',
                 columns: ['方向', 'type', '欄位與規則'],
                 rows: [
                     ['伺服器至發起端', '`created`', '`code`、`expiresAt`、`occupied`、`connected`；房號建立完成後立即送出'],
@@ -4714,23 +4714,23 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
                     ['伺服器至客戶端', '`error`', '`code`；拒絕連線或訊號無效時送出'],
                     ['接收端至伺服器', '`offer`', '`sdp`；僅在 `joined` 狀態轉發，忽略客戶端自填的 `memberId`'],
                     ['發起端至伺服器', '`answer`', '`memberId`、`sdp`；僅在 `offered` 狀態轉發並轉為 `answered`'],
-                    ['發起端至伺服器', '`connected`', '`memberId`；僅在 `answered` 狀態標記完成並關閉接收端信令連線'],
+                    ['發起端至伺服器', '`connected`', '`memberId`；僅在 `answered` 狀態標記完成並關閉接收端配對連線'],
                     ['發起端至伺服器', '`release`', '`memberId`；釋放席位並更新佔用人數']
                 ]
             },
             {
-                title: 'WebSocket 關閉原因契約',
-                columns: ['reason 字串', '關閉碼', '語意與客戶端行為'],
+                title: '關閉原因',
+                columns: ['reason 字串', '關閉碼', '客戶端行為'],
                 rows: [
                     ['`paired`', '`1000`', '發起端確認 `connected` 後關閉接收端連線；接收端保留已建立的 P2P 連線'],
                     ['`signalingComplete`', '`1000`', '加入視窗到期且無進行中席位時關閉發起端連線；已有成員直連則保留 P2P，否則提示已截止加入'],
                     ['`hostLeft`', '`1000`', '發起端於配對期間離線時關閉未完成配對的接收端連線'],
-                    ['`slotReleased`', '`1000`', '發起端送出 `release` 後關閉對應接收端殘留的信令連線'],
-                    ['`pairingFinished`', '`1000`', '發起端手動結束配對時由客戶端關閉信令連線']
+                    ['`slotReleased`', '`1000`', '發起端送出 `release` 後關閉對應接收端殘留的配對連線'],
+                    ['`pairingFinished`', '`1000`', '發起端手動結束配對時由客戶端關閉配對連線']
                 ]
             },
             {
-                title: '標準錯誤碼與拒絕原因',
+                title: '錯誤碼',
                 columns: ['錯誤碼', '說明'],
                 rows: [
                     ['`roomFull`', '房間接收端人數已達上限'],
@@ -4743,9 +4743,9 @@ sha256sum Extensions/bouncing-pet-1.0.0.zip`
             }
         ],
         notes: [
-            '安全與預設參數建議：正式部署必須驗證 `Origin` 標頭，未設定白名單時應預設回傳 HTTP `403`；建議實施來源 IP 與房號加來源 IP 雙層限流。',
-            '官方參考實作預設上限：單房最多 `3` 名接收端、加入視窗 `90` 秒、單席配對視窗 `30` 秒、單則訊號上限 `32768` 字元。',
-            '客戶端遇到未列於標準表的錯誤碼時，會統一退回顯示 `roomUnavailable`。'
+            '正式部署必須驗證 `Origin`；未設定白名單時回傳 HTTP `403`。建議依來源 IP 與房號限流。',
+            '官方參考實作上限：單房 `3` 名接收端、加入視窗 `90` 秒、單席配對視窗 `30` 秒、單則訊息 `32768` 字元。',
+            '未列出的錯誤碼，客戶端顯示 `roomUnavailable`。'
         ],
         summary: {
             namespace: 'Pair Signaling API',
