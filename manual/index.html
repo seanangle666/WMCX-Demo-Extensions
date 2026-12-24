@@ -6,7 +6,7 @@
     <script>(function(){var h=window.location.hash||'';if(h.length<2)return;var id;try{id=decodeURIComponent(h.slice(1));}catch(_){return;}if(!id||id.indexOf('sec-')===0)return;var valid=window.__DOC_IDS__;if(Array.isArray(valid)&&valid.indexOf(id)!==-1){window.location.replace('./'+encodeURIComponent(id)+'.html');}})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Web mai Chart X 擴充程式開發者手冊與 API 參考文件，涵蓋擴充程式受限上下文介面、生命週期、事件訂閱、逐幀離線錄影疊加與 WERP 儲存庫協定。">
+    <meta name="description" content="Web mai Chart X 官方文件與參考 Wiki，涵蓋 Simai 語法指南、擴充程式 API、開放協定與核心架構。">
     <title>WMCX Wiki</title>
     <!-- canonical -->
     <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLM Documentation Index">
@@ -28,6 +28,9 @@
 
     <header class="doc-topbar">
         <div class="doc-topbar-left">
+            <button type="button" id="mobileMenuBtn" class="doc-icon-btn doc-mobile-only" aria-label="開啟側邊導覽" aria-expanded="false" aria-controls="docSidebar">
+                <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
             <a href="./index.html" class="doc-brand" id="brandHomeLink" aria-current="page">
                 <img src="./favicon.png" alt="Web mai Chart X" width="24" height="24" class="doc-brand-icon">
                 <span class="doc-brand-title">WMCX Wiki</span>
@@ -35,6 +38,7 @@
         </div>
 
         <nav class="doc-topnav" id="topCategoryNav" aria-label="手冊主分類">
+            <a class="doc-topnav-btn" href="./simai-general-overview.html">Simai 語法指南</a>
             <a class="doc-topnav-btn" href="./guide-overview.html">擴充程式 API</a>
             <a class="doc-topnav-btn" href="./werp-overview.html">開放協定</a>
             <a class="doc-topnav-btn" href="./arch-overview.html">核心架構</a>
@@ -51,25 +55,46 @@
         </div>
     </header>
 
+    <div class="doc-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <aside id="docSidebar" class="doc-sidebar doc-home-sidebar" aria-label="手冊主分類">
+        <div class="doc-sidebar-scroll">
+            <nav class="doc-mobile-categories" aria-label="手冊主分類">
+                <div class="doc-sidebar-heading">手冊主分類</div>
+                <div class="doc-mobile-category-list">
+                    <a class="doc-topnav-btn" href="./simai-general-overview.html">Simai 語法指南</a>
+                    <a class="doc-topnav-btn" href="./guide-overview.html">擴充程式 API</a>
+                    <a class="doc-topnav-btn" href="./werp-overview.html">開放協定</a>
+                    <a class="doc-topnav-btn" href="./arch-overview.html">核心架構</a>
+                </div>
+            </nav>
+        </div>
+    </aside>
+
     <main class="doc-home-main" id="docMain">
         <section class="doc-home-hero" aria-labelledby="docMainHeading">
-            <div class="doc-home-eyebrow">
-                <span class="doc-stability-badge is-stable">stable</span>
-                <span class="doc-eyebrow-tag">API v1</span>
-            </div>
-            <h1 class="doc-home-title" id="docMainHeading" tabindex="-1">Web mai Chart X 擴充程式開發者手冊</h1>
-            <p class="doc-home-subtitle">查閱擴充程式 API、生命週期、影片匯出圖層與 WERP 儲存庫協定。</p>
-            <div class="doc-home-actions">
-                <a class="doc-home-btn is-primary" href="./guide-overview.html">快速開始</a>
-                <a class="doc-home-btn" href="./ctx-base.html">Context API</a>
-                <a class="doc-home-btn is-ghost" href="./llms.txt">llms.txt 索引</a>
-                <a class="doc-home-btn is-ghost" href="./llms-full.txt">完整 Markdown</a>
-            </div>
+            <h1 class="doc-home-title" id="docMainHeading" tabindex="-1">Web mai Chart X Wiki</h1>
+            <p class="doc-home-subtitle">為所有使用 Web mai Chart X 的創作者準備的指南</p>
         </section>
 
         <section class="doc-home-section" id="sec-categories" aria-labelledby="sec-categories-heading">
             <h2 class="doc-section-title" id="sec-categories-heading">探索手冊分類</h2>
             <div class="doc-home-grid">
+                <article class="doc-home-card">
+                    <div class="doc-home-card-head">
+                        <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">music_note</span>
+                        <h3 class="doc-home-card-title"><a href="./simai-general-overview.html">Simai 語法指南</a></h3>
+                    </div>
+                    <p class="doc-home-card-desc">從基礎座標與時間軸開始，依序學習 Simai 標準音符語法與 Alpha 相容擴充標籤。</p>
+                    <ul class="doc-home-card-links" role="list">
+                        <li><a href="./simai-general-overview.html">Simai 概念與鍵位編號</a></li>
+                        <li><a href="./simai-general-timing.html">時間軸與節拍定義</a></li>
+                        <li><a href="./simai-tap.html">TAP 音符</a></li>
+                        <li><a href="./simai-slide-basics.html">SLIDE 基礎與軌跡</a></li>
+                        <li><a href="./simai-alpha-tags.html">屬性演出標籤</a></li>
+                    </ul>
+                </article>
+
                 <article class="doc-home-card">
                     <div class="doc-home-card-head">
                         <span class="material-symbols-outlined doc-home-card-icon" aria-hidden="true">code</span>
@@ -114,39 +139,8 @@
             </div>
         </section>
 
-        <section class="doc-home-section doc-home-notices" aria-label="核心機制提醒">
-            <div class="doc-home-notice-block" id="sec-trust-model">
-                <h2 class="doc-section-title" id="sec-trust-model-heading">
-                    <a class="doc-anchor-link" href="#sec-trust-model">執行環境信任模型與保留欄位警示</a>
-                </h2>
-                <div class="doc-callout is-warning">
-                    <div class="doc-callout-title">
-                        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
-                        <span>主執行緒執行與 runtime: worker 未實作</span>
-                    </div>
-                    <ul class="doc-bullet-list">
-                        <li>所有擴充程式皆以動態 ESM 匯入並執行於瀏覽器主執行緒，無系統級安全沙盒隔離，可存取並修改頁面 DOM 與讀取專案資料。</li>
-                        <li data-inline-code>注入進入點的 `ctx` 受限上下文物件屬於官方介面層級的權限控管與資源追蹤機制。</li>
-                        <li data-inline-code>`manifest.json` 中的 `runtime: "worker"` 目前為保留但未實作欄位；嘗試啟用設定為 `worker` 的擴充程式會立即進入錯誤狀態並拒絕執行。</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="doc-home-notice-block" id="sec-video-render">
-                <h2 class="doc-section-title" id="sec-video-render-heading">
-                    <a class="doc-anchor-link" href="#sec-video-render">逐幀離線錄影渲染機制</a>
-                </h2>
-                <div class="doc-prose">
-                    <p data-inline-code>Web mai Chart X 的譜面影片匯出採用固定幀率逐幀離線渲染，並非即時螢幕擷取。於 `ctx.render.registerOverlay` 設定 `target: "main"` 且 `includeInVideo: true` 的圖層會被納入輸出影片。</p>
-                    <p data-inline-code>離線渲染期間不依賴 `requestAnimationFrame`，也不應使用 `Date.now()` 或 `performance.now()` 推算動畫進度，所有視覺效果必須完全依據傳入的 `globalTime` 計算。</p>
-                </div>
-            </div>
-        </section>
-
         <section class="doc-home-section" id="sec-ai-endpoints">
-            <h2 class="doc-section-title" id="sec-ai-endpoints-heading">
-                <a class="doc-anchor-link" href="#sec-ai-endpoints">給 AI Agent 與自動化工具的 Markdown 端點</a>
-            </h2>
+            <h2 class="doc-section-title" id="sec-ai-endpoints-heading">給 AI Agent 與自動化工具的 Markdown 端點</h2>
             <div class="doc-table-wrap" tabindex="0" role="region" aria-labelledby="sec-ai-endpoints-heading">
                 <table class="doc-table">
                     <thead>

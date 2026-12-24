@@ -1103,10 +1103,12 @@ function runBuildAndValidate() {
         const rawStab = typeof item.stability === 'string' ? item.stability.trim().toLowerCase() : '';
         if (!STABILITY_LABELS[rawStab]) missingFields.push('stability');
         if (!(item.status?.apiVersion || item.summary?.since)) missingFields.push('apiVersion');
-        if (!item.summary?.async) missingFields.push('summary.async');
-        if (!item.summary?.permission) missingFields.push('summary.permission');
-        if (!item.summary?.constant) missingFields.push('summary.constant');
-        if (!item.summary?.runtime) missingFields.push('summary.runtime');
+        if (item.category !== 'simai-syntax') {
+            if (!item.summary?.async) missingFields.push('summary.async');
+            if (!item.summary?.permission) missingFields.push('summary.permission');
+            if (!item.summary?.constant) missingFields.push('summary.constant');
+            if (!item.summary?.runtime) missingFields.push('summary.runtime');
+        }
         if (missingFields.length > 0) {
             missingFieldWarnings.push({ id: item.id, fields: missingFields });
         }

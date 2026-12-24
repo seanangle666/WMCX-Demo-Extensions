@@ -290,7 +290,8 @@ function openMobileSidebar() {
     if (dom.sidebarBackdrop) dom.sidebarBackdrop.hidden = false;
     if (dom.mobileMenuBtn) dom.mobileMenuBtn.setAttribute('aria-expanded', 'true');
     setBackgroundInert(true);
-    dom.sidebarFilterInput?.focus();
+    dom.sidebar.setAttribute('tabindex', '-1');
+    dom.sidebar.focus({ preventScroll: true });
 }
 
 function closeMobileSidebar(restoreFocus = true) {
@@ -298,6 +299,7 @@ function closeMobileSidebar(restoreFocus = true) {
     dom.sidebar.classList.remove('is-open');
     dom.sidebar.removeAttribute('role');
     dom.sidebar.removeAttribute('aria-modal');
+    dom.sidebar.removeAttribute('tabindex');
     if (dom.sidebarBackdrop) dom.sidebarBackdrop.hidden = true;
     if (dom.mobileMenuBtn) dom.mobileMenuBtn.setAttribute('aria-expanded', 'false');
     setBackgroundInert(false);
