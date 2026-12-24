@@ -282,7 +282,7 @@ export const DOC_ITEMS = [
                     ['`description`', 'string', '否', '`""`', '顯示於管理視窗與權限確認框的簡要功能說明'],
                     ['`author`', 'string', '否', '`""`', '開發者或維護團隊名稱'],
                     ['`entry`', 'string', '否', '`"index.js"`', '進入點 ESM 模組於壓縮檔內的相對路徑'],
-                    ['`permissions`', 'Array<string>', '否', '`[]`', '宣告所需官方權限識別碼陣列，出現任何不在 20 項白名單內的字串即拒絕載入'],
+                    ['`permissions`', 'Array<string>', '否', '`[]`', '宣告所需官方權限識別碼陣列，出現任何不在白名單內的字串即拒絕載入'],
                     ['`runtime`', 'string', '否', '`"trusted"`', '執行環境宣告，僅支援 `trusted`；`worker` 字串雖可通過描述檔格式驗證，但屬於保留但未實作功能，啟用時會進入錯誤狀態'],
                     ['`homepage`', 'string', '否', '`""`', '擴充程式首頁或原始碼倉庫網址，非空時必須為 `https://` 協定'],
                     ['`termsUrl`', 'string', '否', '`""`', '服務條款頁面網址，非空時必須為 `https://` 協定'],
@@ -487,7 +487,7 @@ my-extension.zip
         status: {
             variant: 'perm',
             label: '權限白名單',
-            permissions: ['20 項官方權限'],
+            permissions: ['官方權限'],
             envs: ['Strict 白名單驗證'],
             apiVersion: 'API v1'
         },
@@ -4016,7 +4016,7 @@ const revert = await ctx.assets.overrideImage('tap', canvas);`
                 columns: ['階段', '動作與狀態', '說明'],
                 rows: [
                     ['1. 啟動安全檢查', '讀取 `wmcx_ext_activating` 與 `?safeMode` 參數', '若上次啟動期間發生未攔截崩潰導致重載，自動將該擴充程式標記停用；網址含 `?safeMode=1` 或 `true` 時僅載入登錄而不自動啟用'],
-                    ['2. 解析與驗證', '`parseExtensionZip()` → `validateExtensionManifest()`', '檢查 `.zip` 結構、`manifest.json` 欄位格式、20 項權限白名單與 `https://` 連結'],
+                    ['2. 解析與驗證', '`parseExtensionZip()` → `validateExtensionManifest()`', '檢查 `.zip` 結構、`manifest.json` 欄位格式、權限白名單與 `https://` 連結'],
                     ['3. 匯入與註冊', '產生 `blob:` 網址 → 動態 `import()` → `extensionManager.register()`', '識別 `default` 或 `activate` 工廠函式；狀態設為 `registered` 或 `inactive`，發布內部事件 `extension:registered`'],
                     ['4. 建構與啟用', '`extensionManager.activate()` → `_createScopedContext()` → `factory(ctx)`', '先檢查 `runtime === "worker"`，若為 worker 直接標記 `error` 並停止；否則遞增 `activationGen`、凍結組裝 `ctx`、呼叫 `activate(ctx)` 並收集回傳的清理函式或 `dispose()` 物件，發布 `extension:activated`'],
                     ['5. 停用與回收', '`extensionManager.deactivate()` → `_runDisposables()`', '先關閉設定彈窗，再由後往前執行 `disposables` 清單並呼叫 `clearAllOverrides()` 還原設定與素材覆寫，狀態改為 `inactive`，發布 `extension:deactivated`'],
